@@ -3,6 +3,11 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- Game Boy: Nintendo World Cup / Nekketsu Koukou Soccer-bu passwords (three digits for the match, two for the team,
+  the same on both carts), with a picker. The other six Kunio-kun Game Boy games have no password.
+- Nintendo World Cup (NES): the debug match select is A on controller 2, pressed on a second pad. Downtown Special's
+  two codes entered with the pad: B + Down marks both characters as computer-run. Crash 'n the Boys scanned further.
+- Game Boy: the other games scanned for held button combinations (`docs/gb.md`).
 - Downtown Special: how the two hidden modes are tested (exact button values). Super Dodge Ball and Crash 'n the
   Boys scanned.
 - Game Genie codes carry the Game Genie icon.

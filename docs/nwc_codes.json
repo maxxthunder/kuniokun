@@ -328,7 +328,7 @@
  },
  {
   "code": "Debug match select",
-  "effect": "With the same bit set, the match screen steps through the matches up to the final on an A press from controller 3 or 4",
+  "effect": "With the same bit set, A on controller 2 at the match screen of a one-player tournament steps through the matches up to the final",
   "versions": [
    "US",
    "EU",
@@ -336,7 +336,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "the check at $E899 reads $DB, which on this screen is not controller 1 or 2. Written in Mesen: the screen went from the 1st match to the final, and the final was played",
+  "note": "the check at $E899 reads controller 2. A pressed on a second pad in Mesen: one match a press, from the 1st match to the final",
   "section": "Secrets",
   "img": "debug_final.png"
  },

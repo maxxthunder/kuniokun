@@ -22,8 +22,8 @@ const A = ['US', 'EU', 'JP'];
 list.push(
   { code: 'EENYVYAA', effect: 'Debug mode: during a match, hold Select and press A to win it on the spot 1-0, or Select + B to jump to half time', versions: A, status: 'new', verified: 'mesen',
     note: 'sets bit 7 of the debug byte at $FFF6, which is 0 in every cart. The byte was set in the ROM in Mesen and the buttons pressed on controller 1, on the US and Japanese carts; the code itself was not typed into a Game Genie', section: 'Game Genie', img: 'debug_win.png' },
-  { code: 'Debug match select', effect: 'With the same bit set, the match screen steps through the matches up to the final on an A press from controller 3 or 4', versions: A, status: 'new', verified: 'mesen',
-    note: 'the check at $E899 reads $DB, which on this screen is not controller 1 or 2. Written in Mesen: the screen went from the 1st match to the final, and the final was played', section: 'Secrets', img: 'debug_final.png' },
+  { code: 'Debug match select', effect: 'With the same bit set, A on controller 2 at the match screen of a one-player tournament steps through the matches up to the final', versions: A, status: 'new', verified: 'mesen',
+    note: 'the check at $E899 reads controller 2. A pressed on a second pad in Mesen: one match a press, from the 1st match to the final', section: 'Secrets', img: 'debug_final.png' },
   { code: 'ZENYVYAA', effect: 'Debug: the whole game in grey', versions: A, status: 'new', verified: 'mesen',
     note: 'bit 1 of $FFF6. Set in the ROM in Mesen on the US cart; the code was not typed into a Game Genie', section: 'Game Genie', img: 'debug_grey.png' },
   { code: 'PENYVYAA', effect: 'Debug: VS Match Mode for two players only, and a shorter match clock', versions: A, status: 'new', verified: 'mesen',

@@ -1,4 +1,4 @@
-# Kunio-kun Codes: NES / Famicom
+# Kunio-kun Codes: NES / Famicom and Game Boy
 
 Passwords and secrets for the Kunio-kun games (River City Ransom, Renegade, Super Dodge Ball, Nintendo World Cup,
 Crash 'n the Boys and the Famicom originals), read from each game's own code and tested in emulators.
@@ -20,8 +20,10 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
 | Renegade / Nekketsu Kouha Kunio-kun | 1987 | level select checked and explained (no passwords) | [docs/renegade.md](docs/renegade.md), [codes](docs/renegade_codes.json) |
 | Downtown Nekketsu Koushinkyoku (Japan) | 1990 | the debug byte (no passwords) | [docs/march.md](docs/march.md), [codes](docs/march_codes.json) |
-| Downtown Special (Japan) | 1991 | the two hidden modes, from the code (no passwords) | [docs/special.md](docs/special.md), [codes](docs/special_codes.json) |
+| Downtown Special (Japan) | 1991 | the two hidden modes, entered with the pad (no passwords) | [docs/special.md](docs/special.md), [codes](docs/special_codes.json) |
 | Super Dodge Ball | 1988 | scanned: no hidden button code found | [docs/dodge.md](docs/dodge.md), [codes](docs/dodge_codes.json) |
+| Nintendo World Cup / Nekketsu Koukou Soccer-bu (Game Boy) | 1991 | every password, both carts | [docs/gbsoccer.md](docs/gbsoccer.md), [codes](docs/gbsoccer_codes.json) |
+| The other Kunio-kun Game Boy games | 1990-94 | scanned for held button combinations; one check in Kin Medal not yet explained | [docs/gb.md](docs/gb.md) |
 | Crash 'n the Boys: Street Challenge | 1992 | the debug menu's labels located; barely scanned | [docs/crash.md](docs/crash.md) |
 
 The official English versions in the 2020 Retro Brawler Bundle run the original carts unchanged and translate on

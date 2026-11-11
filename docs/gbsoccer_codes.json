@@ -1,0 +1,185 @@
+[
+ {
+  "code": "22431",
+  "effect": "Start at match 2 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "the last two digits are the team. Row 1 of the table at $02C7, the same in both carts. Typed with the pad in Mesen on both carts",
+  "section": "Passwords",
+  "img": "match2.png"
+ },
+ {
+  "code": "03331",
+  "effect": "Start at match 3 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 2 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "53031",
+  "effect": "Start at match 4 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 3 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "36331",
+  "effect": "Start at match 5 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 4 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "17231",
+  "effect": "Start at match 6 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 5 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "42931",
+  "effect": "Start at match 7 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 6 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "56131",
+  "effect": "Start at match 8 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 7 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "51331",
+  "effect": "Start at match 9 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 8 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "97131",
+  "effect": "Start at match 10 as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 9 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "08631",
+  "effect": "Start at the semifinal as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 10 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "01631",
+  "effect": "Start at the final as U.S.A.",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team. Row 11 of the table at $02C7, the same in both carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "01633",
+  "effect": "The final as Italy",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "typed with the pad in Mesen. On the Japanese cart the same password is the final too",
+  "section": "Passwords",
+  "img": "final.png"
+ },
+ {
+  "code": "Team codes",
+  "effect": "The last two digits pick the team: 31 U.S.A., 41 Holland, 59 Japan, 26 France, 54 Cameroon, 17 U.S.S.R., 72 Mexico, 45 England, 38 Spain, 51 Brazil, 13 Germany, 62 Argentina, 33 Italy",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "the table at $02E8. The first four, 31 41 59 26, are the first eight digits of pi; the rest do not follow it. Teams 0, 1, 2, 9, 11 and 12 typed in Mesen",
+  "section": "Secrets"
+ },
+ {
+  "code": "22400",
+  "effect": "A wrong password is not refused: the tournament starts at the first match",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "both halves must be in their tables. Typed 22400, 00031 and 22499: Choose Your Team came up each time",
+  "section": "Secrets"
+ }
+]

@@ -280,8 +280,8 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
     <img id="mascot" src="docs/img/kunio.png" alt="">
     <button type="button" id="theme"></button>
     <h1>Kunio-kun <span>Codes</span></h1>
-    <p class="sub">Passwords and secret codes for the NES and Famicom Kunio-kun games, read from each game's own code and tested in
-      emulators. River City Ransom / Street Gangs and its Japanese original, Downtown Nekketsu Monogatari, Nintendo World Cup, Ike Ike! Nekketsu Hockey-bu, Kunio-kun no Nekketsu Soccer League, Nekketsu Kakutou Densetsu and Nekketsu! Street Basket have password generators; Renegade, Super Dodge Ball, Downtown Nekketsu Koushinkyoku and Downtown Special have their codes.</p>
+    <p class="sub">Passwords and secret codes for the Kunio-kun games on the NES, Famicom and Game Boy, read from each game's own code and tested in
+      emulators. Eight games have password generators; the rest have their codes.</p>
   </header>
 
   <nav id="picker" aria-label="Game">
@@ -502,6 +502,17 @@ const GAMES = [
     len: 1, shape: /^$/, form: "", intro: "No passwords (the cart saves to battery). Two hidden modes are set from the Game Mode screen.", check: () => null },
   { id: "dodge", ns: null, nopw: true, family: "NES / Famicom", year: 1988, name: "Super Dodge Ball", plat: "NES", regions: ["us"], logo: "dodge_us", main: "us",
     len: 1, shape: /^$/, form: "", intro: "No passwords, and no hidden button code turned up in a scan of the cart.", check: () => null },
+  { id: "gbsoccer", ns: GBS, family: "Game Boy", year: 1991, name: "Nintendo World Cup / Soccer-bu (Game Boy)", plat: "Game Boy", regions: ["jp", "us", "eu"], logo: "gbsoccer_us", logos: { jp: "gbsoccer_jp" }, main: "us",
+    len: 5, shape: /^\d{5}$/, form: "five digits",
+    intro: "The Game Boy game has its own passwords: three digits for the match and two for the team. The same ones work on the Japanese cart.",
+    check(c) {
+      const d = GBS.decode(c);
+      if (!d) return null;
+      return { type: "stage", fields: d, group: "m" + d.match + "t" + d.team, order: d.match * 100 + d.team,
+        title: `${d.match === 12 ? "The final" : d.match === 11 ? "The semifinal" : "Match " + d.match} as ${GBS.TEAMS[d.team]}`, detail: "" };
+    },
+    why: c => c.length === 5 ? "The match digits or the team digits aren't in the game's lists: the game doesn't refuse it, it starts at match 1." : "",
+    notes: { Passwords: "The first three digits are the match, the last two the team. There is no password for the first match." } },
 ].filter(g => CODES[g.id] && CODES[g.id].length);
 </script>
 
@@ -568,7 +579,7 @@ const section = (game, e) => {
 const families = ["NES / Famicom"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
-const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"] };
+const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
@@ -862,6 +873,13 @@ const GEN = {
     GEN.basket.fill = d => { BSK.STAGES.forEach((_, i) => { $("a" + i).checked = !!(d.first >> i & 1); $("h" + i).checked = !!(d.second >> i & 1); }); $("players").value = d.players; $("value").value = d.value; $("bhint").textContent = ""; };
     f();
   },
+  gbsoccer() {
+    gen(`<div class="row">${sel("m", "Match", range(2, 12, m => m === 12 ? "12 (final)" : m === 11 ? "11 (semifinal)" : m), 2)}${sel("t", "Team", GBS.TEAMS.map((t, i) => [i, t]), 0)}</div>`);
+    const f = () => setCode(GBS.encode(val("m"), val("t")));
+    $("gen").onchange = f;
+    GEN.gbsoccer.fill = d => { $("m").value = d.match; $("t").value = d.team; };
+    f();
+  },
 };
 // a valid code typed into the box also sets the generator to match
 const GEN_LOAD = {
@@ -872,6 +890,7 @@ const GEN_LOAD = {
   league: (c, k) => { if (k.fields) GEN.league.fill(k.fields); },
   kakutou: (c, k) => { if (k.fields) GEN.kakutou.fill(k.fields); },
   basket: (c, k) => { if (k.fields) GEN.basket.fill(k.fields); },
+  gbsoccer: (c, k) => { if (k.fields) GEN.gbsoccer.fill(k.fields); },
 };
 
 // ---------- codes list ----------

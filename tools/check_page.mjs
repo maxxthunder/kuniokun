@@ -78,5 +78,9 @@ assert.equal(b.check('000033').title, 'A new story, 1 player');
 assert.equal(b.check('FF7E13').fields.players, 2);
 assert.equal(b.check('123456'), null);
 assert.match(b.why(BSK.encode({ first: 1, second: 6 })), /one more/);
+// Nintendo World Cup (Game Boy)
+const gs = GAMES.find(x => x.id === 'gbsoccer');
+for (const e of CODES.gbsoccer) { if (e.section !== 'Passwords') continue; assert.ok(gs.shape.test(e.code) && gs.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(gs.check('01633').title, 'The final as Italy'); assert.equal(gs.check('22400'), null);
 for (const id of ['renegade', 'march', 'special', 'dodge']) { const x = GAMES.find(y => y.id === id); assert.ok(x && x.nopw && CODES[id].length && x.check('1') === null, id); }
 console.log('ok', n, 'passwords');

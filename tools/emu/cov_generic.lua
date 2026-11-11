@@ -7,7 +7,10 @@ local dirs = {'up', 'down', 'left', 'right'}
 wait(200)
 for k = 1, (FRAMES or 15000) // 6 do
   local b, r = {}, math.random(20)
+  -- MASH: every other 400 frames press only A and Start, to get through menus that ask "is this OK?"
+  if MASH and (k // 66) % 2 == 0 then r = (k % 4 == 0) and 11 or (k % 2 == 0 and 1 or 20) end
   b[dirs[math.random(4)]] = true
+  if MASH and (k // 66) % 2 == 0 then b = {} end
   if r <= 5 then b.a = true elseif r <= 9 then b.b = true elseif r == 10 then b.a = true b.b = true
   elseif r == 11 or r == 12 then b = {start=true} elseif r == 13 then b = {select=true} end
   for j = 1, 6 do q[#q+1] = b end

@@ -17,9 +17,10 @@ case $g in
   renegade) pick "$1" us us "Renegade (USA).nes" beta "Renegade (USA) (Beta).nes" jp "Nekketsu Kouha Kunio-kun (Japan).nes";;
   dodge) pick "$1" us us "Super Dodge Ball (USA).nes" jp "Nekketsu Koukou Dodgeball-bu (Japan).nes";;
   crash) pick "$1" us us "Crash 'n' the Boys - Street Challenge (USA).nes" jp "Bikkuri Nekketsu Shin Kiroku! - Harukanaru Kin Medal (Japan).nes";;
+  gb) py=mesen_gb.py; pick "$1" kouha kouha "gb/Nekketsu Kouha Kunio-kun - Bangai Rantou Hen (Japan).gb" dd2 "gb/Double Dragon II (USA, Europe).gb"     soccer "gb/Nekketsu Koukou Soccer-bu - World Cup Hen (Japan).gb" nwc "gb/Nintendo World Cup (USA, Europe).gb"     dodge "gb/Nekketsu Koukou Dodgeball-bu - Kyouteki! Dodge Soldier no Maki (Japan).gb" march "gb/Downtown - Nekketsu Koushinkyoku - Dokodemo Daiundoukai (Japan).gb"     kiroku "gb/Bikkuri Nekketsu Shin Kiroku! - Dokodemo Kin Medal (Japan).gb" special "gb/Downtown Special - Kunio-kun no Jidaigeki Da yo Zenin Shuugou! (Japan).gb"     volley "gb/Nekketsu! Beach Volley Da yo Kunio-kun (Japan) (SGB Enhanced).gb";;
   *) echo "unknown game $g" >&2; exit 1;;
 esac
 : "${MESEN:?set MESEN to a portable Mesen.exe}"; : "${SCRATCH:?set SCRATCH to a scratch directory}"; export MESEN
 o=$SCRATCH/$g/${n}_$v; mkdir -p "$o"
 { echo "REG=\"$v\""; cat ${libs:-"$T/$g/lib.lua"} "$s"; } > "$o/body.lua"
-python "$T/emu/mesen_nes.py" "$o/body.lua" "$rom"
+python "$T/emu/${py:-mesen_nes.py}" "$o/body.lua" "$rom"
