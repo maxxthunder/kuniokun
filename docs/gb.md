@@ -43,9 +43,16 @@ no held combination of the plain kind, not that the game has no secrets.
 When it succeeds it writes 2 to `$C4C3`, and each of the three callers then sets the state bytes `$C000`/`$C001` to
 `$00`/`$10` instead of carrying on.
 
-So late in a contest, with a pairing of a certain kind on, holding Down + A + Select cuts something short. What
-that is was not seen: the attempt in Mesen got as far as the shop before the first event and no further, and
-whether the three conditions ever hold together in play is not known.
+**The first two conditions do come up in play.** In a normal game with one player and three computer teams, the
+first event (the 400 m hurdles) ran six pairings: `$C10C` went from 0 to 5, `$C0B0` read `$00` while the player's
+team was racing and `$83` and then `$81` for the fifth and sixth pairings, which were races between two computer
+teams shown on screen (Gouda against Johnny). So bit 7 marks a computer team, and the check is for **a race
+between two computer teams, late in the event, with Down + A + Select held**: it looks like a way to cut short a
+race the player is only watching.
+
+**It was still not seen working.** The hurdles do not call `$16CC` at all (it never ran in that event), so the
+three callers belong to other events, and the scripted play here did not get past the first one: about forty
+minutes of game time went into the shop that opens before the second event.
 
 ## Tools
 

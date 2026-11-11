@@ -40,6 +40,9 @@ The opponents' names are read from each game's VS screen.
   game 1, with no message. So all 10,000 numbers start something, and twelve of them are in the table.
 - Rows 11 and 12 are not games: for those two `$EB04` adds 1 to the row and uses it as the next step of the menu
   (`$04BC`), which is how the sound test and the hard scenario are reached.
+- ★ **The sound test** (`7031`) has two rows: music `00`-`23` and effects `00`-`27`, 24 and 28 entries. Left and
+  Right change the number and stop at each end, Up and Down change rows (stepped to the end of both rows in Mesen:
+  `$0507` and `$0509` hold the two numbers).
 - **What the hard scenario's flag does**, from the four places in bank 8 that read `$06C0`: `$8B92` fixes the
   player's team (`$04D7` = `$0C`), `$8F7E` and `$9033` skip the two steps that widen a choice after games 5 and 8,
   and `$8BCC` skips writing the password to the screen. That matches the prior art's description (the first game's

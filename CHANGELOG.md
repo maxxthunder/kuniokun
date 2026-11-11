@@ -3,6 +3,11 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- Super Famicom: Kunio-tachi no Banka passwords (two digits are the scene, one is random, the last is EASY or
+  NORMAL), with a scene picker.
+- The page's system tabs now list Game Boy and Super Famicom; the Game Boy soccer game was missing from the picker.
+- Kakutou Densetsu: the best and worst kana for each letter of a name (`tools/kakutou/names.mjs`). Hockey-bu: the
+  sound test's ranges.
 - Game Boy: Nintendo World Cup / Nekketsu Koukou Soccer-bu passwords (three digits for the match, two for the team,
   the same on both carts), with a picker. The other six Kunio-kun Game Boy games have no password.
 - Nintendo World Cup (NES): the debug match select is A on controller 2, pressed on a second pad. Downtown Special's

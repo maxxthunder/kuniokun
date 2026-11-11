@@ -78,6 +78,10 @@ assert.equal(b.check('000033').title, 'A new story, 1 player');
 assert.equal(b.check('FF7E13').fields.players, 2);
 assert.equal(b.check('123456'), null);
 assert.match(b.why(BSK.encode({ first: 1, second: 6 })), /one more/);
+// Kunio-tachi no Banka
+const bk = GAMES.find(x => x.id === 'banka');
+for (const e of CODES.banka) { if (e.section !== 'Passwords') continue; assert.ok(bk.shape.test(e.code) && bk.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(bk.check('1669').title, 'Scene 61, EASY'); assert.equal(bk.check('9040'), null);
 // Nintendo World Cup (Game Boy)
 const gs = GAMES.find(x => x.id === 'gbsoccer');
 for (const e of CODES.gbsoccer) { if (e.section !== 'Passwords') continue; assert.ok(gs.shape.test(e.code) && gs.check(e.code), 'rejected: ' + e.code); n++; }

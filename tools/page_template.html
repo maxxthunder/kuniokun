@@ -280,8 +280,8 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
     <img id="mascot" src="docs/img/kunio.png" alt="">
     <button type="button" id="theme"></button>
     <h1>Kunio-kun <span>Codes</span></h1>
-    <p class="sub">Passwords and secret codes for the Kunio-kun games on the NES, Famicom and Game Boy, read from each game's own code and tested in
-      emulators. Eight games have password generators; the rest have their codes.</p>
+    <p class="sub">Passwords and secret codes for the Kunio-kun games on the NES, Famicom, Game Boy and Super Famicom, read from each game's own code and tested in
+      emulators. Nine games have password generators; the rest have their codes.</p>
   </header>
 
   <nav id="picker" aria-label="Game">
@@ -502,7 +502,7 @@ const GAMES = [
     len: 1, shape: /^$/, form: "", intro: "No passwords (the cart saves to battery). Two hidden modes are set from the Game Mode screen.", check: () => null },
   { id: "dodge", ns: null, nopw: true, family: "NES / Famicom", year: 1988, name: "Super Dodge Ball", plat: "NES", regions: ["us"], logo: "dodge_us", main: "us",
     len: 1, shape: /^$/, form: "", intro: "No passwords, and no hidden button code turned up in a scan of the cart.", check: () => null },
-  { id: "gbsoccer", ns: GBS, family: "Game Boy", year: 1991, name: "Nintendo World Cup / Soccer-bu (Game Boy)", plat: "Game Boy", regions: ["jp", "us", "eu"], logo: "gbsoccer_us", logos: { jp: "gbsoccer_jp" }, main: "us",
+  { id: "gbsoccer", ns: GBS, family: "Game Boy / Game Boy Color", year: 1991, name: "Nintendo World Cup / Soccer-bu (Game Boy)", plat: "Game Boy", regions: ["jp", "us", "eu"], logo: "gbsoccer_us", logos: { jp: "gbsoccer_jp" }, main: "us",
     len: 5, shape: /^\d{5}$/, form: "five digits",
     intro: "The Game Boy game has its own passwords: three digits for the match and two for the team. The same ones work on the Japanese cart.",
     check(c) {
@@ -513,6 +513,17 @@ const GAMES = [
     },
     why: c => c.length === 5 ? "The match digits or the team digits aren't in the game's lists: the game doesn't refuse it, it starts at match 1." : "",
     notes: { Passwords: "The first three digits are the match, the last two the team. There is no password for the first match." } },
+  { id: "banka", ns: BNK, family: "Super Nintendo", year: 1994, name: "Kunio-tachi no Banka", plat: "Super Famicom", regions: ["jp"], logo: "banka_jp", main: "jp",
+    len: 4, shape: /^\d{4}$/, form: "four digits",
+    intro: "The pause screen shows a four-digit password. Two of the digits are the scene, one is random and the last says EASY or NORMAL.",
+    check(c) {
+      const d = BNK.decode(c);
+      if (!d) return null;
+      return { type: "stage", fields: d, group: "s" + d.scene + (d.easy ? "e" : "n"), order: d.scene * 2 + (d.easy ? 1 : 0),
+        title: `Scene ${d.scene}, ${d.easy ? "EASY" : "NORMAL"}`, detail: d.scene === 0 ? "The motorbike ride before the title." : "" };
+    },
+    why: c => c.length === 4 ? "That scene number isn't one the game takes (49, 50, 51 and 63 up are refused; scene 0 needs 5, 6, 7 or 9 as its second digit)." : "",
+    notes: { Passwords: "Digits 1 and 3 are the scene (units, then tens). The second digit is random and the last is odd for EASY." } },
 ].filter(g => CODES[g.id] && CODES[g.id].length);
 </script>
 
@@ -576,10 +587,10 @@ const section = (game, e) => {
 };
 
 // ---------- game picker: platform groups in release order ----------
-const families = ["NES / Famicom"];
+const families = ["NES / Famicom", "Game Boy / Game Boy Color", "Super Nintendo"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
-const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }] };
+const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }], banka: ["banka", "title"] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
@@ -880,6 +891,13 @@ const GEN = {
     GEN.gbsoccer.fill = d => { $("m").value = d.match; $("t").value = d.team; };
     f();
   },
+  banka() {
+    gen(`<div class="row">${sel("sc", "Scene", range(0, 62, s => s).filter(x => ![49, 50, 51].includes(Array.isArray(x) ? x[0] : x)), 2)}${sel("ez", "Difficulty", [[0, "NORMAL"], [1, "EASY"]], 0)}</div>`);
+    const f = () => setCode(BNK.encode(val("sc"), val("ez") === 1));
+    $("gen").onchange = f;
+    GEN.banka.fill = d => { $("sc").value = d.scene; $("ez").value = d.easy ? 1 : 0; };
+    f();
+  },
 };
 // a valid code typed into the box also sets the generator to match
 const GEN_LOAD = {
@@ -891,6 +909,7 @@ const GEN_LOAD = {
   kakutou: (c, k) => { if (k.fields) GEN.kakutou.fill(k.fields); },
   basket: (c, k) => { if (k.fields) GEN.basket.fill(k.fields); },
   gbsoccer: (c, k) => { if (k.fields) GEN.gbsoccer.fill(k.fields); },
+  banka: (c, k) => { if (k.fields) GEN.banka.fill(k.fields); },
 };
 
 // ---------- codes list ----------

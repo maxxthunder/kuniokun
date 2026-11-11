@@ -66,7 +66,10 @@ the birthday, the style and the level (`$8E94`, `$9E68`).
 
 ## Where the stats come from (★ New)
 
-Read from `$8E94` and `$91E9`, and consistent with the status screens above; not checked letter by letter.
+Read from `$8E94` and `$91E9`. Checked in Mesen: thirteen passwords loaded and the fighter's stat bytes read back
+(`$05EB` HP, `$05EF` punches, `$05F3` kicks, `$05F7` throws, `$05FB` defense, `$05FF`), every one as the tables give.
+The blood type, the birthday and the level did not change these bytes; the status screen shows a few points more
+on top, which was not traced.
 
 - Each letter of the name picks a number from its own table of 81 (one entry per kana, plus blank and ー):
 
@@ -98,7 +101,26 @@ The partner check is only made in the one-player game: `$9920` goes to it when `
 second fighter's, and otherwise to the ordinary path (`$B3BA`), which takes any valid password. So in a two-player
 game the second fighter is not restricted. Read from the code, not run.
 
-Not looked at: whether play can reach level 32.
+### The best name (★ New)
+
+`node tools/kakutou/names.mjs [name ...]` reads the tables and lists the highest and lowest kana for each letter:
+
+| Letter | Sets | Range | Best | Worst |
+|---|---|---|---|---|
+| 1 | speed base | 6-11 | ご ま や よ れ | ぇ お か ぎ せ ぜ ぞ た ひ ぴ ほ |
+| 2 | HP | 150-203 | つ | お |
+| 3 | kicks | 20-40 | ど な | う か ざ す ず た ぢ づ ば ひ も ゆ |
+| 3 | defense | 21-52 | だ | び |
+| 4 | punches | 13-40 | げ ざ に | べ |
+| 5 | throws | 20-44 | ゅ | い か き ず ぢ は む ょ ら ー |
+
+So ごつどげゅ has the most of everything but defense (HP 203, kicks 40, punches 40, throws 44, defense 38), and
+ごつだにゅ trades kicks for the best defense (kicks 26, defense 52). Both were loaded: the bytes read 203 / 70 /
+40 / 44 / 38 and 203 / 70 / 26 / 44 / 52 with the punch style's 30 added. A name shorter than five letters takes
+the blank's entry for the missing ones, which is never the best.
+
+Not settled: whether play can reach level 32. No code that writes the level byte directly was found; it is
+reached through a pointer, and that was not followed.
 
 ## Tools
 
