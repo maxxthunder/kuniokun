@@ -3,6 +3,8 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- River City Ransom graphics: 21 pages of the tile ROM are area data read through the PPU; every character look
+  and pose forced, and those tiles marked apart on the sheet. Unused art not settled.
 - Super Famicom: Kunio-tachi no Banka passwords (two digits are the scene, one is random, the last is EASY or
   NORMAL), with a scene picker.
 - The page's system tabs now list Game Boy and Super Famicom; the Game Boy soccer game was missing from the picker.

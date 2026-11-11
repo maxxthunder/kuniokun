@@ -312,15 +312,38 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 
 36 of the messages were read in the coverage runs (with the boss-flag pass), none of them a stub.
 
-## Graphics: no answer yet
+## Graphics: a sixth of the tile ROM is not tiles (★ New); unused art not settled
 
-`tools/emu/chrsheet.py` draws the CHR ROM with the tiles the PPU never fetched in the runs tinted red
-(`img/rcr/chr_coverage.png`: the nine coverage runs, the tour of all 24 shops, and the 35 areas again with every
-boss flag set, which brings out the bosses that wait for others to be beaten). Of the 8,192 tiles, 4,350 were
-fetched, 337 are blank and 3,560 were never fetched. That is far too many to call any of them unused: the second
-pass through the areas added only 112 tiles, the random pad lands few of the moves and weapons, and no run reaches
-the ending. Telling unused art apart needs play that shows every move of every character and the ending, which a
-random pad does not give. Still open.
+`tools/emu/chrsheet.py` draws the CHR ROM (`img/rcr/chr_coverage.png`): grey for tiles the PPU fetched in play, blue
+for tiles fetched only when poses and looks were forced (below), red for tiles never fetched. Of the 8,192 tiles,
+337 are blank, 4,350 were drawn in play, 1,126 more only when forced, and 2,567 never. The play runs were the nine
+coverage runs, all 24 shops opened by number, and the 35 areas with every boss flag set, all with a random pad.
+
+**Twenty-one pages are data, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
+`$4B`-`$52`, `$5C`-`$5F`, `$65`-`$68` and `$6D` (1,344 tiles; 1,182 of the never-fetched ones are here). The area
+table at `$C959` (bank 14) names the first four groups, four pages in a row for an area. `tools/rcr/rd2007.lua`
+counts the CHR bytes the game reads back through the PPU data port (`$2007`) while five areas load: 7,976 reads,
+from pages `$14`, `$4C`, `$4D`, `$51`, `$52`, `$5D`, `$5E`, `$65`, `$66` and `$6D`. So the game keeps area data in
+the tile ROM and reads it through the PPU. What the data holds (the maps, most likely) was not decoded; eleven of
+the pages were not read in those five areas; and 44 tiles of `$4C` and `$4D` were also fetched for drawing in play,
+which was not explained.
+
+**1,126 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+`tools/rcr/cov.lua` has two options for this: `POSES` makes the sprite routine (bank 8, `$82E8`) draw every object in
+each of the 127 poses in turn (125 tiles more), and `LOOK` gives every object one character look as the game picks
+its head pages (bank 9, `$B797`; looks 0-27 of the 31 in the tables at `$B7D1` and `$B7E3`, run over the first four
+areas; 1,001 tiles more). Nearly all of the blue is whole head pages that play never drew a tile from: `$54`-`$57`,
+`$5B`, `$64`, `$69`-`$6B`, `$6E` and `$6F`, the pages of looks 9-12 and 16-21. A look is the character's number from
+the area's own list (`$04F5`, copied at `$B42B`), and 9 and up are the named characters, so these are most likely
+the bosses' heads, which the random pad never brought on screen. That was not checked boss by boss.
+
+**1,385 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the forced pages beside them). Going by
+the sheet they are the ending (THE END and its lettering, never reached), most of the shop pictures (food, goods
+and figures: opening a shop by number shows its menu, not what is bought), letters in the per-area copies of the
+font that no text here used, and the last few tiles of most background pages.
+
+So nothing here can be called unused yet. Left open: meeting each boss in play, buying one of everything and
+reaching the ending would settle the head, shop and ending pages; what remains after that would be the candidates.
 
 ## Game Genie (Known)
 
@@ -338,6 +361,8 @@ the cart. Not run here.
 
 - `tools/m6502.py --mmc3 <rom> <out.asm> [entries.txt]`: listing; `cdl` merges Mesen code logs into the entries.
 - `tools/rcr/run.sh script.lua [us|eu]`: a Lua script headless in Mesen 2 (`MESEN`, `SCRATCH` set).
+- `tools/rcr/cov.lua`: the coverage runs (`MODE`, and `FLAGS`, `POSES`, `LOOK` for the area runs);
+  `tools/rcr/rd2007.lua`: the CHR pages read as data.
 - `tools/rcr/password.mjs`: `encode`, `decode`, `validate`; `node tools/rcr/pw.mjs CODE` explains a password,
   `node tools/rcr/pw.mjs '{"punch":63,"money":500}' [key]` makes one.
 - `node tools/rcr/test_password.mjs`: round trips. `node tools/rcr/fuzz.mjs [n] [seed]`: random passwords through

@@ -43,6 +43,8 @@ screen, so the passwords here apply to them as they are: see [docs/bundle.md](do
   are never called.
 - The known unused line `My name is Shin` fills 29 of the dialogue table's 171 slots. ★ Eleven more slots hold only
   a speaker's name, three of them misspelled (`TRUK`, `BEBBY`): a fifth set of boss lines the game never asks for.
+- ★ A sixth of the tile ROM (21 pages) is not pictures: the game keeps area data there and reads it back through the
+  PPU. Unused art is not settled: the bosses' heads, the shop pictures and the ending were not reached in play.
 - All 24 shops can be opened by number; clips of the unused sounds are rendered from their register writes.
 
 ## Downtown Nekketsu Monogatari highlights

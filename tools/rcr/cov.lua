@@ -2,10 +2,33 @@
 -- IDs requested in a "SND" line.
 --   area : areas A0..A1, each asked for the way the unused routine $F985 would, then a random pad for 900 frames
 --          with player 1's Stamina held at 63; FLAGS = 0xFFFF first sets every boss flag ($44, $45), which brings
---          out the bosses that need others beaten
+--          out the bosses that need others beaten; POSES = true as well forces every sprite pose (below)
 --   menu : the title left alone, a 1-player game, every Start-menu entry, a wrong and a good password, SWAP, ERASE
 --   two  : a 2-player game, both pads random
 MAXF = 60000
+-- POSES = true: every frame, each object is drawn in a pose of our choosing instead of its own. The sprite routine
+-- (bank 8, $82E8) takes the character set from $CB,X and the pose from $D3,X (7 bits, $7F = nothing; bit 7 kept).
+-- The byte is swapped as the routine starts on an object and put back when it moves to the next one or the frame
+-- ends, so the game's own state is untouched. The pose steps through 0-126, two frames each.
+if POSES then
+  local fr, keep = 0, nil
+  local function back() if keep then emu.write(0xD3 + keep[1], keep[2], R) keep = nil end end
+  emu.addEventCallback(function() back() fr = fr + 1 end, emu.eventType.startFrame)
+  emu.addMemoryCallback(function()
+    if emu.convertAddress(0x82E8, emu.memType.nesMemory).address ~= 8 * 0x2000 + 0x2E8 then return end
+    back()
+    local x = emu.getState()['cpu.x'] local v = rd(0xD3 + x)
+    if v & 0x7F ~= 0x7F then keep = { x, v } emu.write(0xD3 + x, (v & 0x80) | ((fr // 2) % 127), R) end
+  end, emu.callbackType.exec, 0x82E8, 0x82E8)
+end
+-- LOOK = n: every object gets look n ($04F9,X) as the game picks its head tiles' pages (bank 9, $B797: tables at
+-- $B7D1 for looks 0-17 and $B7E3 from 18 up), so with POSES every pose is drawn with that look's pages.
+if LOOK then
+  emu.addMemoryCallback(function()
+    if emu.convertAddress(0xB797, emu.memType.nesMemory).address ~= 9 * 0x2000 + 0x1797 then return end
+    emu.write(0x4F9 + emu.getState()['cpu.x'], LOOK, R)
+  end, emu.callbackType.exec, 0xB797, 0xB797)
+end
 local inv = false
 emu.addEventCallback(function() if inv then emu.write(0x4BF, 63, R) emu.write(0x4C0, 63, R) end end, emu.eventType.startFrame)
 if MODE == 'area' then
