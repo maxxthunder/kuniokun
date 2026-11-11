@@ -2,6 +2,11 @@
 
 Changes to the Kunio-kun codes page and password generators.
 
+## Unreleased
+- Downtown Special: how the two hidden modes are tested (exact button values). Super Dodge Ball and Crash 'n the
+  Boys scanned.
+- Game Genie codes carry the Game Genie icon.
+
 ## 0.3.0 (2026-11-11)
 - The Retro Brawler Bundle's English versions: they are the original carts with the text swapped by its emulator,
   so the passwords carry over (`docs/bundle.md`).

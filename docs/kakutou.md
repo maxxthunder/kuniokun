@@ -94,7 +94,11 @@ Read from `$8E94` and `$91E9`, and consistent with the status screens above; not
   `img/kakutou/kunio32.png`, `img/kakutou/riki.png`, `img/kakutou/m15d31.png`), and the password the game showed for a
   fighter made in Edit typed back in.
 
-Not looked at: the partner's password in a two-player game, and whether play can reach level 32.
+The partner check is only made in the one-player game: `$9920` goes to it when `$0645` is 0 and the password is the
+second fighter's, and otherwise to the ordinary path (`$B3BA`), which takes any valid password. So in a two-player
+game the second fighter is not restricted. Read from the code, not run.
+
+Not looked at: whether play can reach level 32.
 
 ## Tools
 

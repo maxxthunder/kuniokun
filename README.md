@@ -20,7 +20,9 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
 | Renegade / Nekketsu Kouha Kunio-kun | 1987 | level select checked and explained (no passwords) | [docs/renegade.md](docs/renegade.md), [codes](docs/renegade_codes.json) |
 | Downtown Nekketsu Koushinkyoku (Japan) | 1990 | the debug byte (no passwords) | [docs/march.md](docs/march.md), [codes](docs/march_codes.json) |
-| Super Dodge Ball, Crash 'n the Boys, Downtown Special | | not yet (no passwords; known codes not re-checked) | |
+| Downtown Special (Japan) | 1991 | the two hidden modes, from the code (no passwords) | [docs/special.md](docs/special.md), [codes](docs/special_codes.json) |
+| Super Dodge Ball | 1988 | scanned: no hidden button code found | [docs/dodge.md](docs/dodge.md), [codes](docs/dodge_codes.json) |
+| Crash 'n the Boys: Street Challenge | 1992 | the debug menu's labels located; barely scanned | [docs/crash.md](docs/crash.md) |
 
 The official English versions in the 2020 Retro Brawler Bundle run the original carts unchanged and translate on
 screen, so the passwords here apply to them as they are: see [docs/bundle.md](docs/bundle.md).

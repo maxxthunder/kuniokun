@@ -281,7 +281,7 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
     <button type="button" id="theme"></button>
     <h1>Kunio-kun <span>Codes</span></h1>
     <p class="sub">Passwords and secret codes for the NES and Famicom Kunio-kun games, read from each game's own code and tested in
-      emulators. River City Ransom / Street Gangs and its Japanese original, Downtown Nekketsu Monogatari, Nintendo World Cup, Ike Ike! Nekketsu Hockey-bu, Kunio-kun no Nekketsu Soccer League, Nekketsu Kakutou Densetsu and Nekketsu! Street Basket have password generators; Renegade and Downtown Nekketsu Koushinkyoku have their codes.</p>
+      emulators. River City Ransom / Street Gangs and its Japanese original, Downtown Nekketsu Monogatari, Nintendo World Cup, Ike Ike! Nekketsu Hockey-bu, Kunio-kun no Nekketsu Soccer League, Nekketsu Kakutou Densetsu and Nekketsu! Street Basket have password generators; Renegade, Super Dodge Ball, Downtown Nekketsu Koushinkyoku and Downtown Special have their codes.</p>
   </header>
 
   <nav id="picker" aria-label="Game">
@@ -498,6 +498,10 @@ const GAMES = [
     len: 1, shape: /^$/, form: "", intro: "No passwords: the cart's one hidden input is a level select, entered with both controllers at the title menu.", check: () => null },
   { id: "march", ns: null, nopw: true, family: "NES / Famicom", year: 1990, name: "Downtown Nekketsu Koushinkyoku", plat: "Famicom", regions: ["jp"], logo: "march_jp", main: "jp",
     len: 1, shape: /^$/, form: "", intro: "No passwords. The cart has a debug byte that is switched off; two Game Genie codes switch parts of it on.", check: () => null },
+  { id: "special", ns: null, nopw: true, family: "NES / Famicom", year: 1991, name: "Downtown Special", plat: "Famicom", regions: ["jp"], logo: "special_jp", main: "jp",
+    len: 1, shape: /^$/, form: "", intro: "No passwords (the cart saves to battery). Two hidden modes are set from the Game Mode screen.", check: () => null },
+  { id: "dodge", ns: null, nopw: true, family: "NES / Famicom", year: 1988, name: "Super Dodge Ball", plat: "NES", regions: ["us"], logo: "dodge_us", main: "us",
+    len: 1, shape: /^$/, form: "", intro: "No passwords, and no hidden button code turned up in a scan of the cart.", check: () => null },
 ].filter(g => CODES[g.id] && CODES[g.id].length);
 </script>
 
@@ -564,7 +568,7 @@ const section = (game, e) => {
 const families = ["NES / Famicom"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
-const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"] };
+const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
@@ -904,7 +908,7 @@ function card(e, k, patchesShown) {
   const vf = VERIFIED[e.verified];
   const ips = patchesShown ? [] : forVer(patchLinks(e.game || g.id, vtext(e)));
   const title = pw ? `<button type="button" class="usecode" data-code="${esc(e.code)}" title="Put in the code box">${esc(g.show ? g.show(e.code) : e.code)}</button>` : esc(e.code);
-  return `<article class="code-card" data-kind="${KIND(section(g, e))}">${badge}${e.devices ? devices(e.devices) : `<h3 class="${pw ? "pw" : ""}">${title}</h3>`}<p>${esc(e.effect)}</p>
+  return `<article class="code-card" data-kind="${KIND(section(g, e))}">${badge}${e.devices || e.section === "Game Genie" ? devices(e.devices || { "Game Genie": e.code }) : `<h3 class="${pw ? "pw" : ""}">${title}</h3>`}<p>${esc(e.effect)}</p>
     ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e, shotFor(g.id, e))}${clips(e)}${ipsList(ips)}
     <p class="meta">${vf ? icon(vf[0], vf[1]) : ""}${vers}</p></article>`;
 }
