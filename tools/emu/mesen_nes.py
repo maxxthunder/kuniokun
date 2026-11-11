@@ -1,6 +1,6 @@
 """Run a Mesen 2 Lua snippet headless (Mesen.exe --testrunner) on an NES ROM. Set MESEN to a portable Mesen.exe.
 Usage: python tools/emu/mesen_nes.py script.lua rom -> <name>.png for each shot(name), <name>.ram (2 KB CPU RAM) for dump(name), next to the script;
-CDLHEX lines (lib.lua cdl_dump) go to <name>.cdlhex.
+CDLHEX lines (lib.lua cdl_dump) go to <name>.cdlhex, CHRHEX lines (chr_dump) to <name>.chrhex.
 Extra Mesen switches from env MESEN_ARGS. A function queued with at() may return the input to hold."""
 import subprocess, sys, re, binascii, os  # --timeout: the test runner otherwise kills scripts after 100 s (rc 4294967295)
 HERE=os.path.dirname(os.path.abspath(sys.argv[1]))  # output goes next to the script
@@ -31,5 +31,7 @@ for line in p.stdout.splitlines():
         _,n,h=line.split(" ",2); open(os.path.join(HERE,n+".ram"),"wb").write(binascii.unhexlify(h)); print("dumped",n)
     elif line.startswith("CDLHEX "):
         _,n,h=line.split(" ",2); open(os.path.join(HERE,n+".cdlhex"),"w").write(h); print("cdl",n)
+    elif line.startswith("CHRHEX "):
+        _,n,h=line.split(" ",2); open(os.path.join(HERE,n+".chrhex"),"w").write(h); print("chr",n)
     elif "Uninitialized" not in line: print(line)
 print("rc",p.returncode)

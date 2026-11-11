@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const src = html.match(/<script id="data">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(src, 'no <script id="data"> in index.html');
-const { RCR, DNM, CODES, GAMES } = new Function(src + '\nreturn { RCR, DNM, CODES, GAMES };')();
+const { RCR, DNM, HKY, LG, KKD, BSK, CODES, GAMES } = new Function(src + '\nreturn { RCR, DNM, HKY, LG, KKD, BSK, CODES, GAMES };')();
+const norm = s => String(s).toUpperCase().replace(/[\s-]/g, '');   // the page's default
 const g = GAMES.find(x => x.id === 'rcr');
 let n = 0;
 for (const e of CODES.rcr) {
@@ -47,4 +48,34 @@ for (const e of CODES.nwc) { if (e.section !== 'Passwords') continue; assert.ok(
 assert.equal(w.check('62691').fields.team, 11);
 assert.equal(w.check('1128').fields.match, 12);
 assert.equal(w.check('99999'), null);
+// Ike Ike! Nekketsu Hockey-bu
+const h = GAMES.find(x => x.id === 'hockey');
+for (const e of CODES.hockey) { if (e.section !== 'Passwords') continue; assert.ok(h.shape.test(e.code) && h.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(h.check('7031').title, 'Sound test');
+assert.equal(h.check('4728').fields.game, 2);
+assert.equal(h.check('0000'), null);
+assert.equal(HKY.encode(10), '9250');
+// Kunio-kun no Nekketsu Soccer League
+const l = GAMES.find(x => x.id === 'league');
+for (const e of CODES.league) { if (e.section !== 'Passwords') continue; assert.ok(l.shape.test(e.code) && l.check(norm(e.code)), 'rejected: ' + e.code); n++; }
+assert.equal(l.check('8D9C84F44C').title, '36 wins, 255 points');
+assert.match(l.check('CCC9FAEE38').detail, /offer/);
+assert.equal(l.check('1234567890'), null);
+assert.equal(l.show('dd59faa80d'), 'DD5 9FA A80D');
+assert.equal(LG.encode({}, 3), '049B03DDC4');
+// Nekketsu Kakutou Densetsu
+const k = GAMES.find(x => x.id === 'kakutou');
+for (const e of CODES.kakutou) { if (e.section !== 'Passwords') continue; assert.ok(k.shape.test(e.code) && k.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(k.check('ぇぺごぐふづぁみちねぁた').title, 'まっくす, level 32');
+assert.equal(k.check('あああああああああああい'), null);
+assert.match(k.why('あああああああああああい'), /check kana/);
+assert.equal(k.check(KKD.encode(KKD.castFields(16))).title, 'とらいち, level 1');
+assert.equal(KKD.decode(KKD.encode({ blood: 2, name: KKD.nameTiles('りき'), level: 7, month: 5, day: 5, style: 1 }, 13)).fields.level, 7);
+// Nekketsu! Street Basket
+const b = GAMES.find(x => x.id === 'basket');
+for (const e of CODES.basket) { if (e.section !== 'Passwords') continue; assert.ok(b.shape.test(e.code) && b.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(b.check('000033').title, 'A new story, 1 player');
+assert.equal(b.check('FF7E13').fields.players, 2);
+assert.equal(b.check('123456'), null);
+assert.match(b.why(BSK.encode({ first: 1, second: 6 })), /one more/);
 console.log('ok', n, 'passwords');

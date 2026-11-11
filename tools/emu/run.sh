@@ -8,6 +8,10 @@ case $g in
   rcr) pick "$1" us us "River City Ransom (USA).nes" eu "Street Gangs (Europe).nes" jp "Downtown - Nekketsu Monogatari (Japan).nes";;
   dnm) pick "$1" jp jp "Downtown - Nekketsu Monogatari (Japan).nes"; libs="$T/rcr/lib.lua $T/dnm/lib.lua";;   # the same engine: rcr helpers first
   nwc) pick "$1" us us "Nintendo World Cup (USA).nes" us1 "Nintendo World Cup (USA) (Rev 1).nes" eu "Nintendo World Cup (Europe).nes" eu1 "Nintendo World Cup (Europe) (Rev 1).nes" eu2 "Nintendo World Cup (Europe) (Rev 2).nes" jp "Nekketsu Koukou Dodgeball-bu - Soccer Hen (Japan).nes";;
+  hockey) pick "$1" jp jp "Ike Ike! Nekketsu Hockey-bu - Subette Koronde Dairantou (Japan).nes";;
+  league) pick "$1" jp jp "Kunio-kun no Nekketsu Soccer League (Japan).nes";;
+  kakutou) pick "$1" jp jp "Nekketsu Kakutou Densetsu (Japan).nes";;
+  basket) pick "$1" jp jp "Nekketsu! Street Basket - Ganbare Dunk Heroes (Japan).nes";;
   *) echo "unknown game $g" >&2; exit 1;;
 esac
 : "${MESEN:?set MESEN to a portable Mesen.exe}"; : "${SCRATCH:?set SCRATCH to a scratch directory}"; export MESEN

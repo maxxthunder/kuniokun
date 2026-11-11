@@ -1,0 +1,171 @@
+0	8176		MOOSE: "Hold it! Rocko says/punks can't pass."
+1	81A5		MOOSE: "Don't try, or you'll/leave on crutches."
+2	81D6		MOOSE: "Hey! Stop already./You're hurting me."
+3	9430	FILLER	 My name is Shin
+4	8205	READ	BENNY: "Well look who's come/to see us, Clyde."
+5	8235	READ	CLYDE: "Yeah, and it's time/you know the rules."
+6	8266		BENNY: "It's me again."/<0A>CLYDE: "Now I'll fix you!"
+7	829A		CLYDE: "Hey wimp, I'm not/finished with you!"
+8	82C8		BENNY: "I'm exhausted and/all punched out."
+9	82F4		BENNY: "It's not over yet./We'll meet again..."
+10	8324		CLYDE: "Ouch! I won't forget/this."
+11	9430	FILLER	 My name is Shin
+12	8348		ROCKO: "You got past Moose?!/I'll handle you now."
+13	837B		ROCKO: "Blade is in Sherman/Park. He's waiting."
+14	83AC		ROCKO: "Give up <01>?!/Okay, you got me."
+15	83D3	STUB	ROCKO"
+16	83DA		BLADE: "The name's Blade and/I'm a Zombie."
+17	8406		BLADE: "You can't go nowhere/till you beat me!"
+18	8436		BLADE: "You want Slick? Then/ice THOR first."
+19	8464	STUB	BLADE: "
+20	846D		TURK: "Hey dude,/It's party time!"
+21	8490		TURK: "I'm a Zombie too and/you're a dead man!"
+22	84C0		TURK: "The rumor's true. You/are one tough dude."
+23	84F2	STUB	TRUK: "
+24	84FA	STUB	TRUK: "
+25	8502		MOJO: "To see Thor you gotta/toast all 3 Zombies!"
+26	8535		MOJO: "Unbelievable?! You're/as mean as a Zombie."
+27	8568		MOJO: "Look for THOR in the/factory's back room."
+28	859A	STUB	MOJO: 
+29	85A1		THOR: "So you found Thor,/head of the Zombies."
+30	85D1		THOR: "Welcome to your worst/nightmare!"
+31	85FB		THOR: "Ivan guards the gate/to River City High."
+32	862C	STUB	THOR: "
+33	8634		BENNY: "Huh, not you again."/<0A>CLYDE: "We'll get even now!"
+34	866F	STUB	BEBBY: "
+35	8678		CLYDE: "Oof! I guess history/does repeat itself."
+36	86AA	STUB	BENNY & CLYDE: "
+37	86BB		IVAN: "You want in? First/survive my headbutt!"
+38	86EB		IVAN: "You are worthy enemy./You may get lucky."
+39	871C		IVAN: "Sob. Comrades I have/disgraced you again."
+40	874E	STUB	IVAN: "
+41	8756		OTIS: "Yo, no dirty shoes on/my clean gym floor."
+42	8788		OTIS: "You're in my gym with/dirty shoes again?!"
+43	87BA		OTIS: "Okay keep 'em on. The/Twins are upstairs."
+44	87EC	STUB	OTIS:
+45	87F2		TEX: "Howdy! I can't believe/y'all got this far."
+46	8824		TEX: "You win, but the Twins/will fix your wagon."
+47	8857	STUB	TEX: "
+48	885E		RANDY: "We are the infamous/Dragon Twins."
+49	8889		ANDY: "Don't plan to leave/here in one piece!"
+50	88B8		RANDY: "All right!/Let's do it!"
+51	88D9		ANDY: "Wow! This is like in/those kung Fu shows!"
+52	9430	FILLER	 My name is Shin
+53	9430	FILLER	 My name is Shin
+54	890B		RANDY: "I...I give up. You/are too strong."
+55	8937		ANDY: "Yeah, you sure kicked/our tails."
+56	8960		RANDY: "You beat us and now/the end is near."
+57	898E		RANDY: "You'll find what you/want up on the roof."
+58	89C1		<01>: "Here we go again!"
+59	89D8		<01>: "Beat it, Nerdo!"
+60	89ED		<01>: "He did it again?!"
+61	8A04		<01>: "That guy's a freak!"
+62	8A1D	READ	<01>: "This blows my day."
+63	8A35	READ	<01>: "POW!!"
+64	8A40	READ	<01>: "BIFF!!" 
+65	8A4D		<01>: "That's enough, Mr.!"
+66	8A66		<01>: "Hey! Knock it off!"
+67	8A7E		<01>: "Don't do it, man!"
+68	8A95		<01>: "Who was that guy?!"
+69	8AAD		<01>: "Yo dude, chill out."
+70	8AC6		<01>: "I'm history, dude!"
+71	8ADE		<01>: "Lighten up, Rambo!"
+72	8AF6		<01>: "Ooouch!"
+73	8B03		<01>: "Zowie!"
+74	8B0F		<01>: "Oooo, that smarts!"
+75	8B27		<01>: "Smash!"
+76	8B33		<01>: "Crunch!"
+77	8B40		<01>: "You'll be sorry!"
+78	8B56		<01>: "No way, Jose!"
+79	8B69		<01>: "Helllp!"
+80	8B76		<01>: "That's not fair!"
+81	8B8C	READ	<01>: "You Jerk!"
+82	8B9B	READ	<01>: "See this?!"
+83	8BAB		<01>: "CHOP!"
+84	8BB6	READ	<01>: "How 'bout this?!"
+85	8BCC		<01>: "Wham!"
+86	8BD7	READ	<01>: "BARF!"
+87	8BE2	READ	<01>: "Mamaaa!"
+88	8BEF		<01>: "Is this fun yet?"
+89	8C05		ROXY: "So you're <01>. I'm/Roxy, Slick's babe."
+90	8C32		ROXY: "The Twins have taken/<01>'s girl Cyndi."
+91	8C5F		ROXY: "Those identical dinks/are good kidnappers."
+92	8C92		ROXY: "And you must get by/them to save Cyndi."
+93	8CC2		ROXY: "I hear she's held on/RC High's top floor."
+94	8CF4		ROXY: "Please rescue her./I owe her."
+95	8D1A	READ	ROXY: "What's up <01>? Roxy/has news for you."
+96	8D46	READ	ROXY: "Randy & Andy are/Cyndi's kidnappers."
+97	8D73	READ	ROXY: "She is locked up on/RC High's top floor."
+98	8DA4	READ	ROXY: "I heard she's in the/far right room."
+99	8DD1	READ	ROXY: "But to rescue her you/must beat the Twins."
+100	8E04	READ	ROXY: "They're both clowns,/but are very strong."
+101	8E36		ROXY: "Power-up or you'll be/in terrible danger."
+102	8E68		ROXY: "Don't take chances. I/am Slick's girl, but"
+103	8E9B		ROXY: "I'm on your side. Be/careful... please."
+104	0000	NULL	
+105	0000	NULL	
+106	0000	NULL	
+107	0000	NULL	
+108	8ECB		CYNDI: "Geez! Where have you/been. I was scared!"
+109	9430	FILLER	 My name is Shin
+110	8E04	DUP of 100 READ	ROXY: "They're both clowns,/but are very strong."
+111	8EFD		<01>: "What?! It's safe now/& you can go home."
+112	8F2A		CYNDI: "Home? I've got alot/of shopping to do."
+113	8F5A	READ	CYNDI: "Oh <01>! You've/come to rescue me?!"
+114	8F84	READ	CYNDI: "What took so long?!/I'm late for ..."
+115	8FB2	READ	<01>: "Late?! Well there's/the door honey!"
+116	8FDB	READ	CYNDI: "Thanks a million/<01>, Ciao!"
+117	9430	FILLER	 My name is Shin
+118	9430	FILLER	 My name is Shin
+119	9430	FILLER	 My name is Shin
+120	9430	FILLER	 My name is Shin
+121	9430	FILLER	 My name is Shin
+122	9430	FILLER	 My name is Shin
+123	8FFE	READ	The GENERIC DUDES' turf!
+124	9017	READ	The FRAT GUYS' turf!
+125	902C	READ	The JOCKS' turf!
+126	903D	READ	The HOME BOYS' turf!
+127	9052	READ	The MOB's turf!
+128	9062	READ	The SQUIDS' turf!
+129	9074	READ	The INTERNATIONALS' turf!
+130	908E	READ	The COWBOYS' turf!
+131	90A1	READ	The PLAGUE's turf!
+132	90B4		"Ooof!"
+133	90BC		"Ugh !"
+134	90C4		SIMON: "Long time no see/<01>. Remember me?"
+135	90EE		SIMON: "That's right, your/old friend...Simon."
+136	911E		SIMON: "What?! Slick sounds/dumber than Simon?!"
+137	914F		SIMON: "Shut up! You hero/types make me sick!"
+138	917E		SIMON: "Make your move! It's/just you & me now."
+139	9430	FILLER	 My name is Shin
+140	9430	FILLER	 My name is Shin
+141	91AF		SIMON: "Wait! Simon says to/give me a break!"
+142	91DD		SIMON: "What's happening? My/evil power is gone!"
+143	920F		SIMON: "Even when we were/friends, you were..."
+144	923F		SIMON: "always too good. I/despise you."
+145	9268		SIMON: "You haven't seen the/last of me <01>."
+146	9294		SIMON: "I'll be back and I/won't forget this!"
+147	9430	FILLER	 My name is Shin
+148	9430	FILLER	 My name is Shin
+149	9430	FILLER	 My name is Shin
+150	92C3		SIMON: "So, <01>'s come to/pay me a visit?!"
+151	92ED		SIMON: "I hate heroes that/get all the babe's!"
+152	931D		SIMON: "You think you're/such hot stuff."
+153	9430	FILLER	 My name is Shin
+154	9430	FILLER	 My name is Shin
+155	9347		Thanks to <01> & <04> that/was the end of evil Simon!
+156	9377		The gangs returned to class/and became honor students.
+157	93AE		Cyndi was rescued in time/to finish her shopping.
+158	93E0		Yes... all was once again/peaceful in River City.
+159	9430	FILLER	 My name is Shin
+160	9430	FILLER	 My name is Shin
+161	9430	FILLER	 My name is Shin
+162	9430	FILLER	 My name is Shin
+163	9430	FILLER	 My name is Shin
+164	9430	FILLER	 My name is Shin
+165	9430	FILLER	 My name is Shin
+166	9430	FILLER	 My name is Shin
+167	9430	FILLER	 My name is Shin
+168	9430	FILLER	 My name is Shin
+169	9412	READ	<01> has lost all/<0A>of his power.
+170	9430	FILLER	 My name is Shin

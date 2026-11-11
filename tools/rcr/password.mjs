@@ -8,7 +8,7 @@ const PLAIN = LET + '0123456789';
 export const STATS = ['punch', 'kick', 'weapon', 'throwing', 'agility', 'defense', 'strength', 'willPower'];
 export const SKILLS = ['Stone Hands', 'Dragon Feet', 'Grand Slam', 'Acro Circus', 'Javelin Man', 'Fatal Steps'];
 // $44 bit 0-7, then $45 bit 0-7
-export const FLAGS = ['Clyde', 'Benny', 'Thor', 'Otis', 'Ivan', null, 'Randy', 'Andy', 'Roxy', null, 'Cyndi', 'Moose', 'Mojo', 'Turk', 'Rocko', 'Blade'];
+export const FLAGS = ['Clyde', 'Benny', 'Thor', 'Otis', 'Ivan', 'Tex', 'Randy', 'Andy', 'Roxy', null, 'Cyndi', 'Moose', 'Mojo', 'Turk', 'Rocko', 'Blade'];
 // item numbers 0-127 (the game's own spellings); 128-255 are the same items marked # (a book already read)
 export const ITEMS = [
   "Nothing", "Donut", "Muffin", "Bagel", "Honey Bun", "Croissant", "Sugar", "Toll House", "Maple Pecan", "Oatmeal",

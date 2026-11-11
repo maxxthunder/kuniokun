@@ -8,6 +8,11 @@ function cdl_dump(n) at(function()
   local c=emu.getCdlData(emu.memType.nesPrgRom) local t={}
   for i=0,#c do t[#t+1]=string.format("%02x",c[i] or 0) end print('CDLHEX '..(n or 'cdl')..' '..table.concat(t))
 end) end
+-- CHR CDL -> <n>.chrhex: which CHR ROM bytes the PPU fetched (any bit set = fetched)
+function chr_dump(n) at(function()
+  local c=emu.getCdlData(emu.memType.nesChrRom) local t={}
+  for i=0,#c do t[#t+1]=string.format("%02x",c[i] or 0) end print('CHRHEX '..(n or 'chr')..' '..table.concat(t))
+end) end
 -- MMC3: which 8 KB PRG bank sat at $8000 / $A000 whenever a bank register was written -> "BANKS slot:bank ..." and
 -- "PAIRS lo+hi ..." lines from banks_dump() (tools/m6502.py --map wants them)
 local seen, pairs_ = {}, {}

@@ -107,9 +107,25 @@ a-f and there are 32 of them for one state. The decoder never limits the key (`$
 
 ### The flags
 
-Values 29-31 are `$44` and `$45`. The names are the 2004 guide's (not re-checked here): `$44` bit 0 Clyde, 1 Benny,
-2 Thor, 3 Otis, 4 Ivan, 6 Randy, 7 Andy; `$45` bit 0 Roxy, 2 Cyndi, 3 Moose, 4 Mojo, 5 Turk, 6 Rocko, 7 Blade.
-Two things the guide does not have (★ New, both run in Mesen):
+Values 29-31 are `$44` and `$45`. The names are the 2004 guide's: `$44` bit 0 Clyde, 1 Benny, 2 Thor, 3 Otis,
+4 Ivan, 6 Randy, 7 Andy; `$45` bit 0 Roxy, 2 Cyndi, 3 Moose, 4 Mojo, 5 Turk, 6 Rocko, 7 Blade.
+
+They hold up against the game's own tables (read from the code, not fought):
+
+- `$A50C` (bank 13) sets a flag when one of the thirteen boss types `$09-$15` goes down, from the pairs at `$A55F`:
+  `$45` bits 3, 4, 5, 6, then `$44` bits 1, 0, `$45` bit 7, then `$44` bits 2 to 7.
+- `$B71B` (bank 9) only lets a boss appear when the flags in `$B777`/`$B787` are set, and those agree with what the
+  bosses say: the boss with `$45` bit 7 (Blade) needs bit 6 (Rocko: "Blade is in Sherman Park"); `$44` bit 2 (Thor)
+  needs `$45` bits 4, 5 and 7 (Mojo: "To see Thor you gotta toast all 3 Zombies"); `$44` bit 4 (Ivan) needs bit 2;
+  the Twins need bit 3 (Otis: "The Twins are upstairs"); the last boss needs bits 6 and 7.
+- `$A084` (bank 3) keeps the gate in area `$1C` shut until `$44` bit 4 ("Ivan guards the gate") and the door in
+  area `$20` until bits 6 and 7.
+- ★ **`$44` bit 5 is a flag too**, which the guide leaves out: one of the thirteen boss types sets it. The name
+  list at `$BFA6` (bank 1) has thirteen names for them (MOOSE, BENNY, CLYDE, ROCKO, BLADE, TURK, MOJO, THOR, OTIS,
+  IVAN, TEX, RANDY, ANDY); the guide places twelve, and the one left over is Tex. Not fought here. Which of `$45`
+  bits 4 and 5 is Mojo and which Turk is still the guide's word.
+
+Two more things the guide does not have (★ New, both run in Mesen):
 
 - **Flags are only ever added.** `$B080` ORs the password's two bytes into `$44`/`$45`. A password entered in the
   middle of a game cannot bring a boss back: after a password with `$44/$45 = $FF/$DF`, one with `$00/$00` left them
@@ -122,7 +138,9 @@ Two things the guide does not have (★ New, both run in Mesen):
 ### Skills
 
 Value 12, bit 0 Stone Hands, 1 Dragon Feet, 2 Grand Slam, 3 Acro Circus, 4 Javelin Man, 5 Fatal Steps: the order of
-the six books, items 48-53 (bit order from the 2004 guide).
+the six books, items 48-53. Checked in the code: reading book 48 + n ORs entry n of `$BF68` (`01 02 04 08 10 20`)
+into `$04DF` (`$BF4B`, bank 5), and `$BF6E` clears the same bit again when a book that has been read leaves the
+belongings. No screen lists the techniques.
 
 ### The debug password (Known)
 
@@ -172,6 +190,22 @@ the target set to the area after the current one: hold A and press Select to ski
 (`img/rcr/warp_area1.png`). No call to it was found by searching every bank for its address, and no Game Genie code
 was found that could reach it.
 
+## The shops
+
+The shop a door leads to is one number, `$0686`, and `$8BB0` (bank 4) enters it when the door bits of `$36`/`$37`
+are set. `tools/rcr/shops.lua` writes both and opens every shop in turn: 24 shops, numbers 0-23 (`img/rcr/shop_pictures.png`).
+
+| | | | |
+|---|---|---|---|
+| 0 Grotto Book Store | 6 The Roman Cow | 12 Happy Feet Shoes | 18 Hack's Chicken Shack |
+| 1 Waterfront Books | 7 The Tea Bag | 13 Toys Galore | 19 Amy's Sweet Tooth |
+| 2 Flatirons Books | 8 Metro Bakery | 14 Jones' Pharmacy | 20 Chez Walle's |
+| 3 Oak Hill Book Store | 9 Kate's Cookies | 15 Cedar Street Drugs | 21 Butcher Shop |
+| 4 Read All About It | 10 Sushi Bar | 16 CD Cellar | 22 Pop's Health Club |
+| 5 Rise & Shine Cafe | 11 Mao's Place | 17 Merv's Burger Joint | 23 Merlin's Mystery Shop |
+
+Number 24 draws a screen of garbage; 25 and up are held at 25.
+
 ## Coverage runs
 
 `tools/rcr/cov.sh` runs nine headless Mesen sessions and keeps each one's code/data log: all 35 areas (`$42` = 0-34,
@@ -179,6 +213,13 @@ each asked for the way the unused routine `$F985` would, then 900 frames of rand
 title left alone, every Start-menu entry, a wrong and a good password, SWAP, and a 2-player game with both pads
 random. Every area loaded. 36,066 of the 131,072 PRG bytes ran as code. The runs do not buy anything, talk to anyone
 or beat a boss, so "never ran" below means in these runs, not never.
+
+The same runs on Downtown Nekketsu Monogatari (the area runs and the 2-player game; the menu run types a US
+password, so it was left out): every area loaded, 33,096 bytes ran as code, and `disasm/rcr/dead_jp.txt` has 282
+stretches (3,786 bytes) branched to from code that ran and 27 (1,670 bytes) reached only from code that never ran.
+Three of the US cart's unreferenced routines were looked for and found: the reader at `$FD34` at the same address,
+the two bank-switch stubs 64 bytes lower, at `$FAB8` and `$FB3F` (the scan found one
+possible call to the second in the Japanese cart, at PRG offset `$6BB3`, not followed up).
 
 `tools/rcr/deadcode.py` lists what the trace reaches but no run executed (`disasm/rcr/dead_us.txt`): 250 stretches
 (3,317 bytes) branched to from code that did run, 27 (1,775 bytes) reached only from other code that never ran, and
@@ -219,17 +260,56 @@ and `$B428` bank 13), the pause (`$39`) and a zero. The engine can also start a 
 | `$3F`, `$40` | no request found | |
 | everything else | yes | |
 
-Street Gangs has the same 72 calls and the same request tables. Not rendered to audio here, so what each unused
-effect sounds like is not described.
+Street Gangs has the same 72 calls and the same request tables.
+
+### What the unused ones are
+
+`tools/rcr/sndlog.lua` asks for a sound in a running game (music stopped first with command `$FC`) and logs every
+APU register write; `tools/emu/apu.py` renders the log to a WAV with its own model of the APU. The clips are in
+`docs/audio/rcr/`. They come from that model, not from Mesen's audio output, and were not listened to here.
+
+| Number | Channels | What the register writes show | Clip |
+|---|---|---|---|
+| `$15`, `$17`, `$18`, `$19` | pulse 2 | the same two-note blip as effect `$14`, which the game does use: last write on frame 12, with other pitches; on the second note `$15`, `$17` and `$19` write `$8C` to the sweep register where `$14` and `$18` write `$84` | `effect_15.wav` ... |
+| `$1A` | pulse 2 + noise | noise with a stepping pitch and a tone; last write on frame 15 | `effect_1A.wav` |
+| `$1B` | pulse 2 | a run of pitch changes; frame 22 | `effect_1B.wav` |
+| `$1E` | triangle + noise | frame 47 | `effect_1E.wav` |
+| `$21`, `$25`, `$35`, `$37` | noise | noise with a stepping pitch; frames 14, 65, 22 and 6 | `effect_21.wav` ... |
+| `$24` | pulse 2 + noise | frame 54 | `effect_24.wav` |
+| `$36` | triangle + noise | frame 49 | `effect_36.wav` |
+| music `$3F` | pulse 1 volume only, pulse 2, triangle, noise | still playing after 30 s: a full tune (the first 20 s are in the clip) | `music_3F.wav` |
+| music `$0C` | all four | its register log is the same as track `$02`'s, write for write | |
+| `$40` | | asked for in a running game it wrote two registers and the test script never got its next request in: the run had to be killed. Whether the game itself hangs was not looked at | |
 
 ## Text
 
 `tools/rcr/textdump.py` writes every string with a flag from the coverage runs (`disasm/rcr/text_us.tsv`: 910
-strings, 298 read in the runs). The flag is weak evidence: the runs show little dialogue, and the messages are not
-plain strings behind a pointer each. Bank 6 opens with 39 table pointers leading to message scripts that nest further
-pointers, and the system lines in bank 7 are lists picked by position. Telling used from unused messages needs that
-script format parsed, which was not done. The already documented `My name is Shin` line is at `$9431` in bank 2 and
-was not read in any run.
+strings, 298 read in the runs). The flag is weak evidence: the runs show little dialogue.
+
+### The dialogue table
+
+The bosses' lines, the gang turf lines and the ending are one table in bank 2: 171 pointers at `$8020`, one message
+per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
+
+- **29 of the 171 slots point at the `My name is Shin` line** (`$9430`). **Known**: prior art has the line and that
+  the table points at it in several places. Added here: the count, and the slots (3, 11, 52, 53, 109, 117-122, 139,
+  140, 147-149, 153, 154, 159-168 and 170).
+- ★ **Four slots (104-107) are null pointers**, between Roxy's last line and Cyndi's first.
+- ★ **Eleven slots hold only a speaker's name and an opening quote**, one after each boss's lines, and three of them
+  are misspelled: `TRUK:` twice (slots 23 and 24, after Turk's three lines) and `BEBBY:` (slot 34, after Benny's).
+  The others are `ROCKO`, `BLADE:`, `MOJO:`, `THOR:`, `BENNY & CLYDE:`, `IVAN:`, `OTIS:` and `TEX:`.
+- ★ Slot 110 is the same message as slot 100 (Roxy: "They're both clowns, but are very strong.").
+
+Which slots the game asks for was not traced, so the stubs are not shown to be unused; 31 of the messages were read
+in the coverage runs, none of them a stub.
+
+## Graphics: no answer yet
+
+`tools/emu/chrsheet.py` draws the CHR ROM with the tiles the PPU never fetched in the runs tinted red
+(`img/rcr/chr_coverage.png`: the nine coverage runs plus the tour of all 24 shops). Of the 8,192 tiles, 4,238 were
+fetched, 337 are blank and 3,671 were never fetched. That is far too many to call any of them unused: the runs beat
+no boss and never reach the intro or the ending, and whole pages of boss, weapon and cutscene tiles are in that
+count. Telling unused art apart needs runs that show every boss, every weapon and the ending, which was not done.
 
 ## Game Genie (Known)
 
@@ -255,4 +335,9 @@ the cart. Not run here.
   cart).
 - `tools/rcr/cov.sh [us]`: the coverage runs. `tools/rcr/deadcode.py --mmc3 <rom> <cdlhex> ...`: code that never
   ran. `tools/rcr/textdump.py <rom> [<cdlhex> ...]`: the strings, with a read flag.
+- `tools/rcr/messages.py <rom> [<cdlhex> ...]`: the dialogue table. `tools/rcr/shops.lua`: every shop by number.
+- `tools/rcr/sndlog.lua` (with `IDS = {...}` and `STOP = 0xFC` put in front) logs a sound's APU writes;
+  `python tools/emu/apu.py log.txt outdir` renders them to WAV.
+- `python tools/emu/chrsheet.py <rom> out.png [<chrhex> ...]`: the CHR ROM as a picture, never-fetched tiles in red
+  (`cov.lua` and `shops.lua` write the `.chrhex` logs).
 - `tools/gg.py`: Game Genie codes to address, value and compare byte, and back.

@@ -27,4 +27,4 @@ else
   wait(300) press({down=true}) wait(30) S('mode') for i = 1, 4 do press({start=true}) wait(90) end wait(60) S('two')
   at(function() inv = true p2 = true end) bot(1500, 3) warp(1) wait(240) bot(900, 4) S('two2')
 end
-banks_dump() snd_dump() cdl_dump('cov_'..MODE)
+banks_dump() snd_dump() cdl_dump('cov_'..MODE) chr_dump('cov_'..MODE)

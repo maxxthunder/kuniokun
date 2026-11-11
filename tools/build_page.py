@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GAMES = {"rcr": "RCR", "dnm": "DNM", "nwc": "NWC"}
+GAMES = {"rcr": "RCR", "dnm": "DNM", "nwc": "NWC", "hockey": "HKY", "league": "LG", "kakutou": "KKD", "basket": "BSK"}
 EXPORT = re.compile(r"^export\s+(?:const|let|var|function\*?|class)\s+([A-Za-z_$][\w$]*)", re.M)
 NODE = shutil.which("node")
 

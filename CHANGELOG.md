@@ -2,6 +2,22 @@
 
 Changes to the Kunio-kun codes page and password generators.
 
+## 0.2.0 (2026-11-11)
+- Ike Ike! Nekketsu Hockey-bu: all twelve passwords (ten games, the sound test, the hard scenario) with a picker,
+  each typed by pad in the emulator. `1323` is the table's password for game 1; a wrong password starts game 1 too.
+- Kunio-kun no Nekketsu Soccer League: league password generator and checker (ten hex digits: wins against each of
+  the twelve teams, points, one of four keys), checked against the game on 300 passwords. Passwords that open the
+  Technos Japan Cup at once.
+- Nekketsu Kakutou Densetsu: fighter password generator and checker (12 kana: name, blood type, birthday, level,
+  style, one of 14 keys), checked against the game on 360 passwords. Level 32 fighters, any style for any fighter,
+  the two bosses as playable fighters, partner passwords for the cast.
+- Nekketsu! Street Basket: story password generator and checker (six hex digits: away and home wins against the
+  seven opponents, players, prize list), checked against the game on 300 passwords.
+- River City Ransom: pictures for all 20 kinds of shop in the generator; clips of the 13 unused sound effects and
+  of music `$3F`; the dialogue table (29 filler slots, misspelled stubs); the boss flags checked against the game's
+  tables, with Tex added; a coverage run of the Japanese cart.
+- The page works offline once opened and can be installed; footer link to the repository and this changelog.
+
 ## 0.1.0 (2026-11-11)
 - River City Ransom / Street Gangs: password generator and checker (33 characters: stats, Stamina, Max Power,
   techniques, money, belongings, boss flags), checked against the game's own decoder on 600 random passwords and

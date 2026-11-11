@@ -5,8 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kunio-kun Codes and Password Generator</title>
-<meta name="description" content="Passwords and secret codes for the NES and Famicom Kunio-kun games, starting with River City Ransom / Street Gangs: read from the games' own code and tested in emulators, with a password generator and checker.">
+<meta name="description" content="Passwords and secret codes for the NES and Famicom Kunio-kun games, from River City Ransom / Street Gangs to Nekketsu! Street Basket: read from the games' own code and tested in emulators, with a password generator and checker.">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c1130">
+<link rel="apple-touch-icon" href="docs/img/icon-192.png">
 <link rel="icon" type="image/png" href="docs/img/kunio.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +281,7 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
     <button type="button" id="theme"></button>
     <h1>Kunio-kun <span>Codes</span></h1>
     <p class="sub">Passwords and secret codes for the NES and Famicom Kunio-kun games, read from each game's own code and tested in
-      emulators. River City Ransom / Street Gangs and its Japanese original, Downtown Nekketsu Monogatari, and Nintendo World Cup are done; the others follow.</p>
+      emulators. River City Ransom / Street Gangs and its Japanese original, Downtown Nekketsu Monogatari, Nintendo World Cup, Ike Ike! Nekketsu Hockey-bu, Kunio-kun no Nekketsu Soccer League, Nekketsu Kakutou Densetsu and Nekketsu! Street Basket are done; the others follow.</p>
   </header>
 
   <nav id="picker" aria-label="Game">
@@ -316,6 +318,7 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
     <p class="hint legend" id="legend"></p>
   </details>
   <p class="hint">Fan research. Kunio-kun and River City are trademarks of their owners; this site is not affiliated with them.</p>
+  <footer><a href="https://github.com/maxxthunder/kunio"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/kunio</a><a href="https://github.com/maxxthunder/kunio/blob/main/CHANGELOG.md">v0.2.0</a></footer>
 </main>
 <dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt=""><figcaption id="shot_cap"></figcaption></figure>
   <button type="button" id="shot_close" aria-label="Close">✕</button></dialog>
@@ -341,13 +344,12 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 // River City Ransom: the accent is typed as ' after its letter (or as an accented letter); spaces and line breaks
 // between the three rows are dropped, except in the debug password, which is matched as its three words
 const rcrNorm = s => String(s).normalize("NFD").replace(/[\u0301´’`]/g, "'").replace(/\s+/g, "");
-// the shop that sells each item, by item number; shops with no picture here: the record shop (28-32), Merlin's
-// Mystery Shop (59-63), Merv's Burger Joint (68-80), the tea shop (100-104) and Mao's Place (120-123)
+// the shop that sells each item, by item number
 const RCR_SHOPS = [[1, 5, "bakery", "Metro Bakery"], [6, 10, "cookies", "Kate's Cookies"], [11, 15, "candy", "Amy's Sweet Tooth"],
-  [16, 19, "restaurant", "Chez Walle's"], [20, 27, "drugs", "Cedar Street Drugs"], [33, 42, "shoes", "Happy Feet Shoes"],
-  [43, 47, "toys", "Toys Galore"], [48, 53, "books", "Grotto Book Store"], [54, 58, "magazines", "Waterfront Books"],
-  [64, 67, "butcher", "Butcher Shop"], [81, 89, "chicken", "Hack's Chicken Shack"], [90, 94, "cafe", "Rise & Shine Cafe"],
-  [95, 99, "romancow", "The Roman Cow"], [105, 119, "sushi", "Sushi Bar"], [124, 125, "healthclub", "Pop's Health Club"]];
+  [16, 19, "restaurant", "Chez Walle's"], [20, 27, "drugs", "Cedar Street Drugs"], [28, 32, "cd", "CD Cellar"], [33, 42, "shoes", "Happy Feet Shoes"],
+  [43, 47, "toys", "Toys Galore"], [48, 53, "books", "Grotto Book Store"], [54, 58, "magazines", "Waterfront Books"], [59, 63, "merlin", "Merlin's Mystery Shop"],
+  [64, 67, "butcher", "Butcher Shop"], [68, 80, "mervs", "Merv's Burger Joint"], [81, 89, "chicken", "Hack's Chicken Shack"], [90, 94, "cafe", "Rise & Shine Cafe"],
+  [95, 99, "romancow", "The Roman Cow"], [100, 104, "tea", "The Tea Bag"], [105, 118, "sushi", "Sushi Bar"], [119, 123, "maos", "Mao's Place"], [124, 125, "healthclub", "Pop's Health Club"]];
 const rcrShop = n => RCR_SHOPS.find(([a, b]) => (n & 127) >= a && (n & 127) <= b);
 const RCR_SHIN = "MShinTechnosJapan";
 const rcrMoney = m => "$" + RCR.dollars(m).toFixed(2);
@@ -424,6 +426,74 @@ const GAMES = [
     },
     why: c => c.length === 4 ? "Not one of the twelve Japanese passwords." : c.length === 5 ? "The first three digits aren't one of the twelve match codes: the game would just start at match 1." : "",
     notes: { Passwords: "The first digits pick the match from a fixed list of twelve. Outside Japan the last two digits are the team, 00 to 12." } },
+  { id: "hockey", ns: HKY, family: "NES / Famicom", year: 1992, name: "Ike Ike! Nekketsu Hockey-bu", plat: "Famicom", regions: ["jp"], logo: "hockey_jp", main: "jp",
+    len: 4, shape: /^\d{4}$/, form: "four digits",
+    intro: "The scenario menu takes a four-digit password: one for each of the ten games, one for the sound test and one for a harder scenario.",
+    check(c) {
+      const d = HKY.decode(c);
+      if (!d) return null;
+      return { type: "stage", fields: d, group: "r" + d.row, order: d.row,
+        title: d.sound ? "Sound test" : d.hard ? "Hard scenario" : "Game " + d.game,
+        detail: d.sound ? "Music and sound effects by number." : d.hard ? "Starts at game 2, against " + HKY.TEAMS[1] + "." : "Against " + HKY.TEAMS[d.game - 1] + "." };
+    },
+    why: c => c.length === 4 ? "Not one of the twelve passwords: the game doesn't refuse it, it starts at game 1." : "",
+    notes: { Passwords: "The game compares the four digits with a fixed list of twelve." } },
+  { id: "league", ns: LG, family: "NES / Famicom", year: 1993, name: "Kunio-kun no Nekketsu Soccer League", plat: "Famicom", regions: ["jp"], logo: "league_jp", main: "jp",
+    len: 12, maxLen: 14, shape: /^[0-9A-Fa-f]{3} ?[0-9A-Fa-f]{3} ?[0-9A-Fa-f]{4}$/, form: "ten digits, 0-9 and A-F",
+    intro: "The Nekketsu League password holds your wins against each of the twelve teams and your points. Losses, draws and the difficulty are not in it.",
+    show: c => LG.values(c) ? LG.show(c) : c,
+    box(c) { return this.show(c); },
+    short: c => c.length < 10,
+    check(c) {
+      const d = LG.decode(c);
+      if (!d.ok) return null;
+      const s = d.state, cup = s.points >= 70 && d.total >= 36 ? " Goes straight to the Technos Japan Cup." : s.points >= 70 && d.total >= 16 ? " Brings up the offer to enter the Technos Japan Cup." : "";
+      return { type: "pw", fields: { wins: s.wins, points: s.points, key: d.key }, order: 2,
+        title: `${d.total} wins, ${s.points} points`,
+        detail: LG.SCREEN.map(i => `${LG.TEAMS[i]} ${s.wins[i]}`).join(", ") + `. Key ${d.key}.` + cup };
+    },
+    why: c => c.length === 10 ? "The check digits don't match the rest: the game doesn't refuse it, it starts a new league." : "",
+    notes: { Passwords: "Every record has four passwords, one per key. The game shows a new one on the league screen after each match." } },
+  { id: "kakutou", ns: KKD, family: "NES / Famicom", year: 1992, name: "Nekketsu Kakutou Densetsu", plat: "Famicom", regions: ["jp"], logo: "kakutou_jp", main: "jp",
+    len: 12, maxLen: 20, cased: true, shape: /^[ぁ-ゖ\s]{12,}$/, form: "12 kana",
+    intro: "A fighter's password holds the name, blood type, birthday, level and style. The stats and special moves are worked out again from those.",
+    norm: s => String(s).normalize("NFC").replace(/\s+/g, ""),
+    short: c => [...c].length < 12,
+    // on a card the twelve kana go on two rows of six, so they fit a narrow screen
+    show(c) { const k = [...this.norm(c)]; return k.length === 12 ? k.slice(0, 6).join("") + "\n" + k.slice(6).join("") : c; },
+    check(c) {
+      const d = KKD.decode(this.norm(c));
+      if (!d.ok) return null;
+      const f = d.fields;
+      return { type: "pw", fields: Object.assign({ key: d.key }, f), order: 2,
+        title: `${KKD.nameText(f.name) || "(no name)"}, level ${f.level}`,
+        detail: `Blood type ${KKD.BLOOD[f.blood]}. Born month ${f.month}, day ${f.day}. Style: ${KKD.STYLES[f.style].toLowerCase()}. Key ${d.key}.` };
+    },
+    why(c) {
+      const e = KKD.decode(this.norm(c)).error;
+      return e === "length" ? "A password is 12 kana, ぁ to ろ." : e === "key" ? "The 11th kana (the key) must be one of ぁ to ぎ."
+        : e === "check" ? "The check kana (the 12th) doesn't match the rest." : e === "range" ? "One of the first ten kana comes before the key or too far after it."
+        : e === "name" ? "The name in it uses a kana the game refuses." : "";
+    },
+    notes: { Passwords: "Every fighter has 56 passwords. A wrong one gets no message: the game goes back to asking for a name." } },
+  { id: "basket", ns: BSK, family: "NES / Famicom", year: 1993, name: "Nekketsu! Street Basket", plat: "Famicom", regions: ["jp"], logo: "basket_jp", main: "jp",
+    len: 6, shape: /^[0-9A-Fa-f]{6}$/, form: "six digits, 0-9 and A-F",
+    intro: "The story password holds which opponents you have beaten away and at home, the number of players and which prize list the game is using.",
+    short: c => c.length < 6,
+    check(c) {
+      const d = BSK.decode(c);
+      if (!d.ok) return null;
+      const f = d.fields, names = m => BSK.STAGES.filter((_, i) => m >> i & 1).join(", ") || "none";
+      return { type: "pw", fields: f, order: 2,
+        title: `${names(f.first) === "none" ? "A new story" : BSK.STAGES.filter((_, i) => f.first >> i & 1).length + " away and " + BSK.STAGES.filter((_, i) => f.second >> i & 1).length + " home wins"}, ${f.players} player${f.players > 1 ? "s" : ""}`,
+        detail: `Away wins: ${names(f.first)}. Home wins: ${names(f.second)}. Prize list ${f.value}.` };
+    },
+    why(c) {
+      const e = BSK.decode(c).error;
+      return e === "check" ? "The check digit (the fifth) doesn't match the rest." : e === "full" ? "Every game is won in this one: the game refuses a finished story."
+        : e === "count" ? "The away wins must be as many as the home wins, or one more." : e === "second" ? "The third digit can't be 8 or more." : "";
+    },
+    notes: { Passwords: "The games alternate, away then home, and the password must agree with that." } },
 ].filter(g => CODES[g.id] && CODES[g.id].length);
 </script>
 
@@ -490,7 +560,7 @@ const section = (game, e) => {
 const families = ["NES / Famicom"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
-const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }] };
+const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
@@ -725,12 +795,74 @@ const GEN = {
     GEN.nwc.fill = d => { $("m").value = d.match; if (!d.jp) $("t").value = d.team; };
     f();
   },
+  hockey() {
+    gen(`<div class="row">${sel("m", "Start at", [...HKY.TEAMS.map((t, i) => [i + 1, `Game ${i + 1}: ${t}`]), [HKY.SOUND, "Sound test"], [HKY.HARD, "Hard scenario"]], 1)}</div>`);
+    const f = () => setCode(HKY.encode(val("m")));
+    $("gen").onchange = f;
+    GEN.hockey.fill = d => { $("m").value = d.row; };
+    f();
+  },
+  league() {
+    const row = k => `<div class="grid4"><span class="field grow">${LG.LEAGUES[k]}</span>${LG.SCREEN.slice(k * 3, k * 3 + 3).map(i => sel("w" + i, LG.TEAMS[i] + " (wins)", range(0, 3), 0)).join("")}</div>`;
+    gen(`${[0, 1, 2, 3].map(row).join("")}
+      <div class="grid4">${num("pts", "Points", 0, 255, 0)}${sel("key", "Key (4 spellings)", range(0, 3), 0)}</div>
+      <p class="hint" id="cup"></p>`);
+    const hint = () => {
+      const wins = LG.TEAMS.map((_, i) => val("w" + i)), n = wins.reduce((a, b) => a + b, 0), p = val("pts");
+      $("cup").textContent = `${n} wins. ` + (p >= 70 && n >= 36 ? "Goes straight to the Technos Japan Cup." : p >= 70 && n >= 16 ? "Brings up the offer to enter the Technos Japan Cup."
+        : "The cup needs 70 points and 16 wins (36 wins to go straight in).");
+      return { wins, points: p };
+    };
+    const f = () => setCode(LG.show(LG.encode(hint(), val("key"))));
+    $("gen").onchange = f;
+    GEN.league.fill = d => { d.wins.forEach((w, i) => { $("w" + i).value = w; }); $("pts").value = d.points; $("key").value = d.key; hint(); };
+    f();
+  },
+  kakutou() {
+    gen(`<div class="grid4"><label class="field grow">Name (up to 5 kana)<input type="text" id="kname" maxlength="5" value="くにお"></label>
+        ${sel("blood", "Blood type", KKD.BLOOD.map((b, i) => [i, b]), 0)}${sel("style", "Style", KKD.STYLES.map((b, i) => [i, b]), 0)}${num("level", "Level", 1, 32, 1)}</div>
+      <div class="grid4">${num("month", "Birth month", 0, 15, 1)}${num("day", "Birth day", 0, 31, 1)}${sel("key", "Key (14 of the 56 spellings)", range(0, 13), 0)}
+        ${sel("cast", "Fill in one of the cast", [[-1, "-"], ...KKD.CAST.map((c, i) => [i, c[0] + (i > 15 ? " (boss)" : "")])], -1)}</div>
+      <p class="hint" id="khint"></p>`);
+    // a cast member's own name, blood type, birthday and style: what a partner password needs
+    $("cast").oninput = () => { const i = val("cast"); if (i >= 0) { const d = KKD.castFields(i, val("level")); $("kname").value = KKD.CAST[i][0]; for (const k of ["blood", "style", "month", "day"]) $(k).value = d[k]; } };
+    const f = () => {
+      const t = KKD.nameTiles($("kname").value.trim()).slice(0, 5), bad = !t.every(KKD.nameOk);
+      const ci = KKD.CAST.findIndex(c => c[0] === $("kname").value.trim());
+      $("khint").textContent = bad ? "The name can use ぁ-ん (not ゎ ゐ ゑ) and ー." : ci > 15 ? "This name is one of the two bosses: the fighter is the boss."
+        : ci >= 0 ? "This name is one of the cast: the fighter is that character. With their own blood type, birthday and style it also works as a partner password." : "";
+      if (!bad) setCode(KKD.encode({ blood: val("blood"), name: t, level: val("level"), month: val("month"), day: val("day"), style: val("style") }, val("key")));
+    };
+    $("gen").onchange = f; $("kname").oninput = f;
+    GEN.kakutou.fill = d => { $("kname").value = KKD.nameText(d.name); for (const k of ["blood", "style", "level", "month", "day", "key"]) $(k).value = d[k]; };
+    f();
+  },
+  basket() {
+    const box = (p, i) => `<label class="field"><input type="checkbox" id="${p}${i}"> ${BSK.STAGES[i]}</label>`;
+    gen(`<div class="row"><span class="field grow">Away wins</span>${BSK.STAGES.map((_, i) => box("a", i)).join("")}</div>
+      <div class="row"><span class="field grow">Home wins</span>${BSK.STAGES.map((_, i) => box("h", i)).join("")}</div>
+      <div class="grid4">${sel("players", "Players", [[1, "1"], [2, "2"]], 1)}${sel("value", "Prize list", range(0, 15, v => v < 4 ? v : v + " (not used by the game)"), 3)}</div>
+      <p class="hint" id="bhint"></p>`);
+    const mask = p => BSK.STAGES.reduce((m, _, i) => m | ($(p + i).checked ? 1 << i : 0), 0);
+    const f = () => {
+      const c = BSK.encode({ first: mask("a"), second: mask("h"), value: val("value"), players: val("players") }), d = BSK.decode(c);
+      $("bhint").textContent = d.ok ? "" : d.error === "full" ? "With every game won the story is over, and the game refuses the password." : "The game refuses this: the away wins must be as many as the home wins, or one more.";
+      setCode(c);
+    };
+    $("gen").onchange = f;
+    GEN.basket.fill = d => { BSK.STAGES.forEach((_, i) => { $("a" + i).checked = !!(d.first >> i & 1); $("h" + i).checked = !!(d.second >> i & 1); }); $("players").value = d.players; $("value").value = d.value; $("bhint").textContent = ""; };
+    f();
+  },
 };
 // a valid code typed into the box also sets the generator to match
 const GEN_LOAD = {
   rcr: (c, k) => { if (k.fields) GEN.rcr.fill(k.fields); },
   dnm: (c, k) => { if (k.fields) GEN.dnm.fill(k.fields); },
   nwc: (c, k) => { if (k.fields) GEN.nwc.fill(k.fields); },
+  hockey: (c, k) => { if (k.fields) GEN.hockey.fill(k.fields); },
+  league: (c, k) => { if (k.fields) GEN.league.fill(k.fields); },
+  kakutou: (c, k) => { if (k.fields) GEN.kakutou.fill(k.fields); },
+  basket: (c, k) => { if (k.fields) GEN.basket.fill(k.fields); },
 };
 
 // ---------- codes list ----------
@@ -738,7 +870,7 @@ const GEN_LOAD = {
 const shotFor = (id, e) => e.img || (isPw(g, e) ? (SHOTS[id] || []).find(f => new RegExp(`(^|_)${e.code.replace(/[^\w]/g, "")}(_|\\.)`).test(f)) : "");
 const thumb = (e, f) => f ? `<button type="button" class="thumb" data-img="docs/img/${g.id}/${esc(f)}" data-cap="${esc(e.code)}"><img src="docs/img/${g.id}/${esc(f)}" alt="Screenshot: ${esc(e.code)}" loading="lazy"></button>` : "";
 // recordings of a card's sounds (docs/audio/<g>/<name>.mp3), one button each, labelled by file name
-const clips = e => e.audio ? `<div class="clips">${e.audio.map(f => { const n = f.split("/").pop().replace(".mp3", "").replace("_", " ");
+const clips = e => e.audio ? `<div class="clips">${e.audio.map(f => { const n = f.split("/").pop().replace(/\.\w+$/, "").replace("_", " ");
   return `<button type="button" class="clip" data-src="docs/audio/${esc(f)}" aria-pressed="false" aria-label="Play ${esc(n)}"><i class="vi fa-solid ${ICON.play}" aria-hidden="true"></i> ${esc(n)}</button>`; }).join("")}</div>` : "";
 const mark = s => s === "new" ? '<span class="mk">★ New</span>' : "";
 const ipsList = files => files.length ? `<ul class="ips">${files.map(f =>
@@ -851,6 +983,8 @@ const fromHash = () => linked(location.hash.slice(1));
 if (GAMES.some(x => x.id === fromHash())) pickGame(fromHash());
 else if (GAMES.some(x => x.id === saved.game)) pickGame(saved.game);
 addEventListener("hashchange", () => { if (GAMES.some(x => x.id === fromHash()) && (!g || g.id !== fromHash())) pickGame(fromHash()); });
+// keep a copy for offline use (sw.js); file:// and old browsers just skip it
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>

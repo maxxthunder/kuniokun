@@ -1,0 +1,418 @@
+# never-executed code (traced)
+cond  01:BBB8-BBBC     5 bytes    2 ins  from: 01:BBB6 fall
+cond  01:BBC1-BBC2     2 bytes    1 ins  from: 01:BBBF fall
+cond  01:BC40-BC44     5 bytes    2 ins  from: 01:BC3E fall
+cond  01:BC49-BC4D     5 bytes    2 ins  from: 01:BC47 fall
+cond  02:962F-9634     6 bytes    2 ins  from: 02:962D fall
+cond  02:963C-9641     6 bytes    2 ins  from: 02:963A fall
+cond  02:97A4-97A6     3 bytes    1 ins  from: 02:97A2 fall
+cond  02:97B7-97BA     4 bytes    2 ins  from: 02:97B5 fall
+cond  02:97C3-97C6     4 bytes    2 ins  from: 02:97C1 fall
+cond  02:980F-9812     4 bytes    2 ins  from: 02:980D fall
+cond  02:982D-982F     3 bytes    1 ins  from: 02:982B fall
+dead  02:9831-98B2   130 bytes   64 ins  from: 02:97A4 JMP*, 02:97B7 JSR*, 02:97C3 JSR*, 02:980F JSR*
+cond  02:98C3-98CF    13 bytes    6 ins  from: 02:98C1 fall
+dead  02:98D1-9900    48 bytes   23 ins  from: 02:982D JSR*, 02:98C3 JSR*
+cond  02:9913-9917     5 bytes    3 ins  from: 02:990F BMI
+cond  02:9A94-9A96     3 bytes    1 ins  from: 02:9A8F BCC
+cond  02:9B45-9B51    13 bytes    6 ins  from: 02:9B36 BMI
+cond  02:9B5A-9B65    12 bytes    5 ins  from: 02:9B58 fall
+cond  02:9B6D-9B82    22 bytes    9 ins  from: 02:9B6B fall
+cond  02:9BEB-9C59   111 bytes   49 ins  from: 02:9BD9 BMI, 02:9BE1 BCS, 02:9BE9 fall
+cond  02:9C65-9C68     4 bytes    2 ins  from: 02:9C63 fall
+cond  02:9C9A-9CAB    18 bytes   10 ins  from: 02:9C98 fall
+dead  02:9CAE-9CC2    21 bytes   11 ins  from: 02:9CAA BCS*
+cond  03:AD04-AD08     5 bytes    2 ins  from: 03:ACE0 BNE
+cond  03:AD59-AD8F    55 bytes   22 ins  from: 03:AD57 fall
+cond  03:ADB0-ADDA    43 bytes   17 ins  from: 03:ADAE fall
+cond  03:AE0C-AE18    13 bytes    5 ins  from: 03:ADF3 BNE
+cond  03:AE93-AEBA    40 bytes   18 ins  from: 03:AE91 fall
+cond  03:AF89-AF8D     5 bytes    2 ins  from: 03:AF87 fall
+cond  03:AF9B-AFAE    20 bytes    8 ins  from: 03:AF99 fall, 0C:80B7 JSR
+cond  03:B03D-B03D     1 bytes    1 ins  from: 03:B03B fall
+cond  03:B3F2-B3F4     3 bytes    2 ins  from: 03:B3F0 fall
+cond  03:B42D-B435     9 bytes    3 ins  from: 03:B422 BNE
+cond  03:B44C-B454     9 bytes    3 ins  from: 03:B441 BNE
+cond  03:B46B-B473     9 bytes    3 ins  from: 03:B460 BNE
+cond  03:B47B-B47D     3 bytes    2 ins  from: 03:B479 fall
+cond  03:B49B-B4C3    41 bytes   18 ins  from: 03:B48E BEQ
+cond  03:B5AE-B5E0    51 bytes   24 ins  from: 03:B590 BEQ
+cond  03:B68B-B690     6 bytes    3 ins  from: 03:B689 fall
+cond  03:BBFA-BC04    11 bytes    4 ins  from: 03:BBED BNE, 03:BBF5 BNE
+cond  03:BC8F-BC99    11 bytes    4 ins  from: 03:BC82 BNE, 03:BC8A BNE
+cond  03:BE16-BE1C     7 bytes    4 ins  from: 03:BE14 fall
+cond  04:802D-8049    29 bytes   11 ins  from: 04:802B fall
+cond  04:805D-805E     2 bytes    2 ins  from: 04:805B fall
+cond  04:8066-806A     5 bytes    3 ins  from: 04:8064 fall
+cond  04:8114-8115     2 bytes    1 ins  from: 04:8112 fall
+cond  04:8179-817D     5 bytes    2 ins  from: 04:8177 fall
+cond  04:8BDA-8C85   172 bytes   72 ins  from: 04:8BCC BNE, 04:8BD7 BNE
+dead  04:8EC7-8F28    98 bytes   45 ins  from: 04:9D23 JSR*
+dead  04:9522-9538    23 bytes    9 ins  from: 04:8C18 JSR*
+dead  04:9926-996D    72 bytes   37 ins  from: 04:9C7A JSR*, 04:9DBA JSR*, 04:9DE5 JSR*
+dead  04:9A58-9AC2   107 bytes   51 ins  from: 04:8C35 JSR*, 04:8C38 JSR*
+dead  04:9C5C-9C84    41 bytes   17 ins  from: 04:8C3B JSR*
+dead  04:9D04-9E2D   298 bytes  127 ins  from: 04:8C69 JSR*
+cond  07:BE4E-BE58    11 bytes    5 ins  from: 07:BE47 BCS
+cond  07:BE76-BE77     2 bytes    1 ins  from: 07:BE74 fall
+cond  08:8154-815E    11 bytes    6 ins  from: 08:8152 fall
+cond  08:82A9-82B1     9 bytes    4 ins  from: 08:82A7 fall
+cond  08:8372-8372     1 bytes    1 ins  from: 08:8370 fall
+cond  08:8983-898E    12 bytes    5 ins  from: 08:8981 fall
+cond  08:8996-89A1    12 bytes    5 ins  from: 08:8994 fall
+cond  08:89AC-89B7    12 bytes    5 ins  from: 08:89A7 BNE
+cond  08:89CC-89D7    12 bytes    5 ins  from: 08:89CA fall
+cond  08:89DF-89EA    12 bytes    5 ins  from: 08:89DD fall
+cond  08:89F5-8A00    12 bytes    5 ins  from: 08:89F0 BNE
+cond  08:8A0D-8A22    22 bytes    9 ins  from: 08:8A03 BEQ, 08:8A07 BEQ, 08:8A0B fall
+cond  08:8A2B-8A3D    19 bytes    8 ins  from: 08:8A25 BEQ, 08:8A29 fall
+cond  08:8A42-8A5C    27 bytes   11 ins  from: 08:8A40 fall
+cond  08:8A66-8A71    12 bytes    5 ins  from: 08:8A64 fall
+cond  08:8A7B-8A7F     5 bytes    2 ins  from: 08:8A79 fall
+cond  08:8A84-8A88     5 bytes    2 ins  from: 08:8A82 fall
+cond  08:8A8D-8A91     5 bytes    2 ins  from: 08:8A8B fall
+cond  08:8A9C-8AA0     5 bytes    2 ins  from: 08:8A9A fall
+cond  08:8AF0-8AF1     2 bytes    1 ins  from: 08:8AEE fall
+cond  08:8B1E-8B20     3 bytes    2 ins  from: 08:8B1C fall
+cond  08:8C0F-8C2A    28 bytes   14 ins  from: 08:8C0D fall
+cond  08:8C9C-8CB0    21 bytes    9 ins  from: 08:8C9A fall
+cond  08:8D10-8D17     8 bytes    3 ins  from: 08:8D0E fall
+cond  08:8D33-8D4B    25 bytes   10 ins  from: 08:8D25 BEQ, 08:8D29 BEQ, 08:8D2D BEQ, 08:8D31 fall
+cond  08:8D7F-8D80     2 bytes    1 ins  from: 08:8D76 BCC, 08:8D7A BCC
+cond  08:8DFD-8E06    10 bytes    4 ins  from: 08:8DFB fall
+cond  08:8E3A-8E45    12 bytes    5 ins  from: 08:8E0E BEQ, 08:8E12 BEQ
+cond  08:8E62-8E67     6 bytes    3 ins  from: 08:8E60 fall
+cond  08:8EC0-8EC4     5 bytes    2 ins  from: 08:8EBE fall
+cond  08:9059-907F    39 bytes   20 ins  from: 08:9057 fall
+cond  08:90A5-90A6     2 bytes    2 ins  from: 08:90A3 fall
+cond  08:914E-9151     4 bytes    2 ins  from: 08:914C fall
+cond  08:916E-9178    11 bytes    5 ins  from: 08:916C fall
+cond  08:9216-9228    19 bytes    9 ins  from: 08:9214 fall
+cond  09:A030-A043    20 bytes    8 ins  from: 09:A02E fall
+cond  09:A0BB-A0CD    19 bytes    7 ins  from: 09:A0B9 fall
+cond  09:A0F6-A100    11 bytes    4 ins  from: 09:A0F4 fall
+cond  09:A10A-A10F     6 bytes    3 ins  from: 09:A108 fall
+cond  09:A26D-A26E     2 bytes    1 ins  from: 09:A26B fall
+cond  09:A4B1-A4BA    10 bytes    5 ins  from: 09:A4AF fall
+cond  09:A4DF-A4E1     3 bytes    1 ins  from: 09:A4DD fall
+cond  09:A5DF-A5FE    32 bytes   14 ins  from: 09:A5DD fall
+cond  09:A64D-A652     6 bytes    2 ins  from: 09:A64B fall
+cond  09:A66B-A690    38 bytes   17 ins  from: 09:A650 JMP*, 09:A669 fall
+cond  09:A6C3-A6C9     7 bytes    3 ins  from: 09:A6C1 fall
+dead  09:A6D4-A6DD    10 bytes    5 ins  from: 09:A6C8 BCC*
+cond  09:A737-A73C     6 bytes    4 ins  from: 09:A735 fall
+cond  09:A764-A767     4 bytes    2 ins  from: 09:A762 fall
+cond  09:A790-A7B5    38 bytes   20 ins  from: 09:A6D8 JSR*, 09:A77E BNE, 09:A78C BEQ, 09:A78E fall
+cond  09:B3D4-B3D6     3 bytes    1 ins  from: 09:B3D2 fall
+cond  09:B414-B414     1 bytes    1 ins  from: 09:B412 fall
+cond  09:B4A5-B501    93 bytes   40 ins  from: 09:B3D4 JMP*, 09:B478 BCS, 0C:95B0 JSR, 0C:961E JSR, 0C:98AE JSR
+cond  09:B705-B706     2 bytes    2 ins  from: 09:B703 fall
+cond  09:B8F4-B8F8     5 bytes    2 ins  from: 09:B8E2 BMI, 09:B8E4 BEQ
+cond  09:B919-B91C     4 bytes    2 ins  from: 09:B917 fall
+cond  09:B93C-B93F     4 bytes    2 ins  from: 09:B93A fall
+cond  09:BB18-BB24    13 bytes    6 ins  from: 09:BB16 fall
+cond  09:BBB5-BBB6     2 bytes    1 ins  from: 09:BBB3 fall
+cond  0A:8074-807A     7 bytes    3 ins  from: 0A:8072 fall
+cond  0A:826D-827A    14 bytes    5 ins  from: 0A:826B fall
+cond  0A:828C-8293     8 bytes    3 ins  from: 0A:828A fall
+cond  0A:8380-8383     4 bytes    4 ins  from: 0A:837E fall
+cond  0A:846F-8486    24 bytes   10 ins  from: 0A:846D fall
+cond  0A:859D-85A1     5 bytes    2 ins  from: 0A:859B fall
+cond  0A:85B6-85B8     3 bytes    1 ins  from: 0A:85B4 fall
+cond  0B:B928-B937    16 bytes    7 ins  from: 0B:B926 fall
+cond  0B:BAE1-BAEE    14 bytes    6 ins  from: 0B:BADF fall
+cond  0B:BAF2-BAFA     9 bytes    4 ins  from: 0B:BAF0 fall
+cond  0B:BAFE-BB0B    14 bytes    6 ins  from: 0B:BAFC fall
+cond  0B:BB0F-BB30    34 bytes   13 ins  from: 0B:BAEC JMP*, 0B:BAF5 BPL*, 0B:BB06 BCC*, 0B:BB0D fall
+cond  0C:8048-805B    20 bytes    8 ins  from: 0C:8046 fall
+cond  0C:806F-8087    25 bytes   10 ins  from: 0C:806D fall
+cond  0C:80C6-80CA     5 bytes    3 ins  from: 0C:80B5 BNE
+cond  0C:8111-8112     2 bytes    1 ins  from: 0C:810F fall
+cond  0C:82A8-82C2    27 bytes   11 ins  from: 0C:82A6 fall
+cond  0C:8451-845B    11 bytes    5 ins  from: 0C:8447 BCC, 0C:844F fall
+dead  0C:845E-84A2    69 bytes   34 ins  from: 0C:845A BMI*
+dead  0C:84D0-84F5    38 bytes   22 ins  from: 0C:82A8 JSR*
+dead  0C:8550-8561    18 bytes    9 ins  from: 0C:82B8 JSR*
+cond  0C:8580-8580     1 bytes    1 ins  from: 0C:857E fall
+cond  0C:861E-861E     1 bytes    1 ins  from: 0C:861C fall
+cond  0C:8642-8644     3 bytes    1 ins  from: 0C:8640 fall
+cond  0C:86F6-86FC     7 bytes    4 ins  from: 0C:86F4 fall
+cond  0C:888E-888F     2 bytes    1 ins  from: 0C:888C fall
+cond  0C:88C6-88C7     2 bytes    1 ins  from: 0C:88C4 fall
+cond  0C:9271-9271     1 bytes    1 ins  from: 0C:926F fall
+cond  0C:96B7-96C0    10 bytes    4 ins  from: 0C:96B5 fall
+cond  0C:97D5-97D6     2 bytes    1 ins  from: 0C:97D1 BMI, 0C:97D3 fall
+cond  0C:9865-986B     7 bytes    3 ins  from: 0C:9863 fall
+cond  0C:9A8A-9A90     7 bytes    3 ins  from: 0C:9A88 fall
+cond  0C:9AE1-9AE8     8 bytes    4 ins  from: 0C:9ADF fall
+cond  0C:9AF7-9B08    18 bytes    8 ins  from: 0C:9AF5 fall
+cond  0C:9B0E-9B27    26 bytes   12 ins  from: 0C:9B0C fall
+cond  0C:9B30-9B41    18 bytes    9 ins  from: 0C:9B2A BEQ, 0C:9B2E fall
+cond  0C:9C07-9C0F     9 bytes    4 ins  from: 0C:9BFB BNE, 0C:9C01 BCC, 0C:9C05 fall
+cond  0C:9C57-9C5A     4 bytes    2 ins  from: 0C:9C55 fall
+cond  0C:9CA6-9CAE     9 bytes    5 ins  from: 0C:9CA4 fall
+cond  0C:9D14-9D16     3 bytes    1 ins  from: 0C:9D12 fall
+cond  0C:9D25-9D3C    24 bytes   11 ins  from: 0C:9D23 fall, 0C:9D49 BNE*
+dead  0C:9D3E-9D4A    13 bytes    6 ins  from: 0C:9D2E BNE*
+cond  0C:9D56-9D65    16 bytes    8 ins  from: 0C:9D50 BEQ, 0C:9D54 fall
+cond  0C:9D83-9D84     2 bytes    1 ins  from: 0C:9D81 fall
+cond  0C:9DA3-9DBE    28 bytes   12 ins  from: 0C:9D64 BEQ*, 0C:9DA1 fall
+cond  0C:9DCE-9DD4     7 bytes    4 ins  from: 0C:9DCC fall
+cond  0C:9F76-9F8A    21 bytes   10 ins  from: 0C:9F74 fall
+cond  0C:9FC9-9FCB     3 bytes    1 ins  from: 0C:9FC7 fall
+cond  0C:9FD8-9FE4    13 bytes    6 ins  from: 0C:9FD6 fall
+cond  0D:A0DC-A127    76 bytes   33 ins  from: 0D:A0DA fall, 0D:A4D0 JSR*, 0D:A779 JMP*
+cond  0D:A12D-A15F    51 bytes   20 ins  from: 0D:A12B fall
+cond  0D:A1F3-A227    53 bytes   24 ins  from: 0D:A1F1 fall
+cond  0D:A23E-A241     4 bytes    2 ins  from: 0D:A23C fall
+cond  0D:A24F-A274    38 bytes   16 ins  from: 0D:A24D fall
+cond  0D:A3EB-A3F1     7 bytes    3 ins  from: 0D:A3E9 fall
+cond  0D:A46F-A47D    15 bytes    7 ins  from: 0D:A46D fall
+cond  0D:A4D0-A4DA    11 bytes    5 ins  from: 0D:A4CE fall, 0D:A4E0 BEQ
+cond  0D:A4ED-A504    24 bytes   13 ins  from: 0D:A4EB fall
+cond  0D:A50D-A515     9 bytes    4 ins  from: 0D:A50B fall
+cond  0D:A565-A574    16 bytes    8 ins  from: 0D:A563 fall
+cond  0D:A5E8-A5E9     2 bytes    1 ins  from: 0D:A5E6 fall
+cond  0D:A611-A61C    12 bytes    5 ins  from: 0D:A60F fall
+cond  0D:A623-A62C    10 bytes    5 ins  from: 0D:A621 fall
+cond  0D:A668-A669     2 bytes    2 ins  from: 0D:A666 fall
+cond  0D:A6AF-A6B0     2 bytes    1 ins  from: 0D:A6AD fall
+cond  0D:A6EB-A6F4    10 bytes    4 ins  from: 0D:A6E9 fall, 0D:A70C JMP*
+cond  0D:A6FD-A70E    18 bytes    7 ins  from: 0D:A6C1 BNE, 0D:A6FB fall
+cond  0D:A779-A77B     3 bytes    1 ins  from: 0D:A771 BEQ
+cond  0D:A858-A85A     3 bytes    1 ins  from: 0D:A856 fall
+cond  0D:A8AF-A8B0     2 bytes    1 ins  from: 0D:A8AD fall
+cond  0D:A8C2-A8CB    10 bytes    5 ins  from: 0D:A8C0 fall
+cond  0D:A8DC-A8E4     9 bytes    4 ins  from: 0D:A8DA fall
+cond  0D:A910-A91F    16 bytes    9 ins  from: 0D:A90E fall
+cond  0D:A92E-A960    51 bytes   22 ins  from: 0D:A92C fall
+cond  0D:AACC-AAD0     5 bytes    2 ins  from: 0D:AACA fall
+cond  0D:AAEB-AAEE     4 bytes    2 ins  from: 0D:AAE9 fall
+cond  0D:ABA8-ABB4    13 bytes    5 ins  from: 0D:ABA6 fall
+cond  0D:AC82-AC96    21 bytes    9 ins  from: 04:8C1B JSR*, 0D:AC2C BCS
+cond  0D:AD5B-AD5C     2 bytes    1 ins  from: 0D:AD59 fall
+cond  0D:ADA9-ADAA     2 bytes    1 ins  from: 0D:ADA7 fall
+cond  0D:ADB5-ADBD     9 bytes    4 ins  from: 0D:ADB3 fall
+cond  0D:ADE5-ADE6     2 bytes    1 ins  from: 0D:ADE3 fall
+cond  0D:ADEE-ADF0     3 bytes    2 ins  from: 0D:ADEC fall
+cond  0D:AE1A-AE1B     2 bytes    1 ins  from: 0D:AE18 fall
+cond  0D:AE47-AE4A     4 bytes    2 ins  from: 0D:AE45 fall
+cond  0D:AE59-AE5A     2 bytes    1 ins  from: 0D:AE57 fall
+cond  0D:AEEF-AF06    24 bytes   12 ins  from: 0D:AEED fall
+cond  0D:AFB4-AFBA     7 bytes    3 ins  from: 0D:AFB2 fall
+cond  0D:B11B-B189   111 bytes   48 ins  from: 0D:B119 fall
+cond  0D:B3D0-B3E3    20 bytes    8 ins  from: 0D:B3CE fall
+cond  0D:B436-B441    12 bytes    6 ins  from: 0D:B434 fall
+cond  0D:B481-B486     6 bytes    3 ins  from: 0D:B47F fall
+cond  0D:B49D-B4B0    20 bytes    9 ins  from: 0D:B42E BNE
+cond  0D:B53F-B542     4 bytes    2 ins  from: 0D:B53D fall
+cond  0D:B558-B558     1 bytes    1 ins  from: 0D:B556 fall
+cond  0D:B57D-B581     5 bytes    2 ins  from: 0D:B562 BEQ, 0D:B566 BEQ, 0D:B56A BEQ, 0D:B56E BEQ, 0D:B572 BEQ, 0D:B576 BEQ
+cond  0D:B672-B6B4    67 bytes   26 ins  from: 0D:B666 BCC
+cond  0D:B70D-B70D     1 bytes    1 ins  from: 0D:B708 BCC
+cond  0D:B71D-B721     5 bytes    2 ins  from: 0D:B71B fall
+cond  0E:C140-C140     1 bytes    1 ins  from: 0E:C13E fall
+cond  0E:C154-C155     2 bytes    1 ins  from: 0E:C152 fall
+cond  0E:C486-C486     1 bytes    1 ins  from: 0E:C484 fall
+cond  0E:C787-C789     3 bytes    1 ins  from: 0E:C772 BCC
+cond  0E:C816-C83D    40 bytes   21 ins  from: 0E:C805 BNE
+cond  0E:C903-C90B     9 bytes    5 ins  from: 0E:C8DF BCS
+cond  0E:CB36-CB42    13 bytes    5 ins  from: 0E:CB34 fall
+cond  0E:CB4D-CB55     9 bytes    3 ins  from: 0E:CB45 BNE
+cond  0E:CBE4-CC00    29 bytes   11 ins  from: 0E:CBE2 fall
+cond  0E:CC05-CC24    32 bytes   13 ins  from: 0E:CC03 fall
+cond  0E:CC54-CC70    29 bytes   11 ins  from: 0E:CC52 fall
+cond  0E:CC74-CC90    29 bytes   11 ins  from: 0E:CC27 BNE
+cond  0E:CC9C-CC9C     1 bytes    1 ins  from: 0E:CC9A fall
+cond  0E:CEFA-CEFE     5 bytes    2 ins  from: 0E:CEF8 fall
+cond  0E:D11D-D120     4 bytes    2 ins  from: 0E:D11B fall
+cond  0E:D12A-D12A     1 bytes    1 ins  from: 0E:D128 fall
+cond  0E:D184-D188     5 bytes    2 ins  from: 0E:D182 fall
+cond  0E:D205-D206     2 bytes    1 ins  from: 0E:D203 fall
+cond  0E:D24C-D253     8 bytes    4 ins  from: 0E:D24A fall
+cond  0E:D288-D28B     4 bytes    2 ins  from: 0E:D286 fall
+cond  0E:D299-D29C     4 bytes    2 ins  from: 0E:D297 fall
+cond  0E:D2B9-D2C4    12 bytes    6 ins  from: 0E:D2B7 fall
+cond  0E:D2D9-D2F6    30 bytes   14 ins  from: 0E:D2D7 fall
+cond  0E:D38F-D399    11 bytes    5 ins  from: 0E:D38D fall
+cond  0E:D3ED-D3F5     9 bytes    5 ins  from: 0E:D3EB fall
+cond  0E:D420-D424     5 bytes    3 ins  from: 0E:D41E fall
+cond  0E:D46F-D46F     1 bytes    1 ins  from: 0E:D46D fall
+cond  0E:D554-D556     3 bytes    1 ins  from: 0E:D50D BCC
+dead  0E:D564-D5D6   115 bytes   65 ins  from: 0E:D554 JSR*
+cond  0E:D63D-D647    11 bytes    6 ins  from: 0E:D63B fall
+cond  0E:D662-D664     3 bytes    2 ins  from: 0E:D660 fall
+cond  0E:D7DE-D7DF     2 bytes    1 ins  from: 0E:D7DC fall
+cond  0E:D7F5-D7FC     8 bytes    4 ins  from: 0E:D7F3 fall
+cond  0E:D849-D84B     3 bytes    1 ins  from: 0E:D847 fall
+cond  0E:D853-D855     3 bytes    1 ins  from: 0E:D851 fall
+cond  0E:D864-D888    37 bytes   16 ins  from: 0E:D862 fall
+cond  0E:D8E6-D8E8     3 bytes    1 ins  from: 0E:D8E4 fall
+cond  0E:D901-D903     3 bytes    1 ins  from: 0E:D8FF fall
+cond  0E:D92F-D989    91 bytes   43 ins  from: 0E:D92D fall
+cond  0E:D9C3-D9CE    12 bytes    4 ins  from: 0E:D9C1 fall
+cond  0E:D9D3-D9E6    20 bytes    8 ins  from: 0E:D9CC JMP*, 0E:D9D1 fall
+cond  0E:DA74-DA78     5 bytes    2 ins  from: 0E:DA72 fall
+cond  0E:DA84-DA86     3 bytes    1 ins  from: 0E:DA82 fall
+cond  0E:DB10-DB13     4 bytes    2 ins  from: 0E:DB0A BNE, 0E:DB0E fall
+cond  0E:DB1C-DB1D     2 bytes    1 ins  from: 0E:DB16 BCC, 0E:DB1A fall
+cond  0E:DB35-DB38     4 bytes    2 ins  from: 0E:DB2F BNE, 0E:DB33 fall
+cond  0E:DB6A-DB6B     2 bytes    1 ins  from: 0E:DB68 fall
+cond  0E:DBBE-DBD1    20 bytes    9 ins  from: 0E:DBBC fall
+dead  0E:DE62-DEB9    88 bytes   51 ins  from: 0E:D5AD JSR*, 0E:D9C6 JSR*, 0E:D9D3 JSR*
+cond  0E:DECC-DED3     8 bytes    4 ins  from: 0E:DECA fall
+cond  0E:DF88-DF8D     6 bytes    6 ins  from: 0E:DF80 BCS, 0E:DF86 fall
+cond  0E:DFD1-DFD6     6 bytes    6 ins  from: 0E:DFC7 BCS, 0E:DFCF fall
+cond  0F:E110-E110     1 bytes    1 ins  from: 0F:E10E fall
+dead  0F:E679-E6AE    54 bytes   28 ins  from: 0F:FA53 JSR*
+cond  0F:E6EA-E6F7    14 bytes    7 ins  from: 0F:E6CD BMI, 0F:E6E8 fall
+dead  0F:E702-E72E    45 bytes   22 ins  from: 0F:E681 JSR*, 0F:E687 JSR*
+cond  0F:EC0C-EC0D     2 bytes    1 ins  from: 0F:EC0A fall
+cond  0F:EC26-EC34    15 bytes    7 ins  from: 0F:EC24 fall
+cond  0F:EC54-EC5D    10 bytes    5 ins  from: 0F:EC52 fall
+cond  0F:EC71-EC72     2 bytes    1 ins  from: 0F:EC6F fall
+dead  0F:ECAA-ED0F   102 bytes   44 ins  from: 0F:F46E JSR*
+cond  0F:ED5F-ED5F     1 bytes    1 ins  from: 0F:ED5D fall
+cond  0F:EDD6-EDF1    28 bytes   17 ins  from: 0F:EDD4 fall
+cond  0F:EED5-EEDF    11 bytes    4 ins  from: 0F:EED3 fall
+cond  0F:F155-F156     2 bytes    1 ins  from: 0F:F147 BNE
+cond  0F:F2E7-F2EC     6 bytes    2 ins  from: 0F:F2E2 BNE
+cond  0F:F30D-F31B    15 bytes    6 ins  from: 0F:F30B fall
+cond  0F:F329-F32E     6 bytes    2 ins  from: 0F:F327 fall
+cond  0F:F33D-F342     6 bytes    2 ins  from: 0F:F33B fall
+cond  0F:F34A-F353    10 bytes    4 ins  from: 0F:F345 BNE, 0F:F347 fall
+cond  0F:F392-F392     1 bytes    1 ins  from: 0F:F390 fall
+cond  0F:F3F7-F3F9     3 bytes    1 ins  from: 0F:F3F5 fall
+cond  0F:F40C-F415    10 bytes    4 ins  from: 0F:F40A fall
+cond  0F:F427-F470    74 bytes   30 ins  from: 0F:F425 fall
+dead  0F:F47A-F499    32 bytes   15 ins  from: 0F:F3F7 JSR*, 0F:F413 JSR*
+cond  0F:F4DA-F4DE     5 bytes    2 ins  from: 0F:F4D8 fall
+cond  0F:F539-F557    31 bytes   11 ins  from: 0F:F537 fall
+cond  0F:F567-F56E     8 bytes    3 ins  from: 0F:F565 fall
+cond  0F:F58F-F59C    14 bytes    5 ins  from: 0F:F58A BCS, 0F:F58D fall
+cond  0F:F5AF-F5B2     4 bytes    2 ins  from: 0F:F5AD fall
+cond  0F:F5B6-F5C3    14 bytes    6 ins  from: 0F:F5B4 fall
+cond  0F:F608-F610     9 bytes    4 ins  from: 0F:F606 fall
+cond  0F:F7B4-F7C3    16 bytes    7 ins  from: 0F:F7B2 fall
+cond  0F:F7CA-F7F3    42 bytes   20 ins  from: 0F:F7C1 JMP*, 0F:F7C8 fall
+dead  0F:F809-F814    12 bytes    6 ins  from: 0F:F552 JSR*
+dead  0F:F8E6-F982   157 bytes   65 ins  from: 0F:F597 JSR*
+dead  0F:FA47-FA59    19 bytes    7 ins  from: 04:8C12 JSR*
+dead  0F:FAD6-FAE4    15 bytes    6 ins  from: 0F:F54F JSR*
+dead  0F:FB30-FB3E    15 bytes    6 ins  from: 0F:F351 JSR*
+dead  0F:FB9D-FBAB    15 bytes    6 ins  from: 0F:F329 JSR*
+cond  0F:FBDE-FBE0     3 bytes    1 ins  from: 0F:FBDB fall
+dead  0F:FC10-FC1E    15 bytes    6 ins  from: 0F:F2E7 JSR*
+cond  0F:FC85-FC8B     7 bytes    3 ins  from: 0F:FC83 fall
+cond  0F:FCD4-FCD5     2 bytes    1 ins  from: 0F:FCD2 fall
+cond  0F:FE33-FE3C    10 bytes    5 ins  from: 0F:FE31 fall
+cond  0F:FF05-FF09     5 bytes    3 ins  from: 0F:FF02 BNE
+cond  0F:FF2D-FF30     4 bytes    2 ins  from: 0F:FF24 BNE
+# orphan code candidates (not reached by the trace)
+orphan 03:A518   14 bytes   6 ins  calls 2  ptr@0A269,0A29E
+orphan 03:A543   23 bytes   9 ins  calls 2
+orphan 03:A55A   59 bytes  24 ins  calls 3
+orphan 03:A595   18 bytes   8 ins  calls 2  ptr@007AE
+orphan 03:A659   97 bytes  37 ins  calls 3
+orphan 03:A6BA   18 bytes   8 ins  calls 2  ptr@0E6AB
+orphan 03:A6CC   53 bytes  24 ins  calls 2
+orphan 03:A701   18 bytes   8 ins  calls 2  ptr@0A4D7
+orphan 03:A71E   71 bytes  31 ins  calls 1
+orphan 03:A765   21 bytes   9 ins  calls 1  jsr/jmp@0662C,066B7,066C9
+orphan 03:A77C   29 bytes  13 ins  calls 1  jsr/jmp@06632,066FE,06710
+orphan 03:A7C6   42 bytes  16 ins  calls 2  jsr/jmp@06532
+orphan 03:A7F0  115 bytes  45 ins  calls 4
+orphan 03:A89A   10 bytes   5 ins  calls 2  jsr/jmp@06754
+orphan 03:A8A4   16 bytes   6 ins  calls 2  jsr/jmp@06740
+orphan 03:A8C9   40 bytes  17 ins  calls 1  jsr/jmp@068A5,068AE
+orphan 03:A8F1   18 bytes   8 ins  calls 1  jsr/jmp@068B5
+orphan 03:A9C2   92 bytes  33 ins  calls 1  jsr/jmp@068AB
+orphan 03:AB84   64 bytes  27 ins  calls 2  ptr@16B78
+orphan 03:ABD6   38 bytes  15 ins  calls 5  jsr/jmp@06557,065F9,06656,0675D
+orphan 03:BB2C   29 bytes  14 ins  calls 1  jsr/jmp@06CD2
+orphan 03:BB49   69 bytes  34 ins  calls 1
+orphan 03:BB8F   51 bytes  23 ins  calls 1
+orphan 03:BBC2   19 bytes   9 ins  calls 1
+orphan 04:8C95  122 bytes  51 ins  calls 17  ptr@06E14,06E9E,0AD8E,0ADDD
+orphan 04:8DAC   14 bytes   6 ins  calls 1  ptr@0698F,06995
+orphan 04:8DBA   10 bytes   4 ins  calls 1  ptr@04261,0C926,0CA16,14DAA
+orphan 04:8DED   14 bytes   6 ins  calls 1
+orphan 04:8DFB   17 bytes   7 ins  calls 2  ptr@065E1,08ECA
+orphan 04:8E0C   80 bytes  32 ins  calls 1  ptr@08D63
+orphan 04:8E64   73 bytes  32 ins  calls 2  ptr@007BB
+orphan 04:8EAD   26 bytes  11 ins  calls 1  ptr@064F5,0654C,06642,08F5E
+orphan 04:8F39   55 bytes  23 ins  calls 1  ptr@08D31
+orphan 04:8F70   21 bytes  11 ins  calls 2  ptr@0C751
+orphan 04:8F85   11 bytes   5 ins  calls 2  ptr@04059
+orphan 04:8F90    9 bytes   4 ins  calls 1
+orphan 04:8FAF    9 bytes   4 ins  calls 1  ptr@0C771
+orphan 04:8FB8   53 bytes  22 ins  calls 1  ptr@08D39
+orphan 04:8FFD   19 bytes   8 ins  calls 1  ptr@08D37,0C79E
+orphan 04:9014    9 bytes   4 ins  calls 1  ptr@08D3F
+orphan 04:901D   37 bytes  17 ins  calls 1  ptr@05C11
+orphan 04:9042   14 bytes   6 ins  calls 1
+orphan 04:9050   21 bytes  11 ins  calls 2  ptr@13E92
+orphan 04:9065   11 bytes   5 ins  calls 2  ptr@1487A
+orphan 04:9070   19 bytes   8 ins  calls 2  ptr@062BE,08D41,12F60,12F6A
+orphan 04:90CA   37 bytes  15 ins  calls 2  ptr@08D5D
+orphan 04:90EF   13 bytes   5 ins  calls 1
+orphan 04:90FC    9 bytes   4 ins  calls 1  ptr@00182
+orphan 04:9105   46 bytes  19 ins  calls 1  ptr@07B64,07B7E,08D51
+orphan 04:913C   10 bytes   4 ins  calls 1  jsr/jmp@0BB62
+orphan 04:9149   30 bytes  13 ins  calls 1
+orphan 04:9184   51 bytes  22 ins  calls 1
+orphan 04:91B7   27 bytes  11 ins  calls 1  ptr@005B3
+orphan 04:91D2   17 bytes   7 ins  calls 1  jsr/jmp@09147
+orphan 04:91F6   12 bytes   5 ins  calls 1  jsr/jmp@09144
+orphan 04:922C   33 bytes  16 ins  calls 7  jsr/jmp@0920E
+orphan 04:924D   25 bytes  12 ins  calls 1  jsr/jmp@09157,09298
+orphan 04:92AD   89 bytes  40 ins  calls 1  ptr@06584,06598,1E547
+orphan 04:9306   23 bytes  10 ins  calls 1
+orphan 04:931D   35 bytes  18 ins  calls 1
+orphan 04:9360   16 bytes   7 ins  calls 1  ptr@0CA50
+orphan 04:9398   18 bytes   8 ins  calls 1  jsr/jmp@091E8
+orphan 04:93AA   62 bytes  22 ins  calls 6  ptr@08993
+orphan 04:9403   29 bytes  13 ins  calls 1  jsr/jmp@093AB
+orphan 04:946E  123 bytes  50 ins  calls 3  ptr@0416E
+orphan 04:958D   44 bytes  19 ins  calls 1  ptr@069AD,069BB,06A3D,06A5A
+orphan 04:95E0   18 bytes   8 ins  calls 2
+orphan 04:95F2   40 bytes  17 ins  calls 3
+orphan 04:961A   38 bytes  15 ins  calls 3
+orphan 04:9641   39 bytes  18 ins  calls 1  jsr/jmp@0900D,09608,09610,0962E
+orphan 04:9674   65 bytes  26 ins  calls 1  jsr/jmp@08F3F,0901A
+orphan 04:96B5   29 bytes  13 ins  calls 2  jsr/jmp@08F96,0903A,09048
+orphan 04:96D2   50 bytes  22 ins  calls 1  jsr/jmp@08F7D,08F88,0905D,09068
+orphan 04:9704   38 bytes  18 ins  calls 1  ptr@0CB25
+orphan 04:979C   63 bytes  26 ins  calls 1  ptr@00266
+orphan 04:97DB   22 bytes   9 ins  calls 2  ptr@0C3E6
+orphan 04:996E   43 bytes  19 ins  calls 1  jsr/jmp@09071
+orphan 04:9A15   13 bytes   7 ins  calls 1  jsr/jmp@09A0F,09A31
+orphan 04:9A30   12 bytes   8 ins  calls 2  jsr/jmp@0924E
+orphan 08:9254  127 bytes  53 ins  calls 5  ptr@07D81,07D89,0BD81,0BD89
+orphan 08:9310   64 bytes  29 ins  calls 2  ptr@0CA24
+orphan 08:9350  134 bytes  58 ins  calls 5  jsr/jmp@11274,112B8
+orphan 0A:83DB    9 bytes   5 ins  calls 1
+orphan 0A:861C    9 bytes   6 ins  calls 1  ptr@0000C
+orphan 0C:81F6   58 bytes  28 ins  calls 1
+orphan 0C:8607   13 bytes   6 ins  calls 1  ptr@0C01E,185D0
+orphan 0C:8626   17 bytes   7 ins  calls 1  ptr@08A55,08AE1,185D4
+orphan 0C:8648   34 bytes  15 ins  calls 2  ptr@09641,0B578,185D8
+orphan 0C:866A   17 bytes   7 ins  calls 1  ptr@04066,185DA
+orphan 0C:867B   17 bytes   7 ins  calls 1  ptr@185DC
+orphan 0C:868C   15 bytes   7 ins  calls 1  ptr@185DE
+orphan 0C:869B   13 bytes   5 ins  calls 1  ptr@0C251
+orphan 0D:A7C2   16 bytes   8 ins  calls 1  ptr@0C066
+orphan 0D:AEA6   20 bytes  12 ins  calls 1  jsr/jmp@1A811
+orphan 0D:B062   57 bytes  26 ins  calls 3  ptr@1AFFD
+orphan 0D:B0A2   15 bytes   7 ins  calls 1
+orphan 0E:CDA7   35 bytes  17 ins  calls 2  ptr@1CD4B
+orphan 0E:CDCA   67 bytes  32 ins  calls 4  ptr@04244,1CD4D
+orphan 0E:DFDD   14 bytes   7 ins  calls 1
+orphan 0F:E561   58 bytes  26 ins  calls 1
+orphan 0F:E5EF   29 bytes  13 ins  calls 1
+orphan 0F:FA87   15 bytes   6 ins  calls 3
+orphan 0F:FAB8   15 bytes   6 ins  calls 3
+orphan 0F:FB3F   19 bytes  10 ins  calls 3  jsr/jmp@06BB3
+orphan 0F:FBBB   23 bytes  10 ins  calls 3  jsr/jmp@1FFE7
+orphan 0F:FC8C   13 bytes   6 ins  calls 1  ptr@000F9,1484D
+orphan 0F:FD34   78 bytes  39 ins  calls 7

@@ -1,0 +1,82 @@
+[
+ {
+  "code": "FE7E03",
+  "effect": "One game from the end: every opponent beaten away and at home except New York at home",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Typed with the pad in Mesen; not played on from there",
+  "section": "Passwords",
+  "img": "last.png"
+ },
+ {
+  "code": "FF7E13",
+  "effect": "The same with two players",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "the lowest bit of the first byte is the second player. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "020153",
+  "effect": "New York beaten away and at home",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Typed with the pad in Mesen",
+  "section": "Passwords",
+  "img": "one.png"
+ },
+ {
+  "code": "000033",
+  "effect": "A new story, as a password",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "the last digit is the prize list, which the game picks at random from 0-3: 000000, 000011, 000022 and 000033 are all a new story",
+  "section": "Passwords",
+  "img": "new.png"
+ },
+ {
+  "code": "Away, then home",
+  "effect": "A password is refused unless the away wins are as many as the home wins or one more, and when all fourteen are won",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$BFC5 counts the flags in both sets; $BF9E refuses both sets full. 300 passwords put into the game, 159 accepted: the same ones the rule gives",
+  "section": "Secrets"
+ },
+ {
+  "code": "Prize lists 4 to 15",
+  "effect": "The game only ever picks prize list 0-3, but the password has room for 0-15 and the check does not mind",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "the list is looked up in a table of four at $FF99, so 4-15 read whatever follows it. 02000F was typed and accepted; what those lists hand out was not looked at",
+  "section": "Secrets"
+ },
+ {
+  "code": "123456",
+  "effect": "A wrong password is refused with a buzz and stays on the screen",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Typed with the pad in Mesen",
+  "section": "Secrets"
+ }
+]

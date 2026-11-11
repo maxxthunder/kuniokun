@@ -1,0 +1,148 @@
+[
+ {
+  "code": "1323",
+  "effect": "Start at game 1, against Nekketsu Hockey Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "row 1 of the table at $EB18. Any number that is not in the table does the same. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "2437",
+  "effect": "Start at game 2, against Nekketsu Kendo Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 2 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "6088",
+  "effect": "Start at game 3, against Nekketsu Baseball Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 3 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "4994",
+  "effect": "Start at game 4, against Yurigaoka Girls' High",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 4 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "6342",
+  "effect": "Start at game 5, against Hanazono American Football Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 5 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "7153",
+  "effect": "Start at game 6, against Tanibana Roller Team",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 6 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "8368",
+  "effect": "Start at game 7, against Shirogane Hockey Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 7 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "6562",
+  "effect": "Start at game 8, against Banba Hockey Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 8 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "0508",
+  "effect": "Start at game 9, against Shitennouji Hockey Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 9 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "9250",
+  "effect": "Start at game 10, against Daisetsuzan Hockey Club",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 10 of the table at $EB18. Typed with the pad in Mesen",
+  "section": "Passwords",
+  "img": "9250.png"
+ },
+ {
+  "code": "7031",
+  "effect": "Sound test: music and sound effects by number",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 11: $EAF4 sets the mode ($04BD) to 4. Typed with the pad in Mesen",
+  "section": "Secrets",
+  "img": "7031.png"
+ },
+ {
+  "code": "4728",
+  "effect": "Hard scenario: starts at game 2 with your team fixed, no new choices later on and no passwords shown",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 12: $EB7B sets a flag at $06C0, read at $8B92, $8BCC, $8F7E and $9033 in bank 8. The start typed with the pad in Mesen; the later effects read from the code",
+  "section": "Secrets",
+  "img": "4728.png"
+ },
+ {
+  "code": "0000",
+  "effect": "A wrong password is not refused: the scenario starts at game 1",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$EAEB: no row matched, row 0 is used. Typed 0000 and 1324",
+  "section": "Secrets"
+ }
+]

@@ -5,6 +5,7 @@ Crash 'n the Boys and the Famicom originals), read from each game's own code and
 
 **Codes page and password generator:** `index.html` (built by `python tools/build_page.py` from
 `tools/page_template.html`, `docs/*_codes.json` and `tools/*/password.mjs`; `node tools/check_page.mjs` checks it).
+Once opened it works offline (`sw.js`) and can be installed as an app (`manifest.webmanifest`).
 
 ## The games
 
@@ -13,7 +14,10 @@ Crash 'n the Boys and the Famicom originals), read from each game's own code and
 | River City Ransom / Street Gangs | 1989 | password generator and checker, debug password, unused code and sounds, Game Genie | [docs/rcr.md](docs/rcr.md), [codes](docs/rcr_codes.json) |
 | Downtown Nekketsu Monogatari (Japan) | 1989 | password generator and checker, the copy trick explained | [docs/dnm.md](docs/dnm.md), [codes](docs/dnm_codes.json) |
 | Nintendo World Cup / Nekketsu Koukou Dodgeball-bu: Soccer Hen | 1990 | every password, all six carts | [docs/nwc.md](docs/nwc.md), [codes](docs/nwc_codes.json) |
-| Nekketsu Kakutou Densetsu, Kunio-kun no Nekketsu Soccer League, Nekketsu! Street Basket, Ike Ike! Nekketsu Hockey-bu | | not yet: each has a password system | |
+| Ike Ike! Nekketsu Hockey-bu: Subette Koronde Dairantou (Japan) | 1992 | every password | [docs/hockey.md](docs/hockey.md), [codes](docs/hockey_codes.json) |
+| Kunio-kun no Nekketsu Soccer League (Japan) | 1993 | password generator and checker | [docs/league.md](docs/league.md), [codes](docs/league_codes.json) |
+| Nekketsu Kakutou Densetsu (Japan) | 1992 | password generator and checker | [docs/kakutou.md](docs/kakutou.md), [codes](docs/kakutou_codes.json) |
+| Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
 | Renegade, Super Dodge Ball, Crash 'n the Boys and the other Famicom games | | not yet | |
 
 ## River City Ransom highlights
@@ -27,6 +31,9 @@ Crash 'n the Boys and the Famicom originals), read from each game's own code and
 - ★ An unused routine (hold A, press Select) that would skip to the next area is in all three carts.
 - ★ 13 sound effects and a duplicate music entry have data but no request found; three spare controller readers
   are never called.
+- The known unused line `My name is Shin` fills 29 of the dialogue table's 171 slots. ★ Eleven more slots hold only
+  a speaker's name, three of them misspelled (`TRUK`, `BEBBY`).
+- All 24 shops can be opened by number; clips of the unused sounds are rendered from their register writes.
 
 ## Downtown Nekketsu Monogatari highlights
 
@@ -43,6 +50,34 @@ Crash 'n the Boys and the Famicom originals), read from each game's own code and
 - ★ The US check reads the Japanese table from one byte further on: a US password is the Japanese one without its
   first digit, plus a team.
 - ★ A fourth digit of 2-9 counts as 1, a team of 13-19 becomes U.S.A., and the team digits only place the cursor.
+
+## Ike Ike! Nekketsu Hockey-bu highlights
+
+- Twelve fixed passwords in one table: the ten games, the sound test (`7031`) and the hard scenario (`4728`).
+- ★ `1323` is the table's own password for game 1, and a wrong password is never refused: it starts game 1 too.
+
+## Kunio-kun no Nekketsu Soccer League highlights
+
+- ★ The ten-digit league password holds the wins against each of the twelve teams and the points;
+  `tools/league/password.mjs` agrees with the game on 300 passwords run in Mesen.
+- ★ Four passwords for every record, and the key bytes are read out of the program's own code, not a table.
+- ★ Losses and draws are not kept, and a password with 36 wins and 70 points opens the Technos Japan Cup at once.
+
+## Nekketsu Kakutou Densetsu highlights
+
+- ★ The 12-kana password holds a fighter's name, blood type, birthday, level and style; `tools/kakutou/password.mjs`
+  agrees with the game on 360 passwords run in Mesen.
+- ★ 56 passwords for every fighter; levels up to 32; any style for any fighter; the birthday is never checked.
+- ★ A fighter named after one of the cast is that character, the two bosses included: とらいち and とらじ are
+  playable from a password the game itself never shows.
+- ★ In a one-player game the partner password must be one of the sixteen regular fighters as they are, at any level.
+
+## Nekketsu! Street Basket highlights
+
+- ★ The six-digit story password holds the away and home wins against the seven opponents, the number of players
+  and the prize list; `tools/basket/password.mjs` agrees with the game on 300 passwords run in Mesen.
+- ★ The decoder enforces the away-then-home order and refuses a finished story.
+- ★ The prize list is a random 0-3 kept for the whole game; the password has room for 0-15.
 
 ## Tools
 
