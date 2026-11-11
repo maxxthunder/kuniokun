@@ -1,0 +1,258 @@
+# River City Ransom / Street Gangs (NES, 1989/1991): passwords and secrets
+
+Everything here comes from disassembling the cart (`tools/m6502.py --mmc3`, a small recursive-descent 6502
+disassembler with coverage grown from Mesen 2 code/data logs; listing in `disasm/rcr/`) and checking the results in
+Mesen 2 (`tools/rcr/run.sh` runs a Lua script headless with `tools/rcr/lib.lua` prepended, output in `$SCRATCH`).
+US addresses unless a version is named. Prior art: the GameFAQs cheats page, the GameFAQs password algorithm guide
+(jmcmahan357, 2004), a published article on the game and the official Game Genie code list, all in `res/`.
+Marks: ★ **New** (in none of them), **Fixed** (prior art is wrong or incomplete), **Known** (prior art has it; the
+mechanism is added here).
+
+| Dump | MD5 | vs US |
+|---|---|---|
+| River City Ransom (USA) | `6ab1dde329ce81cb2ee24ff1f549bd7a` | |
+| Street Gangs (Europe) | `8ff9d7844ecfb4ab1d159abdef50af5e` | 23,941 PRG bytes differ, none of them in the password decoder (`$BD82-$BFF0`, bank 3), the encoder (`$BE02-$BFEF`, bank 7), their key tables or the new-game values (`$F6D5`). Every password below works on both |
+| Downtown Nekketsu Monogatari (Japan) | `9919775c755a296c2e996caa90c3c8eb` | A different, shorter password (5-7-5 kana) with no debug password: see [dnm.md](dnm.md) |
+
+The cart is MMC3 (mapper 4): 128 KB PRG in sixteen 8 KB banks, 128 KB CHR. Banks 14 and 15 stay at `$C000-$FFFF`;
+the others are switched in pairs by `$FED1` (A = pair number: banks 2A at `$8000` and 2A+1 at `$A000`), so an even
+bank is always seen at `$8000` and an odd one at `$A000`.
+
+## RAM that matters
+
+Player 1 / player 2 unless one address is given.
+
+| Address | Meaning | Evidence |
+|---|---|---|
+| `$EE` / `$EF` | buttons pressed this frame, pad 1 / pad 2: `$80` A, `$40` B, `$20` Select, `$10` Start, `$08` Up, `$04` Down, `$02` Left, `$01` Right | `$B92B` (bank 11) |
+| `$F0` / `$F1` | buttons held, pad 1 / pad 2 | `$B92B` |
+| `$42` | current area | `$F47A` |
+| `$46` | area to load next | `$F480`, `$9FB8` (bank 2) |
+| `$44`, `$45` | bosses beaten and events seen (see [flags](#the-flags)) | `$BF40` (bank 7) |
+| `$049F` / `$04A0` | Punch | `$F6D9`, `$BE14` (bank 7) |
+| `$04A3`, `$04A7`, `$04AB`, `$04AF`, `$04B3`, `$04B7`, `$04BB` (+1 for player 2) | Kick, Weapon, Throwing, Agility, Defense, Strength, Will Power | `$BE1A-$BE3E` |
+| `$04BF` / `$04C0` | Stamina | `$BE44` |
+| `$04C3` / `$04C4` | Max Power | `$BE56` |
+| `$04DF` / `$04E0` | techniques learned, one bit each (see [skills](#skills)) | `$BE68` |
+| `$04C7-$04C9` / `$04CA-$04CC` | money in BCD: cents, dollars, hundreds | `$BE74`, `$F702` |
+| `$064D-$0654` / `$0655-$065C` | the 8 belongings | `$BEB0` (bank 7) |
+| `$0672-$0676` | player 1's name | `$BDBF` (bank 3) |
+| `$05C6-$05E6` / `$05EA-$060A` | the 33 password characters while a password is checked | `$BB12`, `$BD80` |
+| `$05E7` / `$060B` | check result: 0 good, `$FF` bad | `$BE46` |
+| `$052B` | counter the password key is taken from | `$BF84` (bank 7) |
+
+## The password
+
+Code: `$BD82` in bank 3 (decoder, reached through `$FA76` and the jump table entry `$800C` of bank 2), `$AF95` in
+bank 3 (applies both players' passwords), `$BE02` in bank 7 (encoder, both players). Tables: the 32 key constants at
+`$BE4D` (bank 3) and again at `$BFD0` (bank 7), the debug password at `$BE6E` and what it loads at `$BE8F`.
+`tools/rcr/password.mjs` does both directions; `node tools/rcr/test_password.mjs` round-trips 44,384 passwords and
+`node tools/rcr/fuzz.mjs` runs random ones through the game's own decoder in Mesen.
+
+The PASSWORD screen is the second entry of the Start menu. It shows a password for each player (player 2's too in a
+1-player game), lets you overwrite them, and END on player 1's moves on to player 2's; END there applies both.
+
+- **33 characters, three rows of 11.** A-Z are the values 0-25, a-z 26-51, 0-9 52-61. The last key of the top row is
+  an accent: press it, then a letter, and the letter is entered with a mark above it. An accented letter is worth
+  62 + its place in A-Z a-z, so A´ = 62, B´ = 63, C´ = 64 ... z´ = 113 (`$BA22` stores the tile − `$50`; the decoder
+  takes tiles `$C0-$FD` as 0-61 and `$70-$A3` as 62-113, `$BDDD`).
+- **The last character is the key.** Every other value is XORed with (key + K[i]), K being the table
+  `13 5 24 7 11 17 29 16 21 19 23 9 15 25 31 12 20 5 3 22 6 12 18 7 10 11 27 18 14 13 12 24` (`$BE10`).
+- **Value 32 is the check**: the sum of values 1-31, low 6 bits (`$BE22`).
+- After the XOR every value has to be below 64 (`$BEB0`), and stamina, max power and money have limits (below). Any
+  failure, or a tile the decoder does not know, gives "Wrong password".
+
+| Value | Holds | Limit |
+|---|---|---|
+| 1-8 | Punch, Kick, Weapon, Throwing, Agility, Defense, Strength, Will Power | 0-63 each |
+| 9, 10 | Stamina and Max Power, low 6 bits | |
+| 11 | bit 2: Stamina bit 6. bit 0: Max Power bit 6. Bits 3 and 1 would be bit 7 of each and are refused; bits 4-5 are not read | Stamina and Max Power 0-127 |
+| 12 | techniques, one bit each | 0-63 |
+| 13, 14, 15 | cents, dollars, hundreds (BCD), low 6 bits | |
+| 16 | bits 5-4: cents bits 7-6. bits 3-2: dollars bits 7-6. bits 1-0: hundreds bits 7-6 | cents and dollars below `$9A`, hundreds below `$0A` |
+| 17, 18 / 20, 21 / 23, 24 / 26, 27 | belongings 1-8, low 6 bits | |
+| 19, 22, 25, 28 | bits 3-2 and 1-0: bits 7-6 of the two belongings before it. Bits 4-5 are not read | any item number 0-255 |
+| 29, 30 | flag bytes `$44` and `$45`, low 6 bits | |
+| 31 | bits 3-2: `$44` bits 7-6. bits 1-0: `$45` bits 7-6 | |
+| 32 | check | |
+| 33 | key | 0-63 |
+
+What a password does not hold: the names, the area (you carry on where you are standing), the skill level and the
+message speed.
+
+### Keys: 64, not 32 (★ New)
+
+The game picks the key as `(17 × player + $052B) AND 31` (`$BF79`, bank 7), so the passwords it shows end in A-Z or
+a-f and there are 32 of them for one state. The decoder never limits the key (`$BE0B` just loads it), so **every key
+0-63 decodes**: any state has 64 passwords, the 32 extra ones ending in g-z, 0-9, A´ or B´.
+
+- Key 32 (last character `g`) keeps every value below 64, so it needs nothing beyond A´ and B´ and carries any state.
+- Keys 33-63 push some values past 63, which is where the other accented letters come in: **C´ to z´ are real
+  password characters**, worth 64-113. The game never shows one, and the guide lists only A´ and B´. A value above
+  113 has no key on the keyboard, so these keys carry most states but not all (each position keeps at least 50 of
+  its 64 values).
+- Typed with the pad in Mesen on both carts: key 32, key 40, and a key 63 password in which all 33 letters carry the
+  accent (`img/rcr/key63_typed.png`, `img/rcr/key63.png`).
+
+### What a password can hold that play cannot
+
+| Value | Effect | Checked |
+|---|---|---|
+| any stat 0-63 | play stops at 63 (`PUNCH isMax`); 0 is accepted | STATUS screen and RAM in Mesen |
+| Stamina / Max Power 0-127, Stamina above Max Power | accepted; no test ties one to the other | RAM read back |
+| any item number 0-255 in any slot | 80 Smile, 124 Sauna, 125 No Thanks, 127 Main Menu are shop lines, not things you can carry; 128-255 are the same 128 names with `#` (a book already read): `#Donut`, `#Main Menu` (`img/rcr/items_items.png`) | BELONGINGS screen in Mesen |
+| techniques without their books | value 12 alone sets them | RAM read back |
+| money digits A-F | only `< $9A` (cents, dollars) and `< $0A` (hundreds) are tested, so a low digit of A-F passes, e.g. cents `$7A`, dollars `$8F` | RAM read back |
+| all stats, Stamina, Max Power, techniques and money 0, first belonging Nothing | the password is **accepted and then ignored**: `$AFC7` skips a player when the first 17 bytes it decoded (through the first belonging; values 11 and 16 count too) are all 0, so nothing changes | typed in Mesen: no "Wrong password", stats unchanged. With belonging 1 = 64, or a spare bit of value 11 set, the same password is applied and every stat becomes 0 |
+
+### The flags
+
+Values 29-31 are `$44` and `$45`. The names are the 2004 guide's (not re-checked here): `$44` bit 0 Clyde, 1 Benny,
+2 Thor, 3 Otis, 4 Ivan, 6 Randy, 7 Andy; `$45` bit 0 Roxy, 2 Cyndi, 3 Moose, 4 Mojo, 5 Turk, 6 Rocko, 7 Blade.
+Two things the guide does not have (★ New, both run in Mesen):
+
+- **Flags are only ever added.** `$B080` ORs the password's two bytes into `$44`/`$45`. A password entered in the
+  middle of a game cannot bring a boss back: after a password with `$44/$45 = $FF/$DF`, one with `$00/$00` left them
+  at `$FF/$DF`.
+- **Only player 1's password restores them.** The encoder writes the same `$44`/`$45` into both players' passwords
+  (`$BF40`), but the routine that applies player 2's uses the inventory offset 8 as its index and ORs them into
+  `$4C`/`$4D` instead (seen in Mesen; what else uses those two bytes was not traced, they held other values after the
+  next area load). So a game continued from player 2's password alone has every boss back.
+
+### Skills
+
+Value 12, bit 0 Stone Hands, 1 Dragon Feet, 2 Grand Slam, 3 Acro Circus, 4 Javelin Man, 5 Fatal Steps: the order of
+the six books, items 48-53 (bit order from the 2004 guide).
+
+### The debug password (Known)
+
+```
+MShin
+Technos
+Japan
+```
+
+with the other 16 positions blank (ERASE, confirm, then AHEAD over each blank). `$BD9D` compares the 33 tiles with
+the table at `$BE6E` before any decoding and, on a match, copies the 33 bytes at `$BE8F` over them and writes
+`Shin` to player 1's name (`$0672`): all eight stats 63, Stamina and Max Power 127, all six techniques, $999.99 and
+the six books already read (`$B0-$B5`), no flags. That is everything it sets; there is no further hidden stat in the
+table. It works in either player's slot, and the name always goes to player 1 (put in player 2's slot in Mesen:
+player 2 got the stats and player 1 was renamed). It is the same state as the
+generated password `y6n40uivqsS 2WAWkk0Jk1G myALbSONMyA` except for the name. Typed in Mesen on both carts
+(`img/rcr/shin_typed.png`, `img/rcr/shin.png`).
+
+### The keyboard
+
+Top row `A a B b C c D d E e Z z ´` (13 keys), then four rows of ten letters and a row of digits, each ending in a
+command: AHEAD and BACK move along the password, ERASE wipes all 33 characters after a confirm, SWAP trades the two
+players' passwords, END checks it. The accent key marks the letter under the cursor, so an accented letter is typed
+as the letter, BACK, accent, AHEAD (on the 33rd letter the cursor does not move on, so there it is just the letter
+and the accent). The screen is the buffer: END reads the tiles back from the name table (`$BD2B`).
+
+## Hidden screen (Known)
+
+On the STATUS screen, `$B92B` (bank 11) looks for pad 1 holding exactly Select + Right (`$F0 = $21`) while pad 2
+holds exactly Left (`$F1 = $02`), then shows the two portraits, still in their Japanese uniforms and named in kana,
+with the twins' fight music. It works in a 1-player game too. Run in Mesen (`img/rcr/portraits.png`).
+
+## Unused next-area routine (★ New)
+
+`$F985` (bank 15) is complete code that nothing calls, in the US, European and Japanese carts (`$F98C` there):
+
+```
+LDA $F0 / AND #$80 / BEQ done      ; pad 1 holding A
+LDA $EE / AND #$20 / BEQ done      ; and Select pressed this frame
+LDA $3E / AND #$FB / ORA #$03 / STA $3E
+LDA #$80 / STA $36 / STA $37
+LDX $42 / INX / STX $46            ; next area = this area + 1
+```
+
+It makes the same area-change request as `$F47A` (which takes its target from a 35-entry table at `$F49A`), with
+the target set to the area after the current one: hold A and press Select to skip to the next area. With its four writes poked into RAM in Mesen the game loaded area 1 and then area 2 from Cross Town High
+(`img/rcr/warp_area1.png`). No call to it was found by searching every bank for its address, and no Game Genie code
+was found that could reach it.
+
+## Coverage runs
+
+`tools/rcr/cov.sh` runs nine headless Mesen sessions and keeps each one's code/data log: all 35 areas (`$42` = 0-34,
+each asked for the way the unused routine `$F985` would, then 900 frames of random pad with Stamina held at 63), the
+title left alone, every Start-menu entry, a wrong and a good password, SWAP, and a 2-player game with both pads
+random. Every area loaded. 36,066 of the 131,072 PRG bytes ran as code. The runs do not buy anything, talk to anyone
+or beat a boss, so "never ran" below means in these runs, not never.
+
+`tools/rcr/deadcode.py` lists what the trace reaches but no run executed (`disasm/rcr/dead_us.txt`): 250 stretches
+(3,317 bytes) branched to from code that did run, 27 (1,775 bytes) reached only from other code that never ran, and
+118 stretches that decode as code but that the trace never reaches.
+
+### Code nothing refers to (★ New)
+
+No call, jump or pointer to any of these was found in any bank of the US cart; `$F985`, `$FD34` and `$FD66` are at the
+same addresses, also without a reference, in Street Gangs:
+
+| Address | What it is |
+|---|---|
+| `$F985` (bank 15) | the hold-A-press-Select next-area routine above |
+| `$FD34`, `$FD4A` (bank 15) | two more controller readers that read the pads again until two reads agree; the game uses the plain one at `$FD1D` |
+| `$FD66` (bank 15) | a reader that keeps the two expansion-port pads (`$4016`/`$4017` bit 1) as pads 3 and 4 in `$F0`/`$F1`, with their new presses worked out over four pads |
+| `$FD18` (bank 15) | a short entry in front of the reader that is used |
+| `$FAF8`, `$FB7F` (bank 15) | two bank-switch stubs (to `$800C` and `$800F` of the bank pair 4/5) |
+
+The reader the game does use (`$FD82`, `$FDA4`) ORs the expansion-port pads into pads 1 and 2, so a Famicom-style
+third and fourth pad would steer players 1 and 2 (from the code).
+
+## Music and sounds
+
+Every sound goes through `$FA40` (A = number) to the engine in bank 10, which looks it up in a 64-entry pointer
+table at `$8800`. Numbers `$01-$13` are music, `$14-$3E` effects, `$3F` and `$40` two more music-type entries; `$FC-$FF`
+are commands. All 72 calls of `$FA40` in the US cart were listed: 64 load the number right before the call, and the
+other eight take it from the area table `$F057` (35 areas: tracks 2, 4, 5, 6), the boss table `$B9B8` in bank 9
+(tracks 7-11, through the jump at `$FFE0`, which has that one caller), three effect tables (`$90B0` bank 8, `$AACE`
+and `$B428` bank 13), the pause (`$39`) and a zero. The engine can also start a sound from inside another one's data
+(command `$19`, handler `$83DB`): with each of the 64 numbers played in Mesen, music for 40 seconds and effects for
+7, that command never ran.
+
+| Numbers | Requested? | |
+|---|---|---|
+| music `$0D-$11` | no request found | the five unused tracks (**Known**) |
+| music `$0C` | no request found | its pointer is the same as track `$02`'s: a second entry for the same tune (★ New; US cart, the European table differs here) |
+| effects `$15`, `$17`, `$18`, `$19`, `$1A`, `$1B`, `$1E`, `$21`, `$24`, `$25`, `$35`, `$36`, `$37` | no request found | 13 effects with data that nothing asks for (★ New; one unused effect was documented before) |
+| `$3F`, `$40` | no request found | |
+| everything else | yes | |
+
+Street Gangs has the same 72 calls and the same request tables. Not rendered to audio here, so what each unused
+effect sounds like is not described.
+
+## Text
+
+`tools/rcr/textdump.py` writes every string with a flag from the coverage runs (`disasm/rcr/text_us.tsv`: 910
+strings, 298 read in the runs). The flag is weak evidence: the runs show little dialogue, and the messages are not
+plain strings behind a pointer each. Bank 6 opens with 39 table pointers leading to message scripts that nest further
+pointers, and the system lines in bank 7 are lists picked by position. Telling used from unused messages needs that
+script format parsed, which was not done. The already documented `My name is Shin` line is at `$9431` in bank 2 and
+was not read in any run.
+
+## Game Genie (Known)
+
+The six official codes all patch the new-game values at `$F6D5` (bank 15); address and compare byte of each match
+the cart. Not run here.
+
+| Code | Patch | Effect |
+|---|---|---|
+| `TOSNAVYE` | `$F6D8`: `$0F` → `$1E` | both players start with 30 in all eight stats |
+| `LVNYIVYL` | `$F6F5`: `$3F` → `$63` | Stamina and Max Power start at 99 |
+| `AGENAYAZ` / `AGOYYYAZ` | `$F708` / `$F717`: `$20` → `$40` | player 1 / player 2 starts with $40.00 |
+| `PAENIYAA` / `PAONGYAA` | `$F70D` / `$F71C`: `$00` → `$01` | player 1 / player 2 starts with $100 more |
+
+## Tools
+
+- `tools/m6502.py --mmc3 <rom> <out.asm> [entries.txt]`: listing; `cdl` merges Mesen code logs into the entries.
+- `tools/rcr/run.sh script.lua [us|eu]`: a Lua script headless in Mesen 2 (`MESEN`, `SCRATCH` set).
+- `tools/rcr/password.mjs`: `encode`, `decode`, `validate`; `node tools/rcr/pw.mjs CODE` explains a password,
+  `node tools/rcr/pw.mjs '{"punch":63,"money":500}' [key]` makes one.
+- `node tools/rcr/test_password.mjs`: round trips. `node tools/rcr/fuzz.mjs [n] [seed]`: random passwords through
+  the game's decoder in Mesen (600 run: 202 accepted, 398 refused, the game and `password.mjs` agree on all of them
+  and on every stat). `node tools/rcr/test_codes.mjs [us|eu]`: ten passwords typed with the pad (10 of 10 on each
+  cart).
+- `tools/rcr/cov.sh [us]`: the coverage runs. `tools/rcr/deadcode.py --mmc3 <rom> <cdlhex> ...`: code that never
+  ran. `tools/rcr/textdump.py <rom> [<cdlhex> ...]`: the strings, with a read flag.
+- `tools/gg.py`: Game Genie codes to address, value and compare byte, and back.

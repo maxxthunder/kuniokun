@@ -1,0 +1,315 @@
+[
+ {
+  "code": "00000",
+  "effect": "Start at match 1 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 1 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "10300",
+  "effect": "Start at match 2 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 2 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "30700",
+  "effect": "Start at match 3 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 3 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "01500",
+  "effect": "Start at match 4 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 4 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "22000",
+  "effect": "Start at match 5 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 5 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "72100",
+  "effect": "Start at match 6 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 6 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "11500",
+  "effect": "Start at match 7 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 7 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "42400",
+  "effect": "Start at match 8 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 8 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "62600",
+  "effect": "Start at match 9 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 9 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "60200",
+  "effect": "Start at match 10 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 10 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "22300",
+  "effect": "Start at match 11 as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 11 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "12800",
+  "effect": "Start at the final as U.S.A.",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "the last two digits are the team, 00-12. Row 12 of the table at $B082, read from all five carts",
+  "section": "Passwords"
+ },
+ {
+  "code": "0000",
+  "effect": "Start at match 1",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 1 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0103",
+  "effect": "Start at match 2",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 2 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0307",
+  "effect": "Start at match 3",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 3 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "1015",
+  "effect": "Start at match 4",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 4 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "1220",
+  "effect": "Start at match 5",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 5 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0721",
+  "effect": "Start at match 6",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 6 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "1115",
+  "effect": "Start at match 7",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 7 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0424",
+  "effect": "Start at match 8",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 8 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0626",
+  "effect": "Start at match 9",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 9 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0602",
+  "effect": "Start at match 10",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 10 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "0223",
+  "effect": "Start at match 11",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 11 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "1128",
+  "effect": "Start at the final",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "row 12 of the table at $A872",
+  "section": "Passwords"
+ },
+ {
+  "code": "62691",
+  "effect": "The same as 62611 (match 9, Argentina): a fourth digit of 2-9 counts as 1",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$B068 only asks whether the fourth digit is zero. Typed with the pad in Mesen on all five carts",
+  "section": "Secrets"
+ },
+ {
+  "code": "12813",
+  "effect": "The final as U.S.A.: a team number of 13-19 becomes 00",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$B071. Typed with the pad in Mesen on all five carts",
+  "section": "Secrets"
+ },
+ {
+  "code": "Choose your team after a password",
+  "effect": "The team digits only place the cursor: pick any team and play the same match with it",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "typed 62611, moved the cursor down and started the 9th match as Italy",
+  "section": "Secrets",
+  "img": "match9_argentina.png"
+ }
+]

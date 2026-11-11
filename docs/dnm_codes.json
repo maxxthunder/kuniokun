@@ -1,0 +1,81 @@
+[
+ {
+  "code": "ででででで\nでででぐははこ\nがあゅいあ",
+  "effect": "All eight stats 63, Stamina 127, 99,999 yen",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "typed with the pad in Mesen; stats and money read back from RAM. A password holds no belongings, techniques, bosses or Max Power",
+  "section": "Passwords",
+  "img": "max.png"
+ },
+ {
+  "code": "たたたたた\nたたたであうあ\nずああああ",
+  "effect": "A new game: every stat 15, Stamina 63, 200 yen",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "the password the game shows at the start when its key is 0. typed with the pad in Mesen; stats and money read back from RAM",
+  "section": "Passwords"
+ },
+ {
+  "code": "ねねねねね\nねねねちゃへづ\nがででいむ",
+  "effect": "Stats 40, Stamina 100, 12,345 yen, under key 63",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "each state has 64 passwords, one per key. typed with the pad in Mesen; stats and money read back from RAM",
+  "section": "Passwords"
+ },
+ {
+  "code": "たたたたた\nたたたでははこ\nりあゅあお",
+  "effect": "A new game with 99,999 yen",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "made by tools/dnm/password.mjs, which agrees with the game's decoder on 300 random passwords run in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "だだだだだ\nだだだだだだだ",
+  "effect": "Copy trick: every stat 63 and Stamina 127",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "twelve だ with the last five positions blank, then COPY, END, COPY, END. The kana are loaded undecoded: stat = tile AND $3F. The money bytes become $7F each, which is not a real amount. typed with the pad in Mesen; stats and money read back from RAM",
+  "section": "Secrets",
+  "img": "copy_da.png"
+ },
+ {
+  "code": "COPY drops the ゜ mark",
+  "effect": "A password with ぱ ぴ ぷ ぺ ぽ in it changes when it is traded to the other player",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "COPY redraws both passwords and keeps ゛ but not ゜: ぱ arrives as は. Name table read in Mesen before and after",
+  "section": "Secrets"
+ },
+ {
+  "code": "ぁ ぃ ぅ ぇ ぉ",
+  "effect": "The five small vowels are on the keyboard but no password can use them",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "their tiles ($B5-$B9) are outside every range the decoder takes ($BE11). typed with the pad in Mesen; stats and money read back from RAM",
+  "section": "Secrets"
+ }
+]

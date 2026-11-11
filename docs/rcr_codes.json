@@ -1,0 +1,276 @@
+[
+ {
+  "code": "y6n40uivqsS\n2WAWkk0Jk1G\nmyALbSONMyA",
+  "effect": "All eight stats 63, Stamina and Max Power 127, all six techniques, $999.99, the six technique books read",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM. The same state as the debug password, without the name change",
+  "section": "Passwords",
+  "img": "max.png"
+ },
+ {
+  "code": "y6n40uivqsS\n2WAWkk0Jk1G\nmyALbSRwDNA",
+  "effect": "The same, with all 14 boss and event flags set",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "made by tools/rcr/password.mjs, which agrees with the game's decoder on 600 random passwords run in Mesen. Flag names are the 2004 guide's. Enter it as player 1: player 2's flags are not restored",
+  "section": "Passwords"
+ },
+ {
+  "code": "MShin\nTechnos\nJapan",
+  "effect": "Debug password: all stats 63, Stamina and Max Power 127, all techniques, $999.99, the six books read, and player 1 renamed Shin",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "the other 16 positions stay blank. Compared tile for tile at $BD9D before any decoding; loads the 33 bytes at $BE8F. typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords",
+  "img": "shin.png"
+ },
+ {
+  "code": "CKXIEeSfqsX\nJP5fMUFDWGM\nSHKLbSONMOA",
+  "effect": "A new game: every stat 15, Stamina and Max Power 63, $20.00",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "the password the game shows at the start when its key is 0. typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords"
+ },
+ {
+  "code": "iq3okA'yB'KM3\npvZB's0lj2ms\nynqr7yutsug",
+  "effect": "A new game again, under key 32: a 33rd password for the same state",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "the game only makes keys 0-31 (last character A-Z, a-f); its decoder takes 0-63. made by tools/rcr/password.mjs, which agrees with the game's decoder on 600 random passwords run in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "FNQPDZVYRLy\nsqaA'81ZjIms\nynqr7yutsig",
+  "effect": "Key 32: stats 40, Stamina 100, Max Power 120, Stone Hands and Grand Slam, $123.45, Donut, Zeus' Wand, Gold Medal",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords"
+ },
+ {
+  "code": "6iR'g82M'3CEB'\nx3j'J'08trA'u0\n6vyzF'6210Y'o",
+  "effect": "A new game under key 40, with accented letters other than A and B",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "C´ to z´ are worth 64-113; the game never shows them. typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords",
+  "img": "key40_typed.png"
+ },
+ {
+  "code": "Y'U'D'q'k'w'p'W'p'f'V'\nJ'H'U'a'N'T'e'e'F'd'p'\nr'v'O's'y'j'Z'e'r'y'B'",
+  "effect": "Key 63: every one of the 33 letters accented",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "each ' is the accent on the letter before it. Punch 26, Kick 22, Weapon 22, Throwing 46, Agility 40, Defense 62, Strength 59, Will Power 27, Stamina 115, Max Power 79. typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords",
+  "img": "key63.png"
+ },
+ {
+  "code": "CKXIEeSfqsX\nJP5fME5Gr5J\nTXB0neONMTA",
+  "effect": "Belongings no shop sells to carry: Smile, Sauna, No Thanks, Main Menu, #Donut, #Smile, #Main Menu, and Zeus' Wand",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "any item number 0-255 passes; 128-255 are the same names with #. typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords",
+  "img": "items_items.png"
+ },
+ {
+  "code": "CKXIEeSfqsX\nJWAWkUFDWGM\nSHKLbSONMBA",
+  "effect": "A new game with $999.99",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "made by tools/rcr/password.mjs, which agrees with the game's decoder on 600 random passwords run in Mesen",
+  "section": "Passwords"
+ },
+ {
+  "code": "NFYHLRdQVTX\nJPZfMUFDWGM\nSHKLbSONMYA",
+  "effect": "Accepted, then ignored: nothing changes",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "a password whose stats, Stamina, Max Power, techniques and money are all 0 and whose first belonging is Nothing is skipped by $AFC7. typed with the pad in Mesen on River City Ransom (USA) and Street Gangs (Europe); stats, money, belongings and flags read back from RAM",
+  "section": "Passwords"
+ },
+ {
+  "code": "Status screen: hold Left on controller 2, then hold Select + Right on controller 1",
+  "effect": "Hidden screen with the two heroes' portraits and the twins' fight music",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "$B92B (bank 11): pad 1 exactly Select + Right, pad 2 exactly Left; a 1-player game will do. Run in Mesen",
+  "section": "Secrets",
+  "img": "portraits.png"
+ },
+ {
+  "code": "Hold A, press Select (unused)",
+  "effect": "Would skip to the next area: a complete routine at $F985 that nothing calls",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "its four RAM writes ($3E, $36, $37, $46 = area + 1) poked in Mesen load the next area; in the Japanese cart the routine is at $F98C",
+  "section": "Unused",
+  "img": "warp_area1.png"
+ },
+ {
+  "code": "Music $0D-$11",
+  "effect": "Five music tracks the game never plays",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "all 72 calls of the sound request routine $FA40 and the tables behind them were listed; none asks for these numbers",
+  "section": "Unused"
+ },
+ {
+  "code": "Music $0C",
+  "effect": "A second table entry for track $02, with no request found",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "its pointer in the table at $8800 (bank 10) equals that of track $02",
+  "section": "Unused"
+ },
+ {
+  "code": "Effects $15 $17 $18 $19 $1A $1B $1E $21 $24 $25 $35 $36 $37",
+  "effect": "13 sound effects with data and no request found",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "no call of $FA40 or table behind one asks for them, and the engine command that starts another sound never ran with each of the 64 sounds played in Mesen. Not rendered to audio",
+  "section": "Unused"
+ },
+ {
+  "code": "Unused controller readers",
+  "effect": "Three spare pad-reading routines, one keeping the expansion-port pads as pads 3 and 4",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$FD34, $FD4A and $FD66 (bank 15); no call, jump or pointer to them in any bank of either cart",
+  "section": "Unused"
+ },
+ {
+  "code": "TOSNAVYE",
+  "effect": "Both players start with 30 in all eight stats",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "official Game Genie code. $F6D8: $0F -> $1E in the new-game routine; the compare byte matches the cart",
+  "section": "Game Genie"
+ },
+ {
+  "code": "LVNYIVYL",
+  "effect": "Stamina and Max Power start at 99",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "official Game Genie code. $F6F5: $3F -> $63 in the new-game routine; the compare byte matches the cart",
+  "section": "Game Genie"
+ },
+ {
+  "code": "AGENAYAZ",
+  "effect": "Player 1 starts with $40.00",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "official Game Genie code. $F708: $20 -> $40 in the new-game routine; the compare byte matches the cart",
+  "section": "Game Genie"
+ },
+ {
+  "code": "AGOYYYAZ",
+  "effect": "Player 2 starts with $40.00",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "official Game Genie code. $F717: $20 -> $40 in the new-game routine; the compare byte matches the cart",
+  "section": "Game Genie"
+ },
+ {
+  "code": "PAENIYAA",
+  "effect": "Player 1 starts with $100 more",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "official Game Genie code. $F70D: $00 -> $01 in the new-game routine; the compare byte matches the cart",
+  "section": "Game Genie"
+ },
+ {
+  "code": "PAONGYAA",
+  "effect": "Player 2 starts with $100 more",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "official Game Genie code. $F71C: $00 -> $01 in the new-game routine; the compare byte matches the cart",
+  "section": "Game Genie"
+ }
+]

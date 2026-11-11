@@ -1,0 +1,16 @@
+#!/bin/sh
+# Run a Lua script headless in Mesen 2: tools/emu/run.sh <game> script.lua [ver]; tools/<game>/run.sh is this for its
+# game. MESEN = a portable Mesen.exe (a settings.json beside it keeps its files off C:), SCRATCH = a scratch folder.
+# tools/<game>/lib.lua is prepended after a REG="<ver>" line; output lands in $SCRATCH/<game>/<script>_<ver>/.
+g=$1; s=$2; shift 2; T=$(cd "$(dirname "$0")/.." && pwd); R=$(cd "$T/../roms" && pwd -W); n=$(basename "$s" .lua)
+pick() { v=${1:-$2}; shift 2; while [ $# -gt 1 ]; do [ "$1" = "$v" ] && r=$2; shift 2; done; rom=$R/$r; }
+case $g in
+  rcr) pick "$1" us us "River City Ransom (USA).nes" eu "Street Gangs (Europe).nes" jp "Downtown - Nekketsu Monogatari (Japan).nes";;
+  dnm) pick "$1" jp jp "Downtown - Nekketsu Monogatari (Japan).nes"; libs="$T/rcr/lib.lua $T/dnm/lib.lua";;   # the same engine: rcr helpers first
+  nwc) pick "$1" us us "Nintendo World Cup (USA).nes" us1 "Nintendo World Cup (USA) (Rev 1).nes" eu "Nintendo World Cup (Europe).nes" eu1 "Nintendo World Cup (Europe) (Rev 1).nes" eu2 "Nintendo World Cup (Europe) (Rev 2).nes" jp "Nekketsu Koukou Dodgeball-bu - Soccer Hen (Japan).nes";;
+  *) echo "unknown game $g" >&2; exit 1;;
+esac
+: "${MESEN:?set MESEN to a portable Mesen.exe}"; : "${SCRATCH:?set SCRATCH to a scratch directory}"; export MESEN
+o=$SCRATCH/$g/${n}_$v; mkdir -p "$o"
+{ echo "REG=\"$v\""; cat ${libs:-"$T/$g/lib.lua"} "$s"; } > "$o/body.lua"
+python "$T/emu/mesen_nes.py" "$o/body.lua" "$rom"
