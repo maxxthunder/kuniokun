@@ -24,8 +24,10 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Super Dodge Ball | 1988 | scanned: no hidden button code found | [docs/dodge.md](docs/dodge.md), [codes](docs/dodge_codes.json) |
 | Nintendo World Cup / Nekketsu Koukou Soccer-bu (Game Boy) | 1991 | every password, both carts | [docs/gbsoccer.md](docs/gbsoccer.md), [codes](docs/gbsoccer_codes.json) |
 | Shin Nekketsu Kouha: Kunio-tachi no Banka (Super Famicom) | 1994 | every password, with a scene picker | [docs/banka.md](docs/banka.md), [codes](docs/banka_codes.json) |
-| The other Kunio-kun Game Boy games | 1990-94 | scanned for held button combinations; one check in Kin Medal not yet explained | [docs/gb.md](docs/gb.md) |
-| Crash 'n the Boys: Street Challenge | 1992 | the debug menu's labels located; barely scanned | [docs/crash.md](docs/crash.md) |
+| Bikkuri Nekketsu Shinkiroku: Dokodemo Kin Medal (Game Boy) | 1993 | ★ a hidden code that ends a computer-only race at once (no passwords) | [docs/gb.md](docs/gb.md), [codes](docs/kinmedal_codes.json) |
+| Kunio no Oden (Super Famicom) | 1994 | ★ a hidden code for the staff roll (no passwords) | [docs/oden.md](docs/oden.md), [codes](docs/oden_codes.json) |
+| The other Kunio-kun Game Boy games | 1990-94 | scanned for held button combinations | [docs/gb.md](docs/gb.md) |
+| Crash 'n the Boys: Street Challenge | 1992 | the debug menu's labels located; no caller found for them | [docs/crash.md](docs/crash.md) |
 
 The official English versions in the 2020 Retro Brawler Bundle run the original carts unchanged and translate on
 screen, so the passwords here apply to them as they are: see [docs/bundle.md](docs/bundle.md).
@@ -43,8 +45,8 @@ screen, so the passwords here apply to them as they are: see [docs/bundle.md](do
   are never called.
 - The known unused line `My name is Shin` fills 29 of the dialogue table's 171 slots. ★ Eleven more slots hold only
   a speaker's name, three of them misspelled (`TRUK`, `BEBBY`): a fifth set of boss lines the game never asks for.
-- ★ A sixth of the tile ROM (21 pages) is not pictures: the game keeps area data there and reads it back through the
-  PPU. Unused art is not settled: the bosses' heads, the shop pictures and the ending were not reached in play.
+- ★ A sixth of the tile ROM (21 pages) is not pictures: it holds the layouts of all 70 screens, which the game reads
+  back through the PPU. `tools/rcr/areas.py` decodes and draws them. Unused art is not settled: the bosses' heads, the shop pictures and the ending were not reached in play.
 - All 24 shops can be opened by number; clips of the unused sounds are rendered from their register writes.
 
 ## Downtown Nekketsu Monogatari highlights
@@ -93,6 +95,8 @@ screen, so the passwords here apply to them as they are: see [docs/bundle.md](do
 - ★ The decoder enforces the away-then-home order and refuses a finished story.
 - ★ The prize list is a random 0-3 kept for the whole game; the password has room for 0-15.
 - ★ All 32 prizes and the four lists that hand them out are in `docs/basket.md`; lists 4-15 give junk items.
+- ★ What the prizes do: seventeen change a stat (まぼろしのシャツ and まぼろしのくつ put all five at the top), thirteen
+  are tested by the match code, two do nothing that was found.
 
 ## Tools
 

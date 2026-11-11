@@ -1,4 +1,4 @@
--- Counts the reads of CHR ROM through the PPU data port ($2007) per 1 KB page while five areas load: the pages the
+-- Counts the reads of CHR ROM through the PPU data port ($2007) per 1 KB page while the opening screens and five areas load: the pages the
 -- game uses as data, not as tiles. tools/rcr/run.sh tools/rcr/rd2007.lua
 MAXF = 12000
 local hits, n = {}, 0

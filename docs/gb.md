@@ -30,32 +30,40 @@ sequence, a combination tested through a table or a register, or one read from t
 show, and none of the places listed was followed to see what it does, apart from the one below. So "nothing" means
 no held combination of the plain kind, not that the game has no secrets.
 
-## Kin Medal: Down + A + Select (★ New, from the code only)
+## Kin Medal: pause, then Down + A + Select (★ New)
 
-`$16CC` (bank 0) is called from three places (`$14C6`, `$1BAF`, `$1D81`). It succeeds when all three of these hold:
+**While two computer teams are competing late in an event, pause with Start and hold Down + A + Select: the race
+ends at once and the event's medal ceremony (メダル授与式) comes up** (`img/kinmedal/skip.png`). It saves watching a
+race the player has no part in.
 
-- `$C10C` is 5 or more. `$C10C` is a counter that the contest code in bank 11 adds one to after each pairing
-  (`$4C37`, `$4CB5`);
-- `$C0B0` and `$C0B1` both have bit 7 set. They are the two entries of the current pairing, copied out of a list at
-  `$C100` (`$4BE7`, `$4C3D`, `$4C7B`, `$4CBB`). What bit 7 of an entry means was not found;
-- the held buttons (`$C01A`) are **exactly `$58`: Down + A + Select** and nothing else.
+Done with the pad in Mesen (`tools/gb/kinmedal_skip.lua`): a normal one-player game against three computer teams,
+the 400 m hurdles played to its sixth pairing (two computer teams, `$C10C` = 5, `$C0B0`/`$C0B1` = `$81`/`$84`),
+Start, then the three buttons. The check passed on the first frame they were held, `$C4C3` became 2, and the state
+bytes `$C000`/`$C001` went from `$01`/`$05` to `$00`/`$10` and on to `$00`/`$0F`, the ceremony. The same ceremony
+stood ten seconds later.
 
-When it succeeds it writes 2 to `$C4C3`, and each of the three callers then sets the state bytes `$C000`/`$C001` to
-`$00`/`$10` instead of carrying on.
+How it works:
 
-**The first two conditions do come up in play.** In a normal game with one player and three computer teams, the
-first event (the 400 m hurdles) ran six pairings: `$C10C` went from 0 to 5, `$C0B0` read `$00` while the player's
-team was racing and `$83` and then `$81` for the fifth and sixth pairings, which were races between two computer
-teams shown on screen (Gouda against Johnny). So bit 7 marks a computer team, and the check is for **a race
-between two computer teams, late in the event, with Down + A + Select held**: it looks like a way to cut short a
-race the player is only watching.
+- Every event is a list of steps picked by `$C001`, and step 5 is the pause: Start puts the event there (the step
+  it came from is kept in `$C002`) and Start again puts it back (`$0AB9`). Nothing on screen says the game is paused.
+- Three events call the check `$16CC` from their pause step (`$14C6`, `$1BAF`, `$1D81`: the events with `$C000` = 1,
+  4 and 5; 1 is the hurdles). That is why it never ran in earlier tries here: they never paused.
+- The check passes when `$C10C` is 5 or more (it counts the pairings done in the event: bank 11, `$4C37`, `$4CB5`),
+  `$C0B0` and `$C0B1` both have bit 7 set (the two sides of the pairing are computer teams: with the player's team
+  racing it read `$00`), and the held buttons (`$C01A`) are exactly `$58`, Down + A + Select.
+- It then writes 2 to `$C4C3` and the event goes to state `$00`/`$10`.
 
-**It was still not seen working.** The hurdles do not call `$16CC` at all (it never ran in that event), so the
-three callers belong to other events, and the scripted play here did not get past the first one: about forty
-minutes of game time went into the shop that opens before the second event.
+**What it skips.** The same race left alone ran 4,752 frames more (79 seconds) and then went the same way: state
+`$00`/`$10`, the ceremony at `$00`/`$0F`, the medals handed out, and the team screen and the shop before the next
+event. So the ceremony is the event's own, and the code only cuts the race short. In the hurdles `$C10C` reaches 5
+only for the sixth and last pairing, so there it works on one race.
+
+Not checked: the other two events that have the check, the events that do not have it (`$C000` = 2 and 3), and
+what the cut race is scored as (`$C4C3` = 2 may be what decides it).
 
 ## Tools
 
 - `python tools/gb/padscan.py <rom.gb> <pad address ...>`: the scan. With no address it guesses the pad bytes from
   the joypad routine, which lists far too many: give it the address from `padbyte.lua`.
 - `tools/gb/run.sh tools/gb/padbyte.lua <game>`: prints the address of the held-buttons byte.
+- `tools/gb/run.sh tools/gb/kinmedal_skip.lua kiroku`: the Kin Medal skip, played with the pad.

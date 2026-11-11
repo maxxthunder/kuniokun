@@ -58,6 +58,55 @@ equipment screen). The four lists, home win / away win for each opponent:
 | Las Vegas | ナリキンシューズ / コウテツシャツ | ばんのうパンツ / コウテツシャツ | ナリキンシューズ / いっぽんあしのゲタ | ナリキンシューズ / まぼろしのパンツ |
 | Florida | うもうのパンツ / うもうのシャツ | たいようのシャツ / うもうのシャツ | ダンシングシューズ / まっはパンツ | うもうのパンツ / まぼろしのシャツ |
 
+## What the prizes do (★ New)
+
+A player wears one shirt, one pair of pants and one pair of shoes (`$06E4`-`$06E6` for player 1, three bytes a
+player). When the team screen is closed, `$AD45` (bank 7) works out each player's five stats from the character's
+own numbers and what he wears: Stamina `$0615`, Power `$0619`, Speed `$061D`, Jump `$0621`, Shoot `$0625`, each kept
+between 0 and 7 (the screen shows one more bar than the number). Each item has one stat and an amount in the tables
+at `$AE08` and `$AE29`, and five have a routine of their own (3, 9, 17, 25 and 31).
+
+| # | Item | Stats |
+|---|---|---|
+| 0 | ピカピカのシャツ | Speed +3 |
+| 3 | コウテツシャツ | Jump +1, Stamina -1 |
+| 8 | うもうのシャツ | Power +3 |
+| 9 | まぼろしのシャツ | all five at the top |
+| 10 | ピカピカのパンツ | Speed +2 |
+| 12 | ばんのうパンツ | Speed +1 |
+| 13 | うもうのパンツ | Power +3 |
+| 16 | ブルースのパンツ | Speed +2 |
+| 17 | しわしわパンツ | Jump +7, Shoot halved |
+| 18 | オニのパンツ | Shoot +7 |
+| 19 | しみつきぱんつ | Stamina +1 |
+| 20 | まぼろしのパンツ | Stamina +5 |
+| 22 | ロケットシューズ | Stamina +7 |
+| 25 | テクノシューズ | Jump +5; Stamina, Power, Speed and Shoot -1 |
+| 28 | うもうのくつ | Power +7 |
+| 29 | こまげた | Stamina +7 |
+| 31 | まぼろしのくつ | all five at the top |
+
+Checked in Mesen (`tools/basket/items.lua`): seven sets of clothes put on player 1 and the stats read back after the
+team screen. Bare he had 5 / 3 / 6 / 4 / 3; with item 9, or item 31, 7 / 7 / 7 / 7 / 7; with 3, 4 / 3 / 6 / 5 / 3;
+with 17, 5 / 3 / 6 / 7 / 1; with 0, 10 and 25 together, 4 / 2 / 7 / 7 / 2; with 8, 18 and 29, 7 / 6 / 6 / 4 / 7. All as
+the tables give. The clothes were written into memory, not put on through the equipment screen.
+
+**The other fifteen change no stat.** Thirteen of them are tested by number in the match code, so they do something
+in play; what was not worked out, and none was tried:
+
+- shirts 1 ロケットシャツ, 5 たいようのシャツ and 6 ヌメヌメのシャツ put a move number of their own (`$0D`, `$13`,
+  `$14`) where a player's special shot is chosen (`$9EFC`, bank 12, table `$9F48`); without one, the move comes from
+  the team's row in `$9F68` (`$0D`-`$17`). So they look like other teams' special shots. Shirt 7 ダンカーのシャツ
+  picks one at random;
+- shirts 2 ブルースのシャツ and 4 2だんめのシャツ, pants 11 ロケットパンツ and 15 Tバックパンツ are marked in the
+  same table and tested at `$E0A9` and `$EE8B`;
+- pants 14 まっはパンツ (`$9FC3`), shoes 23 エアシューズ (`$EC38`), 26 いっぽんあしのゲタ (`$82C6`) and
+  30 ダンシングシューズ (`$EE77`) each have one test;
+- shoes 27 ナリキンシューズ: at `$91CA` (bank 8) a number from a table is added to `$0166`,Y, and with these shoes on 2
+  more is added. What `$0166` counts (the score or money) was not identified.
+
+Shoes 21 ピカピカシューズ and 24 ブルースのくつ are in no table and no test that was found.
+
 ## Checks
 
 - `node tools/basket/test_password.mjs`: the stage tables against the ROM, round trips, the fixed cases.
@@ -66,7 +115,7 @@ equipment screen). The four lists, home win / away win for each opponent:
 - 28 passwords typed with the pad through to the map, among them one win flag at a time to fix the order of the
   opponents (`img/basket/new.png`, `img/basket/one.png`, `img/basket/last.png`).
 
-Not looked at: what each prize does when worn, and the game after the last match.
+Not looked at: the game after the last match.
 
 ## Tools
 

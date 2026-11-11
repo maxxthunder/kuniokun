@@ -1,0 +1,14 @@
+[
+ {
+  "code": "L + R held, then A, B, X, Y",
+  "effect": "Plays the staff roll, with the song Lover to Friend and its words",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "in the extras mode (おまけ モード, a music player), on the last of the nine tracks, Lover To Friend: one press of Left from the first. Wait for the track to load, hold L and R and press A, B, X, Y in turn. The check at $81B6BD counts the presses in $1173 and sets $1171; entered with the pad in Mesen",
+  "section": "Hidden code",
+  "img": "code.png"
+ }
+]

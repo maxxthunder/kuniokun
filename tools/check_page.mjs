@@ -86,5 +86,5 @@ assert.equal(bk.check('1669').title, 'Scene 61, EASY'); assert.equal(bk.check('9
 const gs = GAMES.find(x => x.id === 'gbsoccer');
 for (const e of CODES.gbsoccer) { if (e.section !== 'Passwords') continue; assert.ok(gs.shape.test(e.code) && gs.check(e.code), 'rejected: ' + e.code); n++; }
 assert.equal(gs.check('01633').title, 'The final as Italy'); assert.equal(gs.check('22400'), null);
-for (const id of ['renegade', 'march', 'special', 'dodge']) { const x = GAMES.find(y => y.id === id); assert.ok(x && x.nopw && CODES[id].length && x.check('1') === null, id); }
+for (const id of ['renegade', 'march', 'special', 'dodge', 'kinmedal', 'oden']) { const x = GAMES.find(y => y.id === id); assert.ok(x && x.nopw && CODES[id].length && x.check('1') === null, id); }
 console.log('ok', n, 'passwords');

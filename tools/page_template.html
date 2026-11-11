@@ -513,6 +513,8 @@ const GAMES = [
     },
     why: c => c.length === 5 ? "The match digits or the team digits aren't in the game's lists: the game doesn't refuse it, it starts at match 1." : "",
     notes: { Passwords: "The first three digits are the match, the last two the team. There is no password for the first match." } },
+  { id: "kinmedal", ns: null, nopw: true, family: "Game Boy / Game Boy Color", year: 1993, name: "Bikkuri Nekketsu Shinkiroku: Dokodemo Kin Medal", plat: "Game Boy", regions: ["jp"], logo: "kinmedal_jp", main: "jp",
+    len: 1, shape: /^$/, form: "", intro: "No passwords. One hidden code: pause a late race between two computer teams and hold Down + A + Select to end it at once.", check: () => null },
   { id: "banka", ns: BNK, family: "Super Nintendo", year: 1994, name: "Kunio-tachi no Banka", plat: "Super Famicom", regions: ["jp"], logo: "banka_jp", main: "jp",
     len: 4, shape: /^\d{4}$/, form: "four digits",
     intro: "The pause screen shows a four-digit password. Two of the digits are the scene, one is random and the last says EASY or NORMAL.",
@@ -524,6 +526,8 @@ const GAMES = [
     },
     why: c => c.length === 4 ? "That scene number isn't one the game takes (49, 50, 51 and 63 up are refused; scene 0 needs 5, 6, 7 or 9 as its second digit)." : "",
     notes: { Passwords: "Digits 1 and 3 are the scene (units, then tens). The second digit is random and the last is odd for EASY." } },
+  { id: "oden", ns: null, nopw: true, family: "Super Nintendo", year: 1994, name: "Kunio no Oden", plat: "Super Famicom", regions: ["jp"], logo: "oden_jp", main: "jp",
+    len: 1, shape: /^$/, form: "", intro: "No passwords. One hidden code in the extras mode plays the staff roll.", check: () => null },
 ].filter(g => CODES[g.id] && CODES[g.id].length);
 </script>
 
@@ -590,7 +594,7 @@ const section = (game, e) => {
 const families = ["NES / Famicom", "Game Boy / Game Boy Color", "Super Nintendo"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
-const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }], banka: ["banka", "title"] };
+const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }], kinmedal: ["kinmedal", "title"], banka: ["banka", "title"], oden: ["oden", "title"] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {

@@ -316,34 +316,79 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 
 `tools/emu/chrsheet.py` draws the CHR ROM (`img/rcr/chr_coverage.png`): grey for tiles the PPU fetched in play, blue
 for tiles fetched only when poses and looks were forced (below), red for tiles never fetched. Of the 8,192 tiles,
-337 are blank, 4,350 were drawn in play, 1,126 more only when forced, and 2,567 never. The play runs were the nine
-coverage runs, all 24 shops opened by number, and the 35 areas with every boss flag set, all with a random pad.
+337 are blank, 4,694 were drawn in play, 961 more only when forced, and 2,390 never. The play runs were the nine
+coverage runs, the 35 areas with every boss flag set, the boss tour and the shop purchases below.
 
-**Twenty-one pages are data, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
-`$4B`-`$52`, `$5C`-`$5F`, `$65`-`$68` and `$6D` (1,344 tiles; 1,182 of the never-fetched ones are here). The area
-table at `$C959` (bank 14) names the first four groups, four pages in a row for an area. `tools/rcr/rd2007.lua`
-counts the CHR bytes the game reads back through the PPU data port (`$2007`) while five areas load: 7,976 reads,
-from pages `$14`, `$4C`, `$4D`, `$51`, `$52`, `$5D`, `$5E`, `$65`, `$66` and `$6D`. So the game keeps area data in
-the tile ROM and reads it through the PPU. What the data holds (the maps, most likely) was not decoded; eleven of
-the pages were not read in those five areas; and 44 tiles of `$4C` and `$4D` were also fetched for drawing in play,
-which was not explained.
+**Twenty-one pages are screen maps, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
+`$4B`-`$52`, `$5C`-`$5F`, `$65`-`$68` and `$6D` (1,344 tiles; 1,182 of the never-fetched ones are here). They hold the
+layout of every screen in the game: see [the next section](#the-70-screens-kept-in-the-tile-rom--new). 44 tiles of
+`$4C` and `$4D` were also fetched for drawing in play, which was not explained.
 
-**1,126 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+**Every head page belongs to a character the game's own lists bring in.** A character's look (`$04F9`) is its
+number from the area's list (`$04F5`, copied at `$B42B`, bank 9), and the look picks the head pages from the tables
+at `$B7D1` (looks 0-17) and `$B7E3` (18-30). The area lists at `$B548` hold every number from `$09` to `$18`: the
+thirteen bosses, Roxy (`$17`), Cyndi (`$18`) and the last boss (`$16`), most of them as the fifth to come in, after
+four of the gang. So none of the head pages is unused as a whole.
+
+**Some of them were brought on screen** with `tools/rcr/bosses.lua`, in two ways, and both count as play on the
+sheet. As the script is now (each boss's area with every flag set but his own, the gang's Stamina held at 1, a
+random pad that stays near where it came in), only the characters who are there from the start came in: Blade,
+Roxy, Benny, Clyde, Thor, Cyndi and the last boss. The ones who come fifth did not: the pad did not beat four of the
+gang, or was knocked out of the area. An earlier version wrote the count of enemies beaten (`$04E1`) every frame
+and let a random pad wander; that one drew Turk, Ivan and Tex as well, and it is where most of their tiles on the
+sheet come from. Counting both, the pages of Benny, Clyde, Blade, Turk, Ivan, Tex and the last boss were drawn from
+(10 to 52 tiles each); Moose's and Otis's gave two tiles each, and Mojo's, Rocko's, Thor's and the twins' none.
+
+**961 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
 `tools/rcr/cov.lua` has two options for this: `POSES` makes the sprite routine (bank 8, `$82E8`) draw every object in
-each of the 127 poses in turn (125 tiles more), and `LOOK` gives every object one character look as the game picks
-its head pages (bank 9, `$B797`; looks 0-27 of the 31 in the tables at `$B7D1` and `$B7E3`, run over the first four
-areas; 1,001 tiles more). Nearly all of the blue is whole head pages that play never drew a tile from: `$54`-`$57`,
-`$5B`, `$64`, `$69`-`$6B`, `$6E` and `$6F`, the pages of looks 9-12 and 16-21. A look is the character's number from
-the area's own list (`$04F5`, copied at `$B42B`), and 9 and up are the named characters, so these are most likely
-the bosses' heads, which the random pad never brought on screen. That was not checked boss by boss.
+each of the 127 poses in turn, and `LOOK` gives every object one character look as the game picks its head pages
+(`$B797`; looks 0-27, run over the first four areas). Most of the blue is the head pages of the bosses that did not
+come on screen and the poses of the others that a short fight does not show.
 
-**1,385 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the forced pages beside them). Going by
-the sheet they are the ending (THE END and its lettering, never reached), most of the shop pictures (food, goods
-and figures: opening a shop by number shows its menu, not what is bought), letters in the per-area copies of the
+**Buying in the shops** (`BUY` in `tools/rcr/shops.lua`: the first six entries of each of the 24 shops, bought with
+the pad) drew about a hundred more tiles of the shop pages `$70`-`$79`, and left 169 there. Shops with
+sub-menus (the Sushi Bar, Merv's, Happy Feet) were only bought from on their first page.
+
+**1,208 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the head pages beside them). Going by
+the sheet they are the ending (THE END and its lettering: an attempt with the last boss's Stamina held at 1 did not
+get there, the pad walked out of his room), the rest of the shop pictures, letters in the per-area copies of the
 font that no text here used, and the last few tiles of most background pages.
 
-So nothing here can be called unused yet. Left open: meeting each boss in play, buying one of everything and
-reaching the ending would settle the head, shop and ending pages; what remains after that would be the candidates.
+So nothing here can be called unused yet. Left open: the bosses not seen, the shops' sub-menus and the ending;
+what remains after those would be the candidates.
+
+## The 70 screens kept in the tile ROM (★ New)
+
+`tools/rcr/areas.py` decodes them and draws them (`img/rcr/screens.png`, in greys: the palettes are not read).
+
+The table at `$C959` (bank 14) has 70 entries of six bytes: the map's address, the first of four 1 KB CHR pages to
+put at `$1000`-`$1FFF` while the map is read, a byte kept in `$0518`, and the two 2 KB background pages. `$C705` loads
+entry A. An address below `$8000` is read through the PPU data port (`$C8DB`): the game points the PPU at the tile
+ROM and reads the map out of it. The map is a list of commands (`$C7F2`):
+
+| Bytes | Meaning |
+|---|---|
+| `00 00` | end |
+| `00 2x yy` | the write address becomes `$2xyy`, a name table |
+| `00 hh ll` | run the list at `$hhll`, then carry on |
+| `01`-`3F`, v | v, that many times |
+| `40`+n, n bytes | the n bytes as they are |
+| `80`+w, h, v | v, w × h times |
+| `C0`+w, h, w bytes | the w bytes, h times |
+
+Every one of the 70 decodes to exactly 1,024 bytes, one name table with its colour table, and stops on an end
+command. Entries 0-37 are area screens, most of them in pairs that fill the two name tables side by side; 38-69 are
+the shop frames (one for each kind of shop), the title, TECHNOS JAPAN PRESENTS, the mode select, the status, level,
+password and help screens, Slick's letter, THE END and the two portraits below. The 70 maps read 19,159 of the
+21,504 bytes in the 21 pages; what they leave is the end of six pages (`$17`, `$4E`, `$52`, `$5F`, `$66`, `$68`),
+mostly zeros.
+
+Checked against the game two ways: the pictures match the areas and screens as they appear, and
+`tools/rcr/rd2007.lua` counted 7,976 bytes read through the PPU while the opening screens and five areas loaded, all
+from these pages.
+
+**Entry 69 is the hidden portrait screen** of [the STATUS screen code](#hidden-screen-known): two portraits with くにお and
+りき under them. It is asked for in one place, `$B963` (bank 11), right after the check for that code.
 
 ## Game Genie (Known)
 
@@ -363,6 +408,8 @@ the cart. Not run here.
 - `tools/rcr/run.sh script.lua [us|eu]`: a Lua script headless in Mesen 2 (`MESEN`, `SCRATCH` set).
 - `tools/rcr/cov.lua`: the coverage runs (`MODE`, and `FLAGS`, `POSES`, `LOOK` for the area runs);
   `tools/rcr/rd2007.lua`: the CHR pages read as data.
+- `python tools/rcr/areas.py <rom.nes> out.png`: the 70 screen maps decoded and drawn.
+- `tools/rcr/bosses.lua`: the boss tour (`ONLY = <area>` for one, `KILL = true` to hold the bosses' Stamina at 1 too).
 - `tools/rcr/password.mjs`: `encode`, `decode`, `validate`; `node tools/rcr/pw.mjs CODE` explains a password,
   `node tools/rcr/pw.mjs '{"punch":63,"money":500}' [key]` makes one.
 - `node tools/rcr/test_password.mjs`: round trips. `node tools/rcr/fuzz.mjs [n] [seed]`: random passwords through

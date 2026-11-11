@@ -3,6 +3,14 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- Crash 'n the Boys: no caller found for the debug menu's label routine in either cart (an earlier note said otherwise).
+- River City Ransom: the 70 screen maps kept in the tile ROM decoded and drawn (`tools/rcr/areas.py`).
+- Kunio no Oden (Super Famicom): a hidden code found and run: on the last track of the extras mode, L + R with
+  A, B, X, Y plays the staff roll. On the page.
+- Street Basket: what each prize does to the five stats, checked in the emulator (`tools/basket/items.lua`).
+- Kin Medal (Game Boy): a hidden code found and run: pause a late race between two computer teams and hold
+  Down + A + Select to end the race at once. On the page.
+- River City Ransom: the boss tour and shop purchases added to the graphics coverage.
 - River City Ransom graphics: 21 pages of the tile ROM are area data read through the PPU; every character look
   and pose forced, and those tiles marked apart on the sheet. Unused art not settled.
 - Super Famicom: Kunio-tachi no Banka passwords (two digits are the scene, one is random, the last is EASY or
