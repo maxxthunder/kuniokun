@@ -1,14 +1,15 @@
 -- Coverage runs for the code/data log (set MODE first; cov.sh does): the CDL lands in cov_<MODE>.cdlhex, the sound
 -- IDs requested in a "SND" line.
 --   area : areas A0..A1, each asked for the way the unused routine $F985 would, then a random pad for 900 frames
---          with player 1's Stamina held at 63
+--          with player 1's Stamina held at 63; FLAGS = 0xFFFF first sets every boss flag ($44, $45), which brings
+--          out the bosses that need others beaten
 --   menu : the title left alone, a 1-player game, every Start-menu entry, a wrong and a good password, SWAP, ERASE
 --   two  : a 2-player game, both pads random
 MAXF = 60000
 local inv = false
 emu.addEventCallback(function() if inv then emu.write(0x4BF, 63, R) emu.write(0x4C0, 63, R) end end, emu.eventType.startFrame)
 if MODE == 'area' then
-  to_game() at(function() inv = true end)
+  to_game() at(function() inv = true if FLAGS then emu.write(0x44, FLAGS >> 8, R) emu.write(0x45, FLAGS & 0xFF, R) end end)
   for a = A0, A1 do warp(a) wait(240) at(function() print('AREA', a, 'now', rd(0x42)) end) bot(900, a) S('area'..a) end
 elseif MODE == 'menu' then
   wait(3000) S('idle') to_game() bot(300, 1)

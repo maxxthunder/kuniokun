@@ -52,9 +52,28 @@ Typed with the pad in Mesen on all five US and European carts (nine passwords ea
 from RAM; `img/nwc/match9_argentina.png`, `img/nwc/final_usa.png`) and on the Japanese cart (seven passwords;
 `img/nwc/jp_match12.png`).
 
+## The debug byte (★ New)
+
+Byte `$FFF6` of the last bank is 0 in all six carts, and the game tests its bits in nine places (ten in the Japanese
+cart). Prior art describes the same byte in a later Technos game; nothing was found on it for this one. Each bit was
+set in the ROM image in Mesen (`tools/nwc/debug.lua`); the Game Genie codes are worked out from the address and were
+not typed into a Game Genie.
+
+| Bit | Game Genie | What it does | Checked |
+|---|---|---|---|
+| 7 (`$80`) | `EENYVYAA` | **In a match, hold Select and press A: the match ends at once as a 1-0 win**, with the next password (`$F2B3`). **Select + B: straight to half time.** | pressed on controller 1 in Mesen, US and Japanese carts (`img/nwc/debug_win.png`, `img/nwc/debug_half.png`) |
+| 7 (`$80`) | | **Match select**: on the "THE 1st MATCH" screen an A press read from `$DB` steps to the next match, up to the final, and that match is then played (`$E899`; a second copy at `$ECF5` reads `$DD`) | `$DB` written in Mesen: 1st to FINAL, then the final played (`img/nwc/debug_final.png`). On this screen A on controller 1 or 2 just starts the match; by `$ADEE` the byte holds controllers 3 and 4 of a four-player adapter, but with a Four Score emulated the press did not arrive |
+| 0 (`$01`) | `PENYVYAA` | the title menu offers VS Match Mode for 2 players only, and the match clock read 1:28 where it normally reads 3:57 | booted and played into a match (`img/nwc/debug_bit0.png`) |
+| 1 (`$02`) | `ZENYVYAA` | the whole picture is drawn in grey: every frame's interrupt calls `$EAE3` | booted (`img/nwc/debug_grey.png`) |
+| 3 (`$08`) | `AENYVYAE` | the screen stays black: at start-up `$E4DE` calls `$EB12` and then leaves the normal path | booted; nothing more seen |
+| 6 (`$40`) | `AKNYVYAA` | a B press read from `$DB` flips bit 7 of `$0717` (`$EF4C`) | read from the code only |
+
+Select + Start is tested as well (`$F2CB`, it sets bit 1 of `$E8`), but Start pauses the game first and nothing came
+of it here. A further check in bank 6 (`$881A`) reads controllers 2 and 3 during a match and was not followed up.
+
 ## Tools
 
 - `tools/nwc/password.mjs`: `encode(match, team)`, `encodeJP(match)`, `decode`, `decodeJP`.
 - `node tools/nwc/test_password.mjs`: reads the table out of each ROM in `roms/` and checks the codec against it.
 - `tools/nwc/run.sh script.lua [us|us1|eu|eu1|eu2|jp]`: a Lua script headless in Mesen 2 (`MESEN`, `SCRATCH` set);
-  `tools/nwc/test_codes.lua` and `test_codes_jp.lua` type a list of passwords.
+  `tools/nwc/test_codes.lua` and `test_codes_jp.lua` type a list of passwords; `tools/nwc/debug.lua` sets the debug byte.

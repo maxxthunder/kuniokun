@@ -218,7 +218,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "asked for in a running game in Mesen it was still playing after 30 seconds; the clip is its first 20, rendered from the logged register writes. The entry after it, $40, wrote two registers when asked for and the test script never got its next request in: the run had to be killed",
+  "note": "asked for in a running game in Mesen it was still playing after 30 seconds; the clip is its first 20, rendered from the logged register writes. The entry after it, $40, points into other data: asked for, it froze the emulator",
   "section": "Unused",
   "audio": [
    "rcr/music_3F.wav"
@@ -243,8 +243,8 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "slots 15, 19, 23, 24, 28, 32, 34, 36, 40, 44 and 47 of the table at $8020. Whether the game ever asks for them was not traced",
-  "section": "Secrets"
+  "note": "slots 15, 19, 23, 24, 28, 32, 34, 36, 40, 44 and 47 of the table at $8020. They are a fifth list of lines for each boss (table at $9DF7, bank 12); the routine that picks a list, $9DBF, is only ever asked for the first four",
+  "section": "Unused"
  },
  {
   "code": "Shop 24",

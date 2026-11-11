@@ -120,10 +120,12 @@ They hold up against the game's own tables (read from the code, not fought):
   the Twins need bit 3 (Otis: "The Twins are upstairs"); the last boss needs bits 6 and 7.
 - `$A084` (bank 3) keeps the gate in area `$1C` shut until `$44` bit 4 ("Ivan guards the gate") and the door in
   area `$20` until bits 6 and 7.
-- ★ **`$44` bit 5 is a flag too**, which the guide leaves out: one of the thirteen boss types sets it. The name
-  list at `$BFA6` (bank 1) has thirteen names for them (MOOSE, BENNY, CLYDE, ROCKO, BLADE, TURK, MOJO, THOR, OTIS,
-  IVAN, TEX, RANDY, ANDY); the guide places twelve, and the one left over is Tex. Not fought here. Which of `$45`
-  bits 4 and 5 is Mojo and which Turk is still the guide's word.
+- **Which boss type is which** comes from the dialogue: `$9DBF` (bank 12) picks a boss's lines by type, and the
+  lines carry the names. Types `$09-$15` are Moose, Mojo, Turk, Rocko, Benny, Clyde, Blade, Thor, Otis, Ivan, Tex,
+  Randy and Andy. Put through the flag table that gives the guide's name for every boss, Mojo and Turk included
+  (Roxy and Cyndi are not boss types and were not checked).
+- ★ **`$44` bit 5 is Tex**, which the guide leaves out: boss type `$13`, whose lines are Tex's, sets it. Not fought
+  here.
 
 Two more things the guide does not have (★ New, both run in Mesen):
 
@@ -279,7 +281,7 @@ APU register write; `tools/emu/apu.py` renders the log to a WAV with its own mod
 | `$36` | triangle + noise | frame 49 | `effect_36.wav` |
 | music `$3F` | pulse 1 volume only, pulse 2, triangle, noise | still playing after 30 s: a full tune (the first 20 s are in the clip) | `music_3F.wav` |
 | music `$0C` | all four | its register log is the same as track `$02`'s, write for write | |
-| `$40` | | asked for in a running game it wrote two registers and the test script never got its next request in: the run had to be killed. Whether the game itself hangs was not looked at | |
+| `$40` | | not a sound: the last entry of the table points at `$88AA`, which is in the middle of other data. Asked for in a running game it wrote two registers and Mesen stopped producing frames altogether, twice | |
 
 ## Text
 
@@ -298,18 +300,27 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 - ★ **Eleven slots hold only a speaker's name and an opening quote**, one after each boss's lines, and three of them
   are misspelled: `TRUK:` twice (slots 23 and 24, after Turk's three lines) and `BEBBY:` (slot 34, after Benny's).
   The others are `ROCKO`, `BLADE:`, `MOJO:`, `THOR:`, `BENNY & CLYDE:`, `IVAN:`, `OTIS:` and `TEX:`.
+- ★ **Those stubs are a fifth set of lines the game never asks for.** Each boss has five lists of slots (table at
+  `$9DF7`, bank 12): meeting him, meeting him again, beating him, beating him again, and a fifth. `$9DBF` has two
+  callers, `$9C45` and `$9D89`, and they pass 0 or 1 and 2 or 3. The fifth list of Mojo, Turk, Rocko, Thor, Otis,
+  Ivan, Tex and Benny & Clyde is that boss's stub and nothing else; Moose's and Benny's are a Shin filler slot;
+  Blade's holds slot 20, Turk's first line, one past his own stub at 19. Slots 19, 24 and 34 are in no list at all.
+  So a fifth occasion for a boss to speak was planned, given placeholder lines, and never wired up. No other code
+  that sets the slot number (`$06BA`) was found to use these slots; the enemies' shouts and the turf lines come
+  from their own tables.
 - ★ Slot 110 is the same message as slot 100 (Roxy: "They're both clowns, but are very strong.").
 
-Which slots the game asks for was not traced, so the stubs are not shown to be unused; 31 of the messages were read
-in the coverage runs, none of them a stub.
+36 of the messages were read in the coverage runs (with the boss-flag pass), none of them a stub.
 
 ## Graphics: no answer yet
 
 `tools/emu/chrsheet.py` draws the CHR ROM with the tiles the PPU never fetched in the runs tinted red
-(`img/rcr/chr_coverage.png`: the nine coverage runs plus the tour of all 24 shops). Of the 8,192 tiles, 4,238 were
-fetched, 337 are blank and 3,671 were never fetched. That is far too many to call any of them unused: the runs beat
-no boss and never reach the intro or the ending, and whole pages of boss, weapon and cutscene tiles are in that
-count. Telling unused art apart needs runs that show every boss, every weapon and the ending, which was not done.
+(`img/rcr/chr_coverage.png`: the nine coverage runs, the tour of all 24 shops, and the 35 areas again with every
+boss flag set, which brings out the bosses that wait for others to be beaten). Of the 8,192 tiles, 4,350 were
+fetched, 337 are blank and 3,560 were never fetched. That is far too many to call any of them unused: the second
+pass through the areas added only 112 tiles, the random pad lands few of the moves and weapons, and no run reaches
+the ending. Telling unused art apart needs play that shows every move of every character and the ending, which a
+random pad does not give. Still open.
 
 ## Game Genie (Known)
 

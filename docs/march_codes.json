@@ -1,0 +1,25 @@
+[
+ {
+  "code": "AXNYVYAA",
+  "effect": "Debug: a row of numbers at the top right during an event",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "bit 5 of the debug byte at $FFF6. Set in the ROM in Mesen; the code was not typed into a Game Genie",
+  "section": "Game Genie",
+  "img": "debug_display.png"
+ },
+ {
+  "code": "EENYVYAA",
+  "effect": "Debug: during an event, hold Select and press A to skip to the next place, or B to skip the fight",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "bit 7 of $FFF6, tested at $F0C4. The published code EKNYVYAA also sets bit 6, which the game does not test. Not reproduced in Mesen here: Select brought up the score bar and nothing more happened",
+  "section": "Game Genie"
+ }
+]

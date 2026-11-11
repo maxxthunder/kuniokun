@@ -1,0 +1,53 @@
+[
+ {
+  "code": "Hold Left on controller 2; press Down, Up, Right, Up, Left, Up, Start on controller 1",
+  "effect": "Start at Mission 2",
+  "versions": [
+   "US",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "at the title menu. Row 1 of the table at $D8B6. Entered with two pads in Mesen on the US cart; the Japanese cart has the same check and table",
+  "section": "Secrets",
+  "img": "mission2.png"
+ },
+ {
+  "code": "Hold Down on controller 2; press Up, Down, Left, Down, Right, Down, Start on controller 1",
+  "effect": "Start at Mission 3",
+  "versions": [
+   "US",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 2 of the table. Entered with two pads in Mesen on the US cart",
+  "section": "Secrets",
+  "img": "mission3.png"
+ },
+ {
+  "code": "Hold Up on controller 2; press Down, Down, Up, Up, Right, Left, Start on controller 1",
+  "effect": "Start at Mission 4",
+  "versions": [
+   "US",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 3 of the table. Entered with two pads in Mesen on the US cart",
+  "section": "Secrets",
+  "img": "mission4.png"
+ },
+ {
+  "code": "One try per title screen",
+  "effect": "The game stores only the first six directions you enter; get them wrong and the level select is shut until the title screen comes round again",
+  "versions": [
+   "US",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$D87F: the count at $04A5 stops at six and nothing on the menu clears it",
+  "section": "Secrets"
+ }
+]

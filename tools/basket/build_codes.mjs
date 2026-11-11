@@ -17,7 +17,7 @@ const list = [
   { code: 'Away, then home', effect: 'A password is refused unless the away wins are as many as the home wins or one more, and when all fourteen are won', versions: V, status: 'new', verified: 'mesen',
     note: '$BFC5 counts the flags in both sets; $BF9E refuses both sets full. 300 passwords put into the game, 159 accepted: the same ones the rule gives', section: 'Secrets' },
   { code: 'Prize lists 4 to 15', effect: 'The game only ever picks prize list 0-3, but the password has room for 0-15 and the check does not mind', versions: V, status: 'new', verified: 'mesen',
-    note: 'the list is looked up in a table of four at $FF99, so 4-15 read whatever follows it. 02000F was typed and accepted; what those lists hand out was not looked at', section: 'Secrets' },
+    note: 'the list is looked up in a table of four at $FF99, so 4-15 read whatever follows it. Typed with every game won but one: list 4 gave thirteen ピカピカのシャツ, list 15 gave items numbered $69, $6A and $A0, past the 32 that exist, with garbage for names', section: 'Secrets', img: 'list15.png' },
   { code: '123456', effect: 'A wrong password is refused with a buzz and stays on the screen', versions: V, status: 'new', verified: 'mesen', note: typed, section: 'Secrets' },
 ];
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'docs', 'basket_codes.json');

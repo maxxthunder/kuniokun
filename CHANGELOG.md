@@ -2,6 +2,18 @@
 
 Changes to the Kunio-kun codes page and password generators.
 
+## 0.3.0 (2026-11-11)
+- The Retro Brawler Bundle's English versions: they are the original carts with the text swapped by its emulator,
+  so the passwords carry over (`docs/bundle.md`).
+- Nintendo World Cup / Soccer Hen: the debug byte at `$FFF6`, with Game Genie codes: instant win, half-time skip, match
+  select, a grey picture.
+- Renegade: the level select checked on the US cart and explained (one try per title screen, three codes only).
+- Downtown Nekketsu Koushinkyoku: the debug byte's two bits.
+- Nekketsu! Street Basket: the 32 prizes and the four prize lists; what lists 4-15 hand out.
+- River City Ransom: the name-only dialogue slots (`TRUK`, `BEBBY`) are a fifth set of boss lines the game never
+  asks for; every boss flag named from the dialogue tables, Mojo, Turk and Tex included; sound `$40` is not a sound
+  and freezes the game.
+
 ## 0.2.0 (2026-11-11)
 - Ike Ike! Nekketsu Hockey-bu: all twelve passwords (ten games, the sound test, the hard scenario) with a picker,
   each typed by pad in the emulator. `1323` is the table's password for game 1; a wrong password starts game 1 too.

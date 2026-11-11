@@ -65,8 +65,9 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "the list is looked up in a table of four at $FF99, so 4-15 read whatever follows it. 02000F was typed and accepted; what those lists hand out was not looked at",
-  "section": "Secrets"
+  "note": "the list is looked up in a table of four at $FF99, so 4-15 read whatever follows it. Typed with every game won but one: list 4 gave thirteen ピカピカのシャツ, list 15 gave items numbered $69, $6A and $A0, past the 32 that exist, with garbage for names",
+  "section": "Secrets",
+  "img": "list15.png"
  },
  {
   "code": "123456",

@@ -28,3 +28,24 @@ export function decode(code) {
   if (d !== 0 && d !== 1) return { ok: false, error: 'count' };
   return { ok: true, fields: { first, second, value, players } };
 }
+// the 32 prizes, by item number: shirts 0-9, pants 10-20, shoes 21-31 (names read off the equipment screen)
+export const ITEMS = ['ピカピカのシャツ', 'ロケットシャツ', 'ブルースのシャツ', 'コウテツシャツ', '2だんめのシャツ', 'たいようのシャツ', 'ヌメヌメのシャツ', 'ダンカーのシャツ',
+  'うもうのシャツ', 'まぼろしのシャツ', 'ピカピカのパンツ', 'ロケットパンツ', 'ばんのうパンツ', 'うもうのパンツ', 'まっはパンツ', 'Tバックパンツ',
+  'ブルースのパンツ', 'しわしわパンツ', 'オニのパンツ', 'しみつきぱんつ', 'まぼろしのパンツ', 'ピカピカシューズ', 'ロケットシューズ', 'エアシューズ',
+  'ブルースのくつ', 'テクノシューズ', 'いっぽんあしのゲタ', 'ナリキンシューズ', 'うもうのくつ', 'こまげた', 'ダンシングシューズ', 'まぼろしのくつ'];
+// the four prize lists ($FFA1, $FFAF, $FFBD, $FFCB): for each opponent in STAGES order, the item for the home win
+// and the item for the away win
+export const PRIZES = [[0x00, 0x01, 0x02, 0x0b, 0x12, 0x12, 0x10, 0x17, 0x0e, 0x04, 0x1b, 0x03, 0x0d, 0x08],
+  [0x1d, 0x1e, 0x07, 0x17, 0x13, 0x16, 0x11, 0x04, 0x0b, 0x13, 0x0c, 0x03, 0x05, 0x08],
+  [0x07, 0x1c, 0x0b, 0x1f, 0x00, 0x06, 0x03, 0x0f, 0x05, 0x1f, 0x1b, 0x1a, 0x1e, 0x0e],
+  [0x0a, 0x1e, 0x10, 0x1a, 0x07, 0x0f, 0x08, 0x12, 0x1e, 0x19, 0x1b, 0x14, 0x0d, 0x09]];
+// the item numbers a password hands out, in the order the game lists them ($A8C1: home wins first, then away wins);
+// null for prize lists 4-15, which read past the four tables
+export function prizes(f) {
+  const t = PRIZES[f.value];
+  if (!t) return null;
+  const out = [];
+  for (let i = 0; i < 7; i++) if (f.second >> i & 1) out.push(t[2 * i]);
+  for (let i = 0; i < 7; i++) if (f.first >> i & 1) out.push(t[2 * i + 1]);
+  return out;
+}

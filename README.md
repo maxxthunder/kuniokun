@@ -18,7 +18,12 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Kunio-kun no Nekketsu Soccer League (Japan) | 1993 | password generator and checker | [docs/league.md](docs/league.md), [codes](docs/league_codes.json) |
 | Nekketsu Kakutou Densetsu (Japan) | 1992 | password generator and checker | [docs/kakutou.md](docs/kakutou.md), [codes](docs/kakutou_codes.json) |
 | Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
-| Renegade, Super Dodge Ball, Crash 'n the Boys and the other Famicom games | | not yet | |
+| Renegade / Nekketsu Kouha Kunio-kun | 1987 | level select checked and explained (no passwords) | [docs/renegade.md](docs/renegade.md), [codes](docs/renegade_codes.json) |
+| Downtown Nekketsu Koushinkyoku (Japan) | 1990 | the debug byte (no passwords) | [docs/march.md](docs/march.md), [codes](docs/march_codes.json) |
+| Super Dodge Ball, Crash 'n the Boys, Downtown Special | | not yet (no passwords; known codes not re-checked) | |
+
+The official English versions in the 2020 Retro Brawler Bundle run the original carts unchanged and translate on
+screen, so the passwords here apply to them as they are: see [docs/bundle.md](docs/bundle.md).
 
 ## River City Ransom highlights
 
@@ -32,7 +37,7 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 - ★ 13 sound effects and a duplicate music entry have data but no request found; three spare controller readers
   are never called.
 - The known unused line `My name is Shin` fills 29 of the dialogue table's 171 slots. ★ Eleven more slots hold only
-  a speaker's name, three of them misspelled (`TRUK`, `BEBBY`).
+  a speaker's name, three of them misspelled (`TRUK`, `BEBBY`): a fifth set of boss lines the game never asks for.
 - All 24 shops can be opened by number; clips of the unused sounds are rendered from their register writes.
 
 ## Downtown Nekketsu Monogatari highlights
@@ -46,6 +51,8 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 
 ## Nintendo World Cup highlights
 
+- ★ A debug byte the game still tests in nine places: with one bit set (Game Genie `EENYVYAA`) Select + A wins a
+  match on the spot, Select + B jumps to half time, and the match screen becomes a match select.
 - Twelve fixed match codes, the same in all five US and European revisions; the last two digits are the team.
 - ★ The US check reads the Japanese table from one byte further on: a US password is the Japanese one without its
   first digit, plus a team.
@@ -78,6 +85,7 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
   and the prize list; `tools/basket/password.mjs` agrees with the game on 300 passwords run in Mesen.
 - ★ The decoder enforces the away-then-home order and refuses a finished story.
 - ★ The prize list is a random 0-3 kept for the whole game; the password has room for 0-15.
+- ★ All 32 prizes and the four lists that hand them out are in `docs/basket.md`; lists 4-15 give junk items.
 
 ## Tools
 

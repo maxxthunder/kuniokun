@@ -78,4 +78,5 @@ assert.equal(b.check('000033').title, 'A new story, 1 player');
 assert.equal(b.check('FF7E13').fields.players, 2);
 assert.equal(b.check('123456'), null);
 assert.match(b.why(BSK.encode({ first: 1, second: 6 })), /one more/);
+for (const id of ['renegade', 'march']) { const x = GAMES.find(y => y.id === id); assert.ok(x && x.nopw && CODES[id].length && x.check('1') === null, id); }
 console.log('ok', n, 'passwords');

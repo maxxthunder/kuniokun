@@ -12,6 +12,11 @@ case $g in
   league) pick "$1" jp jp "Kunio-kun no Nekketsu Soccer League (Japan).nes";;
   kakutou) pick "$1" jp jp "Nekketsu Kakutou Densetsu (Japan).nes";;
   basket) pick "$1" jp jp "Nekketsu! Street Basket - Ganbare Dunk Heroes (Japan).nes";;
+  march) pick "$1" jp jp "Downtown - Nekketsu Koushinkyoku - Soreyuke Daiundoukai (Japan).nes";;
+  special) pick "$1" jp jp "Downtown Special - Kunio-kun no Jidaigeki Da yo Zenin Shuugou! (Japan).nes";;
+  renegade) pick "$1" us us "Renegade (USA).nes" beta "Renegade (USA) (Beta).nes" jp "Nekketsu Kouha Kunio-kun (Japan).nes";;
+  dodge) pick "$1" us us "Super Dodge Ball (USA).nes" jp "Nekketsu Koukou Dodgeball-bu (Japan).nes";;
+  crash) pick "$1" us us "Crash 'n' the Boys - Street Challenge (USA).nes" jp "Bikkuri Nekketsu Shin Kiroku! - Harukanaru Kin Medal (Japan).nes";;
   *) echo "unknown game $g" >&2; exit 1;;
 esac
 : "${MESEN:?set MESEN to a portable Mesen.exe}"; : "${SCRATCH:?set SCRATCH to a scratch directory}"; export MESEN

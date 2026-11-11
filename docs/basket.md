@@ -39,7 +39,24 @@ The flags, lowest bit first: New York, San Francisco, Texas, US Navy, Hawaii, La
   have won from the flags and that list (`$A8C1`). So a new story has four passwords: `000000`, `000011`, `000022`
   and `000033`.
 - ★ **Prize lists 4 to 15** fit in the digit and pass the check, but the table has four entries, so they read what
-  follows it. `02000F` was typed and accepted; what those lists hand out was not looked at.
+  follows it. Typed with every game won but one: list 4 (`FE7E14`) gave thirteen ピカピカのシャツ, and list 15
+  (`FE7ECF`) gave items numbered `$69`, `$6A` and `$A0`, past the 32 that exist, which the equipment screen shows
+  with garbage for names (`img/basket/list15.png`). What wearing one does was not tried.
+
+## The prizes (★ New)
+
+Every win hands out one piece of clothing. There are 32: shirts 0-9, pants 10-20, shoes 21-31 (names read off the
+equipment screen). The four lists, home win / away win for each opponent:
+
+| Opponent | List 0 | List 1 | List 2 | List 3 |
+|---|---|---|---|---|
+| New York | ピカピカのシャツ / ロケットシャツ | こまげた / ダンシングシューズ | ダンカーのシャツ / うもうのくつ | ピカピカのパンツ / ダンシングシューズ |
+| San Francisco | ブルースのシャツ / ロケットパンツ | ダンカーのシャツ / エアシューズ | ロケットパンツ / まぼろしのくつ | ブルースのパンツ / いっぽんあしのゲタ |
+| Texas | オニのパンツ / オニのパンツ | しみつきぱんつ / ロケットシューズ | ピカピカのシャツ / ヌメヌメのシャツ | ダンカーのシャツ / Tバックパンツ |
+| US Navy | ブルースのパンツ / エアシューズ | しわしわパンツ / 2だんめのシャツ | コウテツシャツ / Tバックパンツ | うもうのシャツ / オニのパンツ |
+| Hawaii | まっはパンツ / 2だんめのシャツ | ロケットパンツ / しみつきぱんつ | たいようのシャツ / まぼろしのくつ | ダンシングシューズ / テクノシューズ |
+| Las Vegas | ナリキンシューズ / コウテツシャツ | ばんのうパンツ / コウテツシャツ | ナリキンシューズ / いっぽんあしのゲタ | ナリキンシューズ / まぼろしのパンツ |
+| Florida | うもうのパンツ / うもうのシャツ | たいようのシャツ / うもうのシャツ | ダンシングシューズ / まっはパンツ | うもうのパンツ / まぼろしのシャツ |
 
 ## Checks
 
@@ -49,7 +66,7 @@ The flags, lowest bit first: New York, San Francisco, Texas, US Navy, Hawaii, La
 - 28 passwords typed with the pad through to the map, among them one win flag at a time to fix the order of the
   opponents (`img/basket/new.png`, `img/basket/one.png`, `img/basket/last.png`).
 
-Not looked at: what each prize is, and the game after the last match.
+Not looked at: what each prize does when worn, and the game after the last match.
 
 ## Tools
 
