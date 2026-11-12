@@ -11,7 +11,7 @@ local T = { {4,{0x0F},0x0080,0}, {5,{0x09},0x0008,4}, {7,{0x17},0x0001,0}, {8,{0
 -- the way into each boss area on foot: the area to start from and the direction to hold (found by trying every area
 -- in four directions, and the doors by pressing Up along areas 3 and 32); areas without an entry here are asked for
 -- directly
-local VIA = { [5]={3,'right',0}, [7]={6,'right'}, [8]={7,'up'}, [11]={12,'up'}, [15]={14,'right'}, [16]={17,'up'}, [22]={23,'up'},
+local VIA = { [5]={3,'right',0}, [7]={6,'right'}, [8]={7,'up'}, [11]={12,'up'}, [15]={14,'right'}, [16]={17,'up'}, [22]={23,'up',0},
   [28]={29,'left'}, [29]={30,'left'}, [31]={32,'up'}, [32]={33,'up'},
   -- a fourth value: the way in is a door at that X, walked to along the front of the area and then Up
   [4]={3,'up',0,0x190}, [33]={32,'up',0,0x220}, [34]={32,'up',0,0x3C0} }
@@ -48,15 +48,15 @@ end, emu.eventType.startFrame)
 -- a pad that goes for the enemies: X on screen is $83 + n and depth $9E + n (n = 0 player 1, 2 and 3 the enemies).
 -- It walks to the nearer enemy and hits with A or B when close; one parked at the screen's edge (X >= $F0 or
 -- <= $08) is waiting off screen and is left alone; with nobody to go for, the pad walks toward the middle
--- STAND: areas where the pad waits for the gang instead of walking to them (area 5 has a pit in the way)
-local STAND = { }
 -- LANE: areas with a pit: past the ledge by the way in (x $40) the pad keeps to depth LANE or deeper, where the
 -- beam across the pit is, and goes up to it before it leaves the ledge
 local LANE = { [5]=0x66 }
 -- EARLY: areas where the count of enemies so far ($04E1) is held at 4 on the way in, so the boss, fifth on the
 -- area's list, is the first to come in (the gang there cannot all be reached: a pit, a floor above)
 local EARLY = { [5]=true, [11]=true }
-local function mash(n, seed) math.randomseed(seed) local lx, ly, still, loose = -1, -1, 0, 0
+-- EDGE: areas come into right beside their way out: the pad goes no further right than this X
+local EDGE = { [22]=0x1C4 }
+local function mash(n, seed) math.randomseed(seed) local lx, ly, still, loose, idle = -1, -1, 0, 0, 0
   for k = 1, n // 6 do local b
     q[#q+1] = function() b = {} local x, y, dx, dy = rd(0x83), rd(0x9E)
       if rd(0x6B8) ~= 0xFF then if k % 4 == 0 then b.a = true end return b end   -- a message is up (a boss speaking): A moves it on
@@ -76,8 +76,14 @@ local function mash(n, seed) math.randomseed(seed) local lx, ly, still, loose = 
         elseif id >= 9 and id < 0x19 and rd(0x48 + i) & 0x80 ~= 0 and not dx then dx, dy = ew - wx, rd(0x9E + i) - y end
         if KILL and id >= 9 and id < 0x19 and rd(0x48 + i) & 0x80 ~= 0 and not waiting then bdx, bdy = ew - wx, rd(0x9E + i) - y end end
       if bdx then dx, dy = bdx, bdy end                             -- KILL: the boss before the gang
+      -- nobody in view for 50 steps: the gang are in the area but off screen and not coming (seen in area 29
+      -- after area 28), so the pad walks to the nearer one
+      idle = (dx or near) and 0 or idle + 1
+      if idle > 50 then for i = 2, 3 do local ex = (rd(0x83 + i) | rd(0x8C + i) << 8) - wx
+        if rd(0x48 + i) & 0x80 ~= 0 and rd(0x4F1 + i) & 0xC0 ~= 0 and (not dx or math.abs(ex) < math.abs(dx)) then dx, dy = ex, rd(0x9E + i) - y end end end
       local function keep() local g, lane = guard, LANE[cur and cur[1]]
         if lane then if y < lane then if wx > 0x34 then b.right = nil end b.up = true b.down = nil elseif y < lane + 3 then b.down = nil elseif y > lane + 6 then b.up = nil b.down = true end end   -- and no higher: the top edge is a way out
+        local edge = EDGE[cur and cur[1]] if edge and wx >= edge then b.right = nil end
         if not g then return b end
         if g[1] == 'right' and wx < 0x30 then b.left = nil b.right = true
         elseif g[1] == 'left' and x > 0xD0 then b.right = nil b.left = true
@@ -92,17 +98,10 @@ local function mash(n, seed) math.randomseed(seed) local lx, ly, still, loose = 
       if still > 20 and dx and math.abs(dx) > 28 then still = 0
         for i = 2, 3 do if rd(0x4F5 + i) < 9 and rd(0x48 + i) & 0x80 ~= 0 and math.abs((rd(0x83 + i) | rd(0x8C + i) << 8) - wx) <= 28 then
           emu.write(0x4F1 + i, rd(0x4F1 + i) & 0x3F, R) end end          -- held on the way to somebody: the same
-        local stand = STAND[cur and cur[1]]
-        if not stand then loose = 12 end
+        loose = 12
         -- and whoever cannot be reached (a ledge, a wall, a pit between) is put beside the player
-        for i = 2, 3 do if rd(0x48 + i) & 0x80 ~= 0 and rd(0x4F5 + i) < 9 then local to = wx + (stand and 12 or 24) emu.write(0x83 + i, to & 0xFF, R) emu.write(0x8C + i, to >> 8, R) emu.write(0x9E + i, y, R) end end end
+        for i = 2, 3 do if rd(0x48 + i) & 0x80 ~= 0 and rd(0x4F5 + i) < 9 then local to = wx + 24 emu.write(0x83 + i, to & 0xFF, R) emu.write(0x8C + i, to >> 8, R) emu.write(0x9E + i, y, R) end end end
       if loose > 0 then loose = loose - 1 b[({'up','down','left','right'})[math.random(4)]] = true if math.random(2) == 1 then b.a = true b.b = true end return keep() end
-      if STAND[cur and cur[1]] then   -- no further than the ledge by the way in
-        if dx and math.abs(dx) <= 28 and math.abs(dy) <= 6 then b[dx >= 0 and 'right' or 'left'] = true b[math.random(2) == 1 and 'a' or 'b'] = true
-        elseif dx then if dx > 20 and x < 0x44 then b.right = true elseif dx < -20 then b.left = true end
-          if math.abs(dy) > 3 then b[dy > 0 and 'up' or 'down'] = true end end
-        if x >= 0x44 then b.right = nil end
-        return keep() end
       if not dx then if not near then b[wx - scroll > 0x80 and 'left' or 'right'] = true end return keep() end
       if math.abs(dx) > 20 then b[dx > 0 and 'right' or 'left'] = true end
       if math.abs(dy) > 3 then b[dy > 0 and 'up' or 'down'] = true end

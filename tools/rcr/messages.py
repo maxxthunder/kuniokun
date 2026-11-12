@@ -4,7 +4,7 @@ Usage: python tools/rcr/messages.py <rom.nes> [<cdlhex> ...]  > messages.tsv
 
 Columns: slot, address, flag, text. Flags: FILLER = the slot points at the leftover " My name is Shin" line ($9430),
 NULL = pointer 0, DUP = the same message as an earlier slot, STUB = a speaker's name with nothing after it; with CDL
-dumps (tools/rcr/lib.lua cdl_dump) READ = a byte of the message was read in those runs.
+dumps (tools/emu/lib.lua cdl_dump) READ = a byte of the message was read in those runs.
 Text bytes: $C0-$FD letters and digits, $00 space, $06 new line (/), $05 end; <01> / <04> the players' names; the
 rest are punctuation tiles, shown as <xx>.
 """

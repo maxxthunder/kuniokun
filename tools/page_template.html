@@ -7,48 +7,44 @@
 <title>Kunio-kun Codes and Password Generator</title>
 <meta name="description" content="Passwords and secret codes for the NES and Famicom Kunio-kun games, from River City Ransom / Street Gangs to Nekketsu! Street Basket: read from the games' own code and tested in emulators, with a password generator and checker.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0c1130">
+<meta name="theme-color" content="#111118">
 <link rel="apple-touch-icon" href="docs/img/icon-192.png">
 <link rel="icon" type="image/png" href="docs/img/kunio.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=Azeret+Mono:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" integrity="sha384-aQuvIWWIbpu/mSqULLDiUveyYiPoJzPKAWjUmGJ+Elm+N/LJhzfZqsutsfw870JS" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/fontawesome.min.css" integrity="sha384-5t0634b3BeTSoxIIgd8lhUy22xY2BGs89gw0vReAMGcfJXXfA7fblIRGVkRFWRDL" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/solid.min.css" integrity="sha384-+CMpNM/Tv3YfWmU43LPsvXlIdOUnxSooWv5fY/Tkap65JU4QTLBHp8nMrEkIEb3u" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/brands.min.css" integrity="sha384-hu7sKftLeB/8IYmWPfl2Jo6MTRHquwXVmGPT/08RqhuANVZrbNFBIsvWPOiUduYX" crossorigin="anonymous">
 <style>
 :root {
-  /* night-street navy, white plates, hot pink for controls, yellow for New */
-  --bg: #0c1230; --panel: #161f4e; --panel-2: #1d2862; --line: #2e3b85; --ink: #f2f4ff; --muted: #aab3de;
-  --pink: #ff5c9d; --pink-soft: #3b1d4d; --fuse: #ffd23f; --flame: #ff8a3d; --ok: #5ee08b; --bad: #ff6f6f;
-  --plate: #f4f6ff; --plate-ink: #111735; --rule: rgb(255 255 255 / .05); --hold: #8a90b0;
-  --cheat: #5aa9ff; --debug: #6d78b0;
-  --display: "Lilita One", Impact, system-ui, sans-serif; --body: "Fredoka", system-ui, sans-serif;
-  --mono: "Azeret Mono", ui-monospace, Consolas, monospace; color-scheme: dark;
+  /* school-uniform black, off-white plates, headband red for controls, button gold for New */
+  --bg: #111118; --panel: #1c1c27; --panel-2: #252533; --line: #34344a; --ink: #f5f3ee; --muted: #a9a8b8;
+  --pink: #e5383b; --pink-soft: #3a1a1f; --fuse: #f2c14e; --flame: #ff8a3d; --ok: #5ee08b; --bad: #ff6f6f;
+  --plate: #f5f3ee; --plate-ink: #111118; --rule: rgb(255 255 255 / .05); --hold: #8a8a9c;
+  --cheat: #5aa9ff; --debug: #77778c;
+  --display: "Dela Gothic One", Impact, system-ui, sans-serif; --body: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --mono: "M PLUS 1 Code", ui-monospace, Consolas, monospace; color-scheme: dark;
   /* the accent and the code plate follow the console (set per platform group and on the game page) */
-  --acc: var(--pink); --code-bg: var(--plate); --code-ink: var(--plate-ink);
+  --acc: var(--pink);
 }
 @media (prefers-color-scheme: light) {
-  :root { --bg: #f3f4fa; --panel: #ffffff; --panel-2: #eceffa; --line: #d4d9ee; --ink: #151b3d; --muted: #59618c;
-    --pink: #d61f6a; --pink-soft: #ffe4ef; --fuse: #f2b600; --flame: #e8641a; --ok: #12864a; --bad: #c62828;
-    --plate: #eef1ff; --plate-ink: #111735; --rule: rgb(0 0 0 / .06); --hold: #9aa0bd; --cheat: #1f6fd6; --debug: #8a92b8;
+  :root { --bg: #f5f3ee; --panel: #ffffff; --panel-2: #ece9e0; --line: #d8d3c6; --ink: #15151d; --muted: #5d5c6b;
+    --pink: #c81e2b; --pink-soft: #fde3e4; --fuse: #d99a00; --flame: #e8641a; --ok: #12864a; --bad: #c62828;
+    --plate: #f5f3ee; --plate-ink: #111118; --rule: rgb(0 0 0 / .06); --hold: #9c9aa8; --cheat: #1f6fd6; --debug: #8a8898;
     color-scheme: light; }
   /* the logos are cut out of the title screens: a dark edge keeps the white ones readable on a light card */
-  .gcard img, #glogo, #pcur { filter: drop-shadow(0 0 1px #10163a) drop-shadow(0 0 1px #10163a); }
+  .gcard img, #glogo, #pcur { filter: drop-shadow(0 0 1px #15151d) drop-shadow(0 0 1px #15151d); }
 }
-/* console colours: Super Nintendo purple, Genesis blue, PC Engine orange, NES red, Game Boy green;
-   code plates styled after each console's password screens */
+/* console colours: Super Nintendo purple, NES red, Game Boy green */
 [data-fam=snes] { --acc: #8c6cf0; }
-[data-fam=md] { --acc: #2f80ff; --code-bg: #0b0f1e; --code-ink: #ffffff; }
-[data-fam=pce] { --acc: #ff7a1a; --code-bg: #ffffff; --code-ink: #b3400b; }
-[data-fam=nes] { --acc: #f25252; --code-bg: #000000; --code-ink: #ffffff; }
-[data-fam=vb] { --acc: #e0202a; --code-bg: #000000; --code-ink: #ff2a2a; }
-[data-fam=gb] { --acc: #6f9a1f; --code-bg: #c4cfa1; --code-ink: #0f380f; }
+[data-fam=nes] { --acc: #f25252; }
+[data-fam=gb] { --acc: #6f9a1f; }
 /* darker accents on the light background, so the console headings stay readable */
 @media (prefers-color-scheme: light) {
-  [data-fam=snes] { --acc: #5b3fc4; } [data-fam=md] { --acc: #1659c7; } [data-fam=pce] { --acc: #a8480a; }
-  [data-fam=nes] { --acc: #c21c1c; } [data-fam=gb] { --acc: #46690f; } [data-fam=vb] { --acc: #b3121b; }
+  [data-fam=snes] { --acc: #5b3fc4; }
+  [data-fam=nes] { --acc: #c21c1c; } [data-fam=gb] { --acc: #46690f; }
   :root .mk { color: #8a5d00; }
 }
 [hidden] { display: none !important; }
@@ -57,10 +53,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(-
 main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 18px; }
 main > *, #game > * { min-width: 0; }
 a { color: var(--pink); }
-header { position: relative; overflow: hidden; padding: 20px 230px 18px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+header { position: relative; overflow: hidden; padding: 20px 160px 18px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
 /* Kunio as he pops up over the Technos logo in Nekketsu! Street Basket (46 x 42 sprite, drawn at 3x) */
-#mascot { position: absolute; right: 70px; bottom: 0; width: 138px; height: 126px; image-rendering: pixelated; pointer-events: none; }
-@media (max-width: 600px) { header { padding-right: 110px; } #mascot { right: 8px; width: 92px; height: 84px; } }
+#mascot { position: absolute; right: 0; bottom: 0; width: 138px; height: 126px; image-rendering: pixelated; pointer-events: none; }
+@media (max-width: 600px) { header { padding-right: 100px; } #mascot { width: 92px; height: 84px; } }
 #theme { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; background: var(--panel-2);
   border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer; }
 #theme:hover { border-color: var(--pink); }
@@ -119,14 +115,14 @@ button { cursor: pointer; }
 #pbtn .narrow { display: none; }
 @media (max-width: 600px) { #pbtn .wide, .ctab .wide { display: none; } #pbtn .narrow, .ctab .narrow { display: inline; } #picker.open .gcards { grid-template-columns: repeat(3, 1fr); } }
 
-/* the game's header band: console-colour edge, big logo, name and one screenshot */
+/* the game's header band: big logo, name and one screenshot */
 .ghead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--panel);
-  border: 1px solid var(--line); border-top: 6px solid var(--acc); border-radius: 12px; padding: 14px 16px; }
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .gtext { display: grid; gap: 8px; justify-items: start; min-width: 0; }
 #glogo { height: 64px; max-width: 100%; width: auto; image-rendering: pixelated; }
 .ghead h2 { margin: 0; }
 #ghero { height: 173px; width: auto; aspect-ratio: 10 / 9; object-fit: cover; object-position: left top; image-rendering: pixelated;
-  border: 4px solid color-mix(in srgb, var(--acc) 55%, #000); border-radius: 8px; background: #000; }
+  border: 1px solid var(--line); border-radius: 8px; background: #000; }
 @media (max-width: 600px) { #ghero { height: 94px; border-width: 3px; } #glogo { height: 48px; } .ghead { padding: 12px; gap: 10px; } }
 /* version chips: radio buttons drawn as pills */
 .seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -155,12 +151,12 @@ select { padding-right: 4px; }
 /* Game Boy icons are dark greys: give them the screen's pale backdrop */
 .up[src*="/gb"] { background: #d8e0c0; border-radius: 3px; }
 /* the other consoles' icons are drawn for a dark screen: keep one behind them in light mode */
-@media (prefers-color-scheme: light) { .up:not([src*="/gb"]) { background: #151b3d; border-radius: 3px; } }
+@media (prefers-color-scheme: light) { .up:not([src*="/gb"]) { background: #15151d; border-radius: 3px; } }
 .out > label { min-width: 0; max-width: 100%; }
 .out { min-width: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
 #gen { display: grid; gap: 12px; } .bare #gen { display: none; } .bare .out { border-top: 0; padding-top: 0; } .panel.bare { gap: 8px; }
-input.code-in { background: var(--code-bg); color: var(--code-ink); border: 2px solid var(--acc); border-radius: 10px; padding: 8px 14px;
-  font: 800 max(14px, min(clamp(22px, 7vw, 46px), (100vw - 110px) / (var(--len, 4) * .85)))/1.1 var(--mono); letter-spacing: .14em; text-transform: uppercase; width: calc(var(--len, 4) * 1.2em + 30px); max-width: 100%; }
+input.code-in { background: var(--plate); color: var(--plate-ink); border: 2px solid var(--plate-ink); border-radius: 10px; padding: 8px 14px;
+  font: 600 max(14px, min(clamp(22px, 7vw, 46px), (100vw - 110px) / (var(--len, 4) * .85)))/1.1 var(--mono); letter-spacing: .14em; text-transform: uppercase; width: calc(var(--len, 4) * 1.2em + 30px); max-width: 100%; }
 input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 .res { flex: 1 1 240px; display: grid; gap: 4px; }
 .verdict { margin: 0; font-weight: 800; font-size: 19px; }
@@ -180,15 +176,9 @@ input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
 .code-card { position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
 .code-card h3 { font: 800 17px/1.3 var(--body); overflow-wrap: anywhere; }
-.code-card { border-left: 5px solid var(--kind, var(--line)); }
-.code-card[data-kind=pw] { --kind: var(--acc); }
-.code-card[data-kind=secret] { --kind: var(--fuse); }
-.code-card[data-kind=cheat] { --kind: var(--cheat); }
-.code-card[data-kind=patch] { --kind: var(--flame); }
-.code-card[data-kind=debug] { --kind: var(--debug); }
-.code-card h3.pw { font: 800 24px/1.1 var(--mono); letter-spacing: .1em; }
+.code-card h3.pw { font: 600 24px/1.1 var(--mono); letter-spacing: .1em; }
 /* a case-sensitive, three-row password (River City Ransom) */
-[data-cased] input.code-in { text-transform: none; letter-spacing: 0; width: 100%; font-size: min(26px, calc((100vw - 96px) / 24)); }
+[data-cased] input.code-in { text-transform: none; letter-spacing: .04em; width: 100%; font-size: min(26px, calc((100vw - 96px) / 24)); }
 [data-cased] .out > label { flex: 1 1 100%; }
 [data-cased] h3.pw { font-size: 20px; line-height: 1.5; letter-spacing: .08em; font-family: var(--mono), "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif; }
 [data-cased] input.code-in { font-family: var(--mono), "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif; }
@@ -201,13 +191,13 @@ input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
 @media (max-width: 600px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* a password drawn as a plate in the console's style */
-h3.pw .usecode, .tile .usecode { background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--acc); border-radius: 6px; padding: .06em .4em; }
-h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow: 0 0 0 2px var(--acc); }
+h3.pw .usecode, .tile .usecode { background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-ink); border-radius: 6px; padding: .06em .4em; }
+h3.pw .usecode:hover, .tile .usecode:hover { color: var(--plate-ink); box-shadow: 0 0 0 2px var(--acc); }
 .devs { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; }
 .devs dt { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .dev { display: inline-flex; align-items: center; gap: 6px; } .dev-ico { width: 30px; height: 18px; display: inline-flex; justify-content: center; flex: none; }
 .dev-ico img { max-width: 100%; max-height: 100%; }
-.devs dd { margin: 0; font: 800 16px/1.3 var(--mono); overflow-wrap: anywhere; }
+.devs dd { margin: 0; font: 600 16px/1.3 var(--mono); overflow-wrap: anywhere; }
 .devs .more summary { font: 700 13px var(--body); color: var(--muted); cursor: pointer; }
 .code-card p { margin: 0; overflow-wrap: anywhere; }
 .code-card .note { color: var(--muted); font-size: 14px; }
@@ -222,7 +212,7 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 .thumb img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: contain; background: #000; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
 .thumb:focus-visible { outline: 3px solid var(--fuse); outline-offset: 2px; }
 .clips { display: flex; flex-wrap: wrap; gap: 6px; }
-.clip { font: 700 13px var(--mono); padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: inherit; cursor: pointer; }
+.clip { font: 600 13px var(--mono); padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: inherit; cursor: pointer; }
 .clip:hover { border-color: var(--pink); }
 .clip .vi { font-size: 11px; width: auto; color: inherit; }
 .clip.on { background: var(--pink); border-color: var(--pink); color: #fff; }
@@ -233,7 +223,7 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 .mapgrid .rh { align-self: center; font-weight: 800; font-size: 14px; padding-right: 6px; white-space: nowrap; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px; display: grid; gap: 4px; justify-items: center; align-content: center; min-width: 0; }
 .tile.boss { background: color-mix(in srgb, #e5484d 20%, var(--panel)); border-color: color-mix(in srgb, #e5484d 45%, var(--line)); }
-.tile .usecode { font: 800 15px var(--mono); letter-spacing: .06em; }
+.tile .usecode { font: 600 15px var(--mono); letter-spacing: .06em; }
 .tile .thumb img { height: 36px; }
 .tile .mk { font-size: 11px; }
 .tile .thumb { cursor: zoom-in; } .tile .thumb img { width: auto; max-width: 100%; }
@@ -246,10 +236,6 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 @media (max-width: 600px) { .mapgrid { gap: 3px; } .mapgrid .tile { padding: 4px 0; } .mapgrid .rh { font-size: 11px; white-space: normal; padding-right: 0; line-height: 1.1; }
   .mapgrid .usecode { font-size: 11px; letter-spacing: 0; padding: 1px 2px; border-width: 1px; } .mapgrid.long .usecode { font-size: 11px; line-height: 1.15; padding: 2px 1px; white-space: normal; word-break: break-all; max-width: 100%; }
   .mapgrid .tile .thumb { display: none; } }
-.ips { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
-.ips a { font-weight: 800; }
-.ips .dl { color: inherit; margin-right: 6px; }
-.ips span { color: var(--muted); }
 /* "★ New" hangs from the card's top edge like tabs */
 .badge { font: 800 11px var(--body); letter-spacing: .1em; text-transform: uppercase; border-radius: 0 0 5px 5px; padding: 3px 9px;
   position: absolute; top: 0; right: 14px; background: var(--fuse); color: var(--plate-ink); }
@@ -331,8 +317,6 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
 /*@DATA@*/
 
 // ---- per-game setup: how to read a code. The codecs do all the checking. ----
-const PATCH_ROM = {};
-const patchLinks = () => [];
 // version chips start on the main release; a game's logo follows the chip when that version has its own
 const defaultVer = game => {
   if (game.main === "") return "";
@@ -499,7 +483,7 @@ const GAMES = [
   { id: "renegade", ns: null, nopw: true, family: "NES / Famicom", year: 1987, name: "Renegade / Nekketsu Kouha Kunio-kun", plat: "NES / Famicom", regions: ["jp", "us"], logo: "renegade_us", logos: { jp: "renegade_jp" }, main: "us",
     len: 1, shape: /^$/, form: "", intro: "No passwords: the cart's one hidden input is a level select, entered with both controllers at the title menu.", check: () => null },
   { id: "march", ns: null, nopw: true, family: "NES / Famicom", year: 1990, name: "Downtown Nekketsu Koushinkyoku", plat: "Famicom", regions: ["jp"], logo: "march_jp", main: "jp",
-    len: 1, shape: /^$/, form: "", intro: "No passwords. The cart has a debug byte that is switched off; two Game Genie codes switch parts of it on.", check: () => null },
+    len: 1, shape: /^$/, form: "", intro: "No passwords. A hidden code on the title screen lets the computer play your team, and two Game Genie codes switch on parts of a debug byte.", check: () => null },
   { id: "special", ns: null, nopw: true, family: "NES / Famicom", year: 1991, name: "Downtown Special", plat: "Famicom", regions: ["jp"], logo: "special_jp", main: "jp",
     len: 1, shape: /^$/, form: "", intro: "No passwords (the cart saves to battery). Two hidden modes are set from the Game Mode screen.", check: () => null },
   { id: "dodge", ns: null, nopw: true, family: "NES / Famicom", year: 1988, name: "Super Dodge Ball", plat: "NES", regions: ["us"], logo: "dodge_us", main: "us",
@@ -542,14 +526,14 @@ const verName = v => VER[v.toLowerCase()] || v;
 const FLAG = { us: "us", eu: "eu", jp: "jp" };
 const flag = v => { const f = FLAG[v.toLowerCase()]; return f ? `<span class="fi fi-${f}" aria-hidden="true"></span>` : ""; };
 // verified: a pad (run in an emulator) or a chip (read from the ROM)
-const ICON = { emu: "fa-gamepad", rom: "fa-microchip", download: "fa-download", play: "fa-play", stop: "fa-stop" };   // Font Awesome Free (solid)
+const ICON = { emu: "fa-gamepad", rom: "fa-microchip", play: "fa-play", stop: "fa-stop" };   // Font Awesome Free (solid)
 const icon = (k, label) => `<i class="vi fa-solid ${ICON[k]}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></i>`;
 const VERIFIED = { mesen: ["emu", "Tested in an emulator (Mesen 2)"], code: ["rom", "Read from the ROM code"],
   fuzz: ["emu", "Accepted by the game's own decoder in an emulator (fuzz run)"], static: ["rom", "Read from the ROM code"] };
 const SECTION = { stage: "Passwords", special: "Special codes", option: "Option passwords", character: "Character passwords" };
 const NICE = { Unused: "Unused content", "Game Genie": "Cheat codes" };
 // what players type in the game comes first: special codes and passwords, then secrets; debug, region notes, cheat
-// devices and patches come last, then the add-on games. Sections named only in a code list go in between.
+// devices come last, then the add-on games. Sections named only in a code list go in between.
 const ORDER = ["Special codes", "Option passwords", "Character passwords", "Passwords", "Stage codes", "Power-up codes", "Charaboms",
   "Secret items", "Hidden screens", "Secrets", "Button codes", "Tricks"];
 // Font Awesome icons beside section headings (the password sections all take the key)
@@ -580,14 +564,13 @@ let g = null;       // the chosen game; null until the first pick
 let ver = "";       // version chip; "" = all versions
 
 const norm = s => g && g.norm ? g.norm(s) : String(s).toUpperCase().replace(/[\s-]/g, "");
-// a cheat or patch entry is never a password, even when it has a password's shape (Game Genie codes)
-const isPw = (game, e) => game.shape.test(e.code) && e.section !== "cheat" && e.section !== "patch" && e.section !== "Game Genie";
+// a cheat entry is never a password, even when it has a password's shape (Game Genie codes)
+const isPw = (game, e) => game.shape.test(e.code) && e.section !== "cheat" && e.section !== "Game Genie";
 const vlow = () => ver.toLowerCase();
 const section = (game, e) => {
   if (e.section) return NICE[e.section] || e.section;
   const k = isPw(game, e) ? game.check(e.code) : null;
   if (k) return SECTION[k.type];
-  if (/^IPS |\.ips\b/.test(e.code)) return "Patches";
   if (/^(PAR |RAM |ROM patch|[0-9A-F]{8}\b|7E[0-9A-F]{4})/.test(e.code)) return "Cheat codes";
   return "Tricks";
 };
@@ -597,18 +580,13 @@ const families = ["NES / Famicom", "Game Boy / Game Boy Color", "Super Nintendo"
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
 const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], renegade: ["renegade", "title"], march: ["march", "title"], special: ["special", "title"], dodge: ["dodge", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }], kinmedal: ["kinmedal", "title"], banka: ["banka", "title"], oden: ["oden", "title"] };
-const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb" };
+const FAM = { "Super Nintendo": "snes", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
   snes: { body: [[1,4,14,1],[0,5,16,5],[1,10,6,1],[9,10,6,1]], holes: [[2,7,3,1],[3,6,1,3]],
     paint: [["#3a6df0",12,5],["#3fae4a",10,7],["#e03b3b",14,7],["#f2c62e",12,9]] },
-  pce: { body: [[6,3,4,1],[5,4,6,1],[1,5,14,1],[0,6,16,6],[1,12,14,1]],
-    holes: [[2,7,3,1],[1,8,5,3],[2,11,3,1],[10,7,1,2],[13,7,1,2],[10,10,2,2],[13,10,2,2],[6,11,1,1],[8,11,1,1]], refill: [[2,9,3,1],[3,8,1,3]] },
   gb: { body: [[3,0,10,14],[3,14,9,1],[3,15,8,1]], holes: [[5,2,6,5],[4,10,3,1],[5,9,1,3],[10,9,1,1],[8,10,1,1],[7,13,1,1]] },
   nes: { body: [[0,4,16,8]], holes: [[2,7,3,1],[3,6,1,3],[6,9,1,1],[8,9,1,1],[10,7,2,2],[13,7,2,2]] },
-  md: { body: [[3,4,10,1],[1,5,14,1],[0,6,16,4],[0,10,6,1],[10,10,6,1],[1,11,4,1],[11,11,4,1]],
-    holes: [[2,7,3,1],[3,6,1,3],[7,5,2,1],[10,6,1,1],[12,6,1,1],[14,6,1,1],[9,8,1,1],[11,8,1,1],[13,8,1,1]] },
-  vb: { body: [[1,3,14,5],[0,4,16,3],[7,8,2,5],[6,12,1,1],[5,13,1,1],[9,12,1,1],[10,13,1,1],[3,14,4,1],[9,14,4,1]], holes: [[2,4,5,2],[9,4,5,2]] },
 };
 const pxIcon = k => {
   const ic = PXICON[k]; if (!ic) return "";
@@ -644,7 +622,7 @@ document.addEventListener("click", e => { if (!$("picker").contains(e.target)) o
 $("docs").innerHTML = GAMES.map(x => `<a href="docs/${x.id}.md">${esc(x.name)}</a>`).join(", ");
 $("legend").innerHTML = `<span>${icon("emu", "Tested in an emulator")} tested in an emulator</span><span>${icon("rom", "Read from the ROM code")} read from the ROM code</span>`;
 
-// chips only when the game's working passwords differ between versions; cheats and patches that differ just carry
+// chips only when the game's working passwords differ between versions; cheats that differ just carry
 // version tags in the list
 const versionsDiffer = game => {
   const es = CODES[game.id].filter(e => e.versions.length && isPw(game, e) && !/^Rejected/i.test(e.effect)), vs = new Set(es.flatMap(e => e.versions));
@@ -926,11 +904,6 @@ const thumb = (e, f) => f ? `<button type="button" class="thumb" data-img="docs/
 const clips = e => e.audio ? `<div class="clips">${e.audio.map(f => { const n = f.split("/").pop().replace(/\.\w+$/, "").replace("_", " ");
   return `<button type="button" class="clip" data-src="docs/audio/${esc(f)}" aria-pressed="false" aria-label="Play ${esc(n)}"><i class="vi fa-solid ${ICON.play}" aria-hidden="true"></i> ${esc(n)}</button>`; }).join("")}</div>` : "";
 const mark = s => s === "new" ? '<span class="mk">★ New</span>' : "";
-const ipsList = files => files.length ? `<ul class="ips">${files.map(f =>
-  `<li><a href="patches/${esc(f)}" download><i class="vi dl fa-solid ${ICON.download}" aria-hidden="true"></i>${esc(f)}</a> <span>for ${esc(PATCH_ROM[f] || "?")}</span></li>`).join("")}</ul>` : "";
-// with a version chip on, show only that version's patch when there is one
-const forVer = files => { const v = vlow(), m = files.filter(f => f.endsWith(`_${v}.ips`)); return v && m.length ? m : files; };
-const vtext = e => e.versions.join(" ") + " " + e.code + " " + Object.values(e.devices || {}).join(" ") + " " + e.effect + " " + (e.note || "");
 // a cheat listed for more than one device: one labelled line each
 // (a long list, like a 90-code debug menu, shows its first codes and the rest behind a toggle)
 const devCode = c => { const p = c.split(/\s+(?:\+\s+)?/), n = c.replace(/\([^)]*\)/g, " ").split(/[\s+\/]+/).filter(Boolean).length;
@@ -939,21 +912,16 @@ const devCode = c => { const p = c.split(/\s+(?:\+\s+)?/), n = c.replace(/\([^)]
 const DEV_ICON = { "Game Genie": "gamegenie", "GameShark": "gameshark", "Pro Action Replay": "proactionreplay" };
 const devices = d => `<dl class="devs">${Object.entries(d).map(([n, c]) => `<dt><span class="dev"><span class="dev-ico">${
   DEV_ICON[n] ? `<img src="docs/img/devices/${DEV_ICON[n]}.png" alt="">` : ""}</span>${esc(n)}</span></dt><dd>${devCode(c)}</dd>`).join("")}</dl>`;
-// card colour by what the code is: something to type in the game, a secret, a cheat-device code, a patch, or notes
-const KIND = s => s === "Cheat codes" ? "cheat" : s === "Patches" ? "patch"
-  : ["Debug features", "Unused content", "Region differences", "Demo CD", "How it plays", "Controllers"].includes(s) ? "debug"
-  : /pass|code|Charabom/i.test(s) ? "pw" : "secret";
-function card(e, k, patchesShown) {
+function card(e, k) {
   const allV = new Set(CODES[g.id].flatMap(x => x.versions)).size;
   const pw = isPw(g, e) && k;
   const badge = e.status === "new" ? '<span class="badge">★ New</span>' : "";
   const vers = e.versions.length && e.versions.length < allV && !ver ? e.versions.map(v => `<span class="ver">${flag(v)}${esc(verName(v))}</span>`).join("")
     : e.versions.length || (e.section === "demo8" || e.section === "ub") ? "" : '<span class="ver">no version</span>';
   const vf = VERIFIED[e.verified];
-  const ips = patchesShown ? [] : forVer(patchLinks(e.game || g.id, vtext(e)));
   const title = pw ? `<button type="button" class="usecode" data-code="${esc(e.code)}" title="Put in the code box">${esc(g.show ? g.show(e.code) : e.code)}</button>` : esc(e.code);
-  return `<article class="code-card" data-kind="${KIND(section(g, e))}">${badge}${e.devices || e.section === "Game Genie" ? devices(e.devices || { "Game Genie": e.code }) : `<h3 class="${pw ? "pw" : ""}">${title}</h3>`}<p>${esc(e.effect)}</p>
-    ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e, shotFor(g.id, e))}${clips(e)}${ipsList(ips)}
+  return `<article class="code-card">${badge}${e.devices || e.section === "Game Genie" ? devices(e.devices || { "Game Genie": e.code }) : `<h3 class="${pw ? "pw" : ""}">${title}</h3>`}<p>${esc(e.effect)}</p>
+    ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e, shotFor(g.id, e))}${clips(e)}
     <p class="meta">${vf ? icon(vf[0], vf[1]) : ""}${vers}</p></article>`;
 }
 // stage codes as a map (rounds or worlds down, stages across, boss stages tinted) when their titles say round and stage;
@@ -1001,8 +969,7 @@ function renderCodes() {
     if (!items.length) continue;
     const rows = collapse(sorted(items.filter(isRow))), cards = collapse(sorted(items.filter(x => !isRow(x))));
     if (!rows.length && !cards.length) continue;
-    const ips = s === "Patches" ? forVer([...new Set(items.flatMap(x => patchLinks(g.id, vtext(x.e))))]) : [];
-    html += sect(s, ipsList(ips) + (rows.length ? table(rows) : "") + (cards.length ? `<div class="code-list">${cards.map(x => card(x.e, x.k, s === "Patches")).join("")}</div>` : ""),
+    html += sect(s, (rows.length ? table(rows) : "") + (cards.length ? `<div class="code-list">${cards.map(x => card(x.e, x.k)).join("")}</div>` : ""),
       g.notes && g.notes[s]);
   }
   // with no picker the code box sits right under the password tables (before any cards in that section);

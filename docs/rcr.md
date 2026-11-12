@@ -2,7 +2,7 @@
 
 Everything here comes from disassembling the cart (`tools/m6502.py --mmc3`, a small recursive-descent 6502
 disassembler with coverage grown from Mesen 2 code/data logs; listing in `disasm/rcr/`) and checking the results in
-Mesen 2 (`tools/rcr/run.sh` runs a Lua script headless with `tools/rcr/lib.lua` prepended, output in `$SCRATCH`).
+Mesen 2 (`tools/rcr/run.sh` runs a Lua script headless with `tools/emu/lib.lua` and `tools/rcr/lib.lua` prepended, output in `$SCRATCH`).
 US addresses unless a version is named. Prior art: the GameFAQs cheats page, the GameFAQs password algorithm guide
 (jmcmahan357, 2004), a published article on the game and the official Game Genie code list, all in `res/`.
 Marks: ★ **New** (in none of them), **Fixed** (prior art is wrong or incomplete), **Known** (prior art has it; the
@@ -316,7 +316,7 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 
 `tools/emu/chrsheet.py` draws the CHR ROM (`img/rcr/chr_coverage.png`): grey for tiles the PPU fetched in play, blue
 for tiles fetched only when poses and looks were forced (below), red for tiles never fetched. Of the 8,192 tiles,
-337 are blank, 5,443 were drawn in play, 507 more only when forced, and 2,097 never. The play runs were the nine
+337 are blank, 5,458 were drawn in play, 504 more only when forced, and 2,085 never. The play runs were the nine
 coverage runs, the 35 areas with every boss flag set, the boss tour and the shop purchases below.
 
 **Twenty-one pages are screen maps, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
@@ -372,6 +372,12 @@ fifth on the list, is the first to come: in the warehouse two of the gang wait o
 Sticksville the gang would not cross the pit. There the pad goes up to the beam across the pit (depth `$66`-`$6C`)
 before it leaves the ledge, and no higher, because the top edge is a way out.
 
+**One pass now sees every boss** (the tour as it is, 3,600 frames an area). Two more faults of the pad came out of
+running it whole. In area 29, come to after area 28, both of the gang stood off screen and did not come, and the
+pad only went for enemies in view: after 50 steps with nobody in view it now walks to the nearer one. And area 22
+is come into right beside its way out (X `$01C0`; the edge is at `$01D3`), which the pad's first steps to the right
+went back through: it now takes no steps after that door and goes no further right than `$01C4` there.
+
 **Every boss has now been drawn in play.** Counting every run, each boss page has given 27 to 64 of its 64 tiles:
 32 for look `$09` (page `$54`) and 27 for look `$11` (page `$64`), which had two each, and 46 and 49 for looks `$0A`
 and `$0C`, which had none. Turk's tiles come from an earlier version of the script that wrote the count of enemies
@@ -385,7 +391,8 @@ boss; with `KILL` the pad now goes for the boss first and frees a holder's slot 
 He spoke, was beaten with his Stamina held at 1, spoke again, the two lines about River City came up, the credits
 ran and THE END stayed on screen (`img/rcr/ending.png`).
 
-**507 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+**504 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+153 of them are in the screen-map pages, so they are not art: 351 are.
 `tools/rcr/cov.lua` has two options for this: `POSES` makes the sprite routine (bank 8, `$82E8`) draw every object in
 each of the 127 poses in turn, and `LOOK` gives every object one character look as the game picks its head pages
 (`$B797`; looks 0-27, run over the first four areas). Most of the blue is the head pages of the bosses that did not
@@ -394,20 +401,37 @@ come on screen and the poses of the others that a short fight does not show.
 **Buying in the shops** (`BUY` in `tools/rcr/shops.lua`: the first six entries of each of the 24 shops, bought with
 the pad) drew about a hundred more tiles of the shop pages `$70`-`$79`, and left 169 there. Shops with
 sub-menus (the Sushi Bar, Merv's, Happy Feet) open a list of kinds first; `SUB` opens each kind and buys each of
-its five entries (45 purchases), which drew ten more tiles.
-
-**915 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the head pages beside them; the
-picture is from before the last 115 were drawn, the ending's lettering among them). Going by the sheet they are
-the rest of the shop pictures, letters in the per-area copies of the font that no text here used, and the last
-few tiles of most background pages.
+its five entries (45 purchases), which drew ten more tiles. Merv's and Hack's ask "Will that order be to go?";
+a run with `EATIN`, which answers No, drew ten more.
 
 **Long fights** (`LONG = true FR = 9000`, one run for each boss area: the boss's Stamina is kept up for about two
 and a half minutes of fighting) moved 20 tiles from forced-only to drawn in play and drew 6 that had never been
 drawn.
 
-What is left: 507 tiles seen only with poses or looks forced, and 915 of art never drawn. The shops, the bosses,
-the walk into every area and the ending have now all been played, so these are the candidates for unused art;
-they have not been gone through one by one.
+**The tiles no run drew, sorted** (★ New; `tools/rcr/chrleft.py`, `img/rcr/chr_left.png`: forced blue, placed by a
+screen map green, the rest red). Outside the screen-map pages 903 tiles of art were never drawn:
+
+- **341 are copies**: the same 16 bytes as a tile that was drawn in play, somewhere else in the ROM.
+- **1 is placed by a screen map** (page `$12`): a part of a screen not walked to.
+- **561 are neither**: no run drew them, they are no copy of a drawn tile, and none of the 70 screen maps uses
+  them. That does not make them unused (sprites and the text are put up by code, not by the maps):
+
+| Where | Tiles | What they are |
+|---|---|---|
+| the font kept with each area's background (pages `$02`-`$3F`) | 140 | in every copy the same ten: `q`, `1`, `4`, `5`, `6`, `8`, `9` and three marks (`$B8`, `$BC`, `$BD`). None of the 171 lines of dialogue has one of them. Not art. |
+| the area backgrounds (pages `$00`-`$3F`) | 177 | two to thirteen tiles a page, pieces of signs and scenery that no screen is built from |
+| page `$41`, with the sprites | 12 | a row of digits, `0`-`9` with a dot and `!` before them. Known. |
+| pages `$60`-`$63` (title, mugshots, ending) | 85 | the two heroes in their Japanese uniforms and other figures (known), and 20 letters of a capital alphabet of which only `E N P R S T` were drawn (PRESENTS) |
+| the shop pages `$70`-`$79` | 141 | pieces the 24 shops' pictures did not show in any purchase (a cone, boots, a fish and others), and the figures in pages `$73` and `$79` (the woman is known) |
+| the menu font (pages `$7C`, `$7E`) | 6 | `J`, `Q`, `X` and marks: letters no menu text has. Not art. |
+
+- The same 561 tiles were looked for in the Japanese ROM: 85 are not in it at all (47 of them letters and marks of
+  the fonts, 26 in the shop pages, 12 in the area backgrounds), 88 were drawn there, the rest are there and were not drawn (the Japanese game was played far less:
+  the coverage runs and its ending, which the tour also reaches, to the credits and 完).
+
+What is left: 351 tiles of art seen only with poses or looks forced, and the 561 above, of which 415 are art.
+The shops, the bosses, the walk into every area and both endings have been played. The digits, the uniformed
+heroes and the woman are known unused art; for the rest "not drawn here" is all that is shown.
 
 ## The 70 screens kept in the tile ROM (★ New)
 
@@ -464,6 +488,7 @@ the cart. Not run here.
 - `tools/rcr/bosses.lua`: the boss tour (`ONLY = <area>` for one, `KILL = true` to hold the bosses' Stamina at 1 too,
   `CREDITS = <frames>` to let the ending run after the last fight, `LONG = true` to keep the bosses up for a long
   fight). `tools/rcr/shops.lua` with `SUB = true` buys from the three shops' sub-menus.
+- `tools/rcr/chrleft.py <rom> out.png <chrhex> ... +<chrhex> ...`: sorts the tiles no run drew and draws them.
 - `tools/rcr/password.mjs`: `encode`, `decode`, `validate`; `node tools/rcr/pw.mjs CODE` explains a password,
   `node tools/rcr/pw.mjs '{"punch":63,"money":500}' [key]` makes one.
 - `node tools/rcr/test_password.mjs`: round trips. `node tools/rcr/fuzz.mjs [n] [seed]`: random passwords through

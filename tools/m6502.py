@@ -11,7 +11,7 @@ JMP (ind) is not followed. --far ADDR (hex, repeatable) names a far-call routine
 (Bomberman II: $C852): the 3 inline bytes are listed as `.far bb:target` and the target is traced in that bank.
 entries.txt lines: `bank:addr` (hex, e.g. `03:8A20`).
 --mmc3 (River City Ransom): 8 KB banks, the last two fixed at $C000/$E000, even banks seen at $8000 and odd ones at
-$A000 (what the game does; tools/rcr/lib.lua banks_dump() shows it). A jump to the other switchable slot is not followed.
+$A000 (what the game does; tools/emu/lib.lua banks_dump() shows it). A jump to the other switchable slot is not followed.
 Listing lines: `bb:aaaa  bytes  op`, bb = PRG bank (16 KB, or 8 KB with --mmc3); unreached bytes are `db`.
 Undocumented opcodes decode as `?` and stop the trace.
 CDL: Mesen .cdl (CDLv2 header, then 1 byte per PRG byte; bit 0 code, bit 1 data) or a CDLHEX text dump.

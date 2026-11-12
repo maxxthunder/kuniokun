@@ -4,7 +4,7 @@ Usage: python tools/rcr/textdump.py <rom.nes> [<cdlhex> ...]  > text.tsv
 
 Text is stored as tile numbers: $C0-$D9 A-Z, $DA-$F3 a-z, $F4-$FD 0-9, $00 a space, with control bytes between
 (shown as <xx>; $05 ends a string, $06 is a new line). A string is a run of 4+ letter tiles, each optionally followed
-by one byte below $C0, with at least 4 letters. With CDL dumps (tools/rcr/lib.lua cdl_dump): 'code' = bytes that ran
+by one byte below $C0, with at least 4 letters. With CDL dumps (tools/emu/lib.lua cdl_dump): 'code' = bytes that ran
 as code (not text), 'used' = a byte of it was read as data, 'UNREAD' = neither.
 Columns: PRG offset, bank:address, flag, text.
 """

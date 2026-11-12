@@ -2,7 +2,7 @@
 
 The Japanese original of River City Ransom. Same engine, same RAM for the stats and menus, a different and shorter
 password. Everything here comes from the cart's code (`tools/m6502.py --mmc3`, listing in `disasm/rcr/jp.asm`) and
-from Mesen 2 runs (`tools/dnm/run.sh`, which prepends `tools/rcr/lib.lua` and `tools/dnm/lib.lua`). Prior art: a
+from Mesen 2 runs (`tools/dnm/run.sh`, which prepends `tools/emu/lib.lua`, `tools/rcr/lib.lua` and `tools/dnm/lib.lua`). Prior art: a
 published article on the game, in `res/`. Marks: ★ **New**, **Known** (prior art has it; the mechanism is added
 here). See [rcr.md](rcr.md) for the US and European carts.
 

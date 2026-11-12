@@ -19,7 +19,7 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Nekketsu Kakutou Densetsu (Japan) | 1992 | password generator and checker | [docs/kakutou.md](docs/kakutou.md), [codes](docs/kakutou_codes.json) |
 | Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
 | Renegade / Nekketsu Kouha Kunio-kun | 1987 | level select checked and explained (no passwords) | [docs/renegade.md](docs/renegade.md), [codes](docs/renegade_codes.json) |
-| Downtown Nekketsu Koushinkyoku (Japan) | 1990 | the debug byte (no passwords) | [docs/march.md](docs/march.md), [codes](docs/march_codes.json) |
+| Downtown Nekketsu Koushinkyoku (Japan) | 1990 | a hidden watch mode, the debug byte (no passwords) | [docs/march.md](docs/march.md), [codes](docs/march_codes.json) |
 | Downtown Special (Japan) | 1991 | the two hidden modes, entered with the pad (no passwords) | [docs/special.md](docs/special.md), [codes](docs/special_codes.json) |
 | Super Dodge Ball | 1988 | scanned: no hidden button code found | [docs/dodge.md](docs/dodge.md), [codes](docs/dodge_codes.json) |
 | Nintendo World Cup / Nekketsu Koukou Soccer-bu (Game Boy) | 1991 | every password, both carts | [docs/gbsoccer.md](docs/gbsoccer.md), [codes](docs/gbsoccer_codes.json) |
