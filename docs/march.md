@@ -48,7 +48,8 @@ Byte `$FFF6` of the last bank is 0 and is tested in two places.
 
 ## What was looked at
 
-Two coverage runs (random pad, 100,000 frames each; 39,031 bytes ran as code) and `tools/rcr/padscan.py` over the
+Two coverage runs (random pad, 100,000 frames each; 39,031 bytes ran as code, a count that also holds the debug
+skip runs made before them, since Mesen kept its log between runs then) and `tools/rcr/padscan.py` over the
 listing: 28 places test pad bytes `$CB`-`$D2` (held and newly pressed, four pads) against a constant. All but two
 are the controls of the events and menus; the two are the watch mode and the debug skip above. Not looked at:
 unused text and graphics, and code the runs did not reach.

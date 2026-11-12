@@ -30,6 +30,9 @@ emu.addEventCallback(function() tick() end, emu.eventType.inputPolled)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT,'_s.lua'),'w').write(PRE+open(sys.argv[1]).read())
 t=int(os.environ.get("MESEN_TIMEOUT", 590))
+# Mesen keeps its code/data log beside itself and loads it again: without this every run's log holds all runs before it
+try: os.remove(os.path.join(os.path.dirname(os.environ.get("MESEN", "Mesen.exe")), "Debugger", os.path.splitext(os.path.basename(sys.argv[2]))[0] + ".cdl"))
+except OSError: pass
 p=subprocess.run([os.environ.get("MESEN", "Mesen.exe"),"--testrunner",f"--timeout={t}"]+os.environ.get("MESEN_ARGS","").split()+[sys.argv[2],os.path.join(OUT,'_s.lua')],capture_output=True,text=True,timeout=t+10)
 log = open(os.path.join(OUT, "log.txt"), "w") if len(sys.argv) > 3 else None
 for line in p.stdout.splitlines():

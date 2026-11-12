@@ -9,7 +9,10 @@ MAXF = 60000
 -- POSES = true: every frame, each object is drawn in a pose of our choosing instead of its own. The sprite routine
 -- (bank 8, $82E8) takes the character set from $CB,X and the pose from $D3,X (7 bits, $7F = nothing; bit 7 kept).
 -- The byte is swapped as the routine starts on an object and put back when it moves to the next one or the frame
--- ends, so the game's own state is untouched. The pose steps through 0-126, two frames each.
+-- ends, so the game's own state is untouched. The pose steps through the set's own poses, two frames each: the
+-- tables at $86D1 have 71 poses for the characters (sets 0-7, 16, 17; $9208 adds 7 or 3 to poses from $3E up for
+-- sets 3 and 4) and 8 to 15 for the things (sets 8-15). A pose past the table would be read out of the pose data.
+local NPOSE = { [3]=64, [4]=68, [8]=8, [9]=8, [10]=15, [11]=15, [12]=15, [13]=10, [14]=11, [15]=14 }
 if POSES then
   local fr, keep = 0, nil
   local function back() if keep then emu.write(0xD3 + keep[1], keep[2], R) keep = nil end end
@@ -18,7 +21,8 @@ if POSES then
     if emu.convertAddress(0x82E8, emu.memType.nesMemory).address ~= 8 * 0x2000 + 0x2E8 then return end
     back()
     local x = emu.getState()['cpu.x'] local v = rd(0xD3 + x)
-    if v & 0x7F ~= 0x7F then keep = { x, v } emu.write(0xD3 + x, (v & 0x80) | ((fr // 2) % 127), R) end
+    local cs = rd(0xCB + x)
+    if v & 0x7F ~= 0x7F and cs < 18 then keep = { x, v } emu.write(0xD3 + x, (v & 0x80) | ((fr // 2) % (NPOSE[cs] or 71)), R) end
   end, emu.callbackType.exec, 0x82E8, 0x82E8)
 end
 -- LOOK = n: every object gets look n ($04F9,X) as the game picks its head tiles' pages (bank 9, $B797: tables at

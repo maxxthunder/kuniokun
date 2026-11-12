@@ -316,7 +316,7 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 
 `tools/emu/chrsheet.py` draws the CHR ROM (`img/rcr/chr_coverage.png`): grey for tiles the PPU fetched in play, blue
 for tiles fetched only when poses and looks were forced (below), red for tiles never fetched. Of the 8,192 tiles,
-337 are blank, 5,458 were drawn in play, 504 more only when forced, and 2,085 never. The play runs were the nine
+337 are blank, 5,458 were drawn in play, 551 more only when forced, and 2,041 never. The play runs were the nine
 coverage runs, the 35 areas with every boss flag set, the boss tour and the shop purchases below.
 
 **Twenty-one pages are screen maps, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
@@ -391,12 +391,23 @@ boss; with `KILL` the pad now goes for the boss first and frees a holder's slot 
 He spoke, was beaten with his Stamina held at 1, spoke again, the two lines about River City came up, the credits
 ran and THE END stayed on screen (`img/rcr/ending.png`).
 
-**504 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
-153 of them are in the screen-map pages, so they are not art: 351 are.
+**551 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+156 of them are in the screen-map pages, so they are not art: 395 are.
 `tools/rcr/cov.lua` has two options for this: `POSES` makes the sprite routine (bank 8, `$82E8`) draw every object in
-each of the 127 poses in turn, and `LOOK` gives every object one character look as the game picks its head pages
-(`$B797`; looks 0-27, run over the first four areas). Most of the blue is the head pages of the bosses that did not
-come on screen and the poses of the others that a short fight does not show.
+each pose of its set in turn, and `LOOK` gives every object one character look as the game picks its head pages
+(`$B797`; looks 0-30, each run over the first four areas). Most of the blue is the head pages of the bosses and the
+poses that the runs' fights do not show.
+
+- ★ **The pose tables are shorter than the pose byte.** The pose (`$D3`,X) has seven bits, but the tables the
+  routine reads (18 pointers at `$86D1`, bank 8) have 71 poses for the characters (sets 0-7, 16, 17: one table,
+  `$8769`; `$9208` adds 7 or 3 to poses from `$3E` up for sets 3 and 4) and 8 to 15 for the things (sets 8-15). The
+  first forced runs here stepped through 127, so 56 of them read their "pose" out of the pose data that follows the
+  table. The option now stops at each set's own count, and the numbers here are from runs made again that way.
+- **Which poses play showed** (`tools/rcr/poselog.lua` in front of the boss tour, the 35 areas with every flag, the
+  two-player run and the menu run): 43 of the characters' 71. The menu run, with the debug password's techniques,
+  added none. Not
+  seen in any set: 3, 8, 9, 13, 18, 19, 21-31, 55-59, 62 and 66-70. Nobody in those runs buys, is talked to, or wins
+  the game, so this is a list of what was not seen, not of what is unused.
 
 **Buying in the shops** (`BUY` in `tools/rcr/shops.lua`: the first six entries of each of the 24 shops, bought with
 the pad) drew about a hundred more tiles of the shop pages `$70`-`$79`, and left 169 there. Shops with
@@ -404,34 +415,80 @@ sub-menus (the Sushi Bar, Merv's, Happy Feet) open a list of kinds first; `SUB` 
 its five entries (45 purchases), which drew ten more tiles. Merv's and Hack's ask "Will that order be to go?";
 a run with `EATIN`, which answers No, drew ten more.
 
+**How a shop's picture is made** (★ New). The frame and the room are background, from pages `$7C`-`$7F`. The
+people and the thing on the counter are objects, drawn by `$ED0E` (fixed bank) from pose tables in banks 6 and 7
+(39 pointers at `$8000`): the customer is set 26 (43 poses; set 27, with as many, was not seen), the thing bought is
+set 28 (51 poses) and the shopkeeper one of sets 29-36 (6 or 8 poses). The sprite pages are `$70`, `$71` and two
+more picked by the shop (`$B718`, bank 5: an index from `$B738`,X into pairs at `$B750`):
+
+| Pages | Shops |
+|---|---|
+| `$72`, `$79` | 0-4 (the book stores), 13, 14, 15 |
+| `$72`, `$73` | 5-9, 17, 18, 23 |
+| `$78`, `$77` | 10, 12, 21 |
+| `$72`, `$77` | 11, 20 |
+| `$78`, `$79` | 16, 19 |
+| page 0, `$77` | 22 (Pop's Health Club) |
+
+So every one of the shop pages is used by some shop. `POSELOG` in `shops.lua` lists the poses shown while every
+entry of every shop was bought: 26 of the customer's 43, 37 of the things' 51, and 1 to 4 of each shopkeeper's 6 or
+8 (the health club's man only ever stands).
+
+- **The thing's picture comes from a table**: `$B698` (bank 5), one pose for each of the 128 items (`$068F`).
+  ★ Three of the 51 poses are in it for no item: **19, 29 and 37**. Pose 19 draws nothing. Pose 29 is a tall glass
+  with pages `$72` and an ice-cream cone with `$78`; pose 37 is a dish with `$72` and a comb with `$78`
+  (`img/rcr/shop_unused.png`, drawn by putting the pose in by hand). No item's entry leads to those four
+  pictures, and the thing's pose (`$DA`) is stored in two places only in banks 4 and 5: this table and the 9 below.
+- The other eleven poses not seen belong to items: 2 (the four Merv burgers and the Chickwich), 3 (Iced Tea, Soda,
+  Merv Malt, Lemonade), 5 (Milk), 6 (Merv Fries), 7 (Biscuits, Corn Cobber), 8 (Merv Rings, Apple Pie), 21 (Prawn),
+  32, 33, 34 (Mod, Texas and Army Boots) and 42 (Dark Meat, White Meat, Combination).
+- **Merv's and Hack's show one picture for everything while the order is to go**: before the table is read, `$B65D`
+  tests bit 6 of `$0687` and bit 6 of the shop's byte at `$94C8`, which only shops 17 and 18 have, and with both
+  set the pose is 9 whatever was bought. In the runs here those two shops only ever showed pose 9, also with
+  `EATIN`: the meal eaten in, with its own picture, was not got on screen, so whether those pictures can come up was
+  not shown. Nor was it checked that the boots and the Prawn were among the things the sub-menu runs bought.
+- `tools/rcr/shopposes.lua` draws every object in every pose of its set in each of the 24 shops. Of the 141 tiles
+  of the shop pages that no purchase drew, 105 came up that way and 36 did not: no pose a shop's objects have can
+  show those 36 with that shop's pages. The 105 are an upper bound, not a count of used tiles: a pose made for one
+  pair of pages was also drawn with the others.
+
 **Long fights** (`LONG = true FR = 9000`, one run for each boss area: the boss's Stamina is kept up for about two
 and a half minutes of fighting) moved 20 tiles from forced-only to drawn in play and drew 6 that had never been
 drawn.
 
 **The tiles no run drew, sorted** (★ New; `tools/rcr/chrleft.py`, `img/rcr/chr_left.png`: forced blue, placed by a
-screen map green, the rest red). Outside the screen-map pages 903 tiles of art were never drawn:
+screen map green, the rest red). Outside the screen-map pages 859 tiles of art were never drawn:
 
-- **341 are copies**: the same 16 bytes as a tile that was drawn in play, somewhere else in the ROM.
+- **299 are copies**: the same 16 bytes as a tile that was drawn in play, somewhere else in the ROM.
 - **1 is placed by a screen map** (page `$12`): a part of a screen not walked to.
-- **561 are neither**: no run drew them, they are no copy of a drawn tile, and none of the 70 screen maps uses
+- **559 are neither**: no run drew them, they are no copy of a drawn tile, and none of the 70 screen maps uses
   them. That does not make them unused (sprites and the text are put up by code, not by the maps):
 
 | Where | Tiles | What they are |
 |---|---|---|
 | the font kept with each area's background (pages `$02`-`$3F`) | 140 | in every copy the same ten: `q`, `1`, `4`, `5`, `6`, `8`, `9` and three marks (`$B8`, `$BC`, `$BD`). None of the 171 lines of dialogue has one of them. Not art. |
-| the area backgrounds (pages `$00`-`$3F`) | 177 | two to thirteen tiles a page, pieces of signs and scenery that no screen is built from |
+| the area backgrounds (pages `$00`-`$3F`) | 175 | two to thirteen tiles a page, pieces of signs and scenery that no screen is built from |
 | page `$41`, with the sprites | 12 | a row of digits, `0`-`9` with a dot and `!` before them. Known. |
 | pages `$60`-`$63` (title, mugshots, ending) | 85 | the two heroes in their Japanese uniforms and other figures (known), and 20 letters of a capital alphabet of which only `E N P R S T` were drawn (PRESENTS) |
 | the shop pages `$70`-`$79` | 141 | pieces the 24 shops' pictures did not show in any purchase (a cone, boots, a fish and others), and the figures in pages `$73` and `$79` (the woman is known) |
 | the menu font (pages `$7C`, `$7E`) | 6 | `J`, `Q`, `X` and marks: letters no menu text has. Not art. |
 
-- The same 561 tiles were looked for in the Japanese ROM: 85 are not in it at all (47 of them letters and marks of
+- The 561 there were before the forced runs were made again were looked for in the Japanese ROM: 85 are not in it at all (47 of them letters and marks of
   the fonts, 26 in the shop pages, 12 in the area backgrounds), 88 were drawn there, the rest are there and were not drawn (the Japanese game was played far less:
   the coverage runs and its ending, which the tour also reaches, to the credits and 完).
 
-What is left: 351 tiles of art seen only with poses or looks forced, and the 561 above, of which 415 are art.
+What is left: 395 tiles of art seen only with poses or looks forced, and the 559 above, of which 413 are art.
 The shops, the bosses, the walk into every area and both endings have been played. The digits, the uniformed
-heroes and the woman are known unused art; for the rest "not drawn here" is all that is shown.
+heroes and the woman are known unused art, and the four pictures of things above are shown unused by the item
+table; for the rest "not drawn here" is all that is shown.
+
+**The tile log is kept between runs** (★ a fault found in these tools, now fixed). Mesen saves its code/data log
+beside itself when it closes and loads it again for the same ROM, so a run's log held every earlier run's as well.
+Checked on the dumps kept, in the order they were made: each holds the one before it, except one made on 11
+November after the first forced runs, where the log starts again from nothing. So every play dump since is a sum
+of play runs, which is what the sheet adds up anyway, and none of them holds one of those forced dumps. The play
+runs made after the shop poses were forced were spoiled: they were thrown away and made again. The runners
+in `tools/emu/` now delete the saved log before each run.
 
 ## The 70 screens kept in the tile ROM (★ New)
 
@@ -489,6 +546,7 @@ the cart. Not run here.
   `CREDITS = <frames>` to let the ending run after the last fight, `LONG = true` to keep the bosses up for a long
   fight). `tools/rcr/shops.lua` with `SUB = true` buys from the three shops' sub-menus.
 - `tools/rcr/chrleft.py <rom> out.png <chrhex> ... +<chrhex> ...`: sorts the tiles no run drew and draws them.
+- `tools/rcr/shopposes.lua`: every pose in every shop. `tools/rcr/poselog.lua`: the poses a play run shows.
 - `tools/rcr/password.mjs`: `encode`, `decode`, `validate`; `node tools/rcr/pw.mjs CODE` explains a password,
   `node tools/rcr/pw.mjs '{"punch":63,"money":500}' [key]` makes one.
 - `node tools/rcr/test_password.mjs`: round trips. `node tools/rcr/fuzz.mjs [n] [seed]`: random passwords through

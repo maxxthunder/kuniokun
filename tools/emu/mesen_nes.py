@@ -23,6 +23,9 @@ end, emu.eventType.inputPolled)
 src=PRE+open(sys.argv[1],encoding='utf-8').read()
 open(os.path.join(HERE,'_s.lua'),'w',encoding='utf-8').write(src)
 rom=sys.argv[2]
+# Mesen keeps its code/data log beside itself and loads it again: without this every run's log holds all runs before it
+try: os.remove(os.path.join(os.path.dirname(os.environ.get("MESEN", "Mesen.exe")), "Debugger", os.path.splitext(os.path.basename(rom))[0] + ".cdl"))
+except OSError: pass
 p=subprocess.run([os.environ.get("MESEN", "Mesen.exe"),"--testrunner","--timeout=590"]+os.environ.get("MESEN_ARGS","").split()+[rom,os.path.join(HERE,'_s.lua')],capture_output=True,text=True,timeout=600)
 for line in p.stdout.splitlines():
     if line.startswith("SHOT "):

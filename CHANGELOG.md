@@ -3,6 +3,10 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- River City Ransom: how a shop's picture is made (objects with poses, sprite pages by shop), and the table that
+  gives each item its picture: four pictures (a tall glass, an ice-cream cone, a dish, a comb) are in it for no
+  item. The fighters' pose table has 71 poses, not 127, so the forced runs were made again.
+- The emulator runners start each run with an empty code/data log (Mesen was carrying it over between runs).
 - Downtown Nekketsu Koushinkyoku: a hidden watch mode (Select + Up held on the title screen for its first nine
   seconds: the computer plays your team's events in a one-player game, until reset). The debug skip is now reproduced: it does nothing while the
   game is paused.
