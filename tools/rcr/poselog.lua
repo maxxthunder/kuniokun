@@ -1,6 +1,6 @@
 -- Put in front of a play script (cat poselog.lua bosses.lua > x.lua): prints "POSE <set> <pose>" the first time the
--- sprite routine (bank 8, $82E8) draws an object of character set $CB,X in pose $D3,X (7 bits), so the poses a run
--- showed can be set against the tables at $86D1.
+-- routine at $82E8 (bank 8) comes to an object of character set $CB,X in pose $D3,X (7 bits), so the poses a run
+-- showed can be set against the pose tables (see cov.lua).
 do local seen = {}
   emu.addMemoryCallback(function()
     if emu.convertAddress(0x82E8, emu.memType.nesMemory).address ~= 8 * 0x2000 + 0x2E8 then return end

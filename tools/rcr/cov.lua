@@ -6,13 +6,15 @@
 --   menu : the title left alone, a 1-player game, every Start-menu entry, a wrong and a good password, SWAP, ERASE
 --   two  : a 2-player game, both pads random
 MAXF = 60000
--- POSES = true: every frame, each object is drawn in a pose of our choosing instead of its own. The sprite routine
--- (bank 8, $82E8) takes the character set from $CB,X and the pose from $D3,X (7 bits, $7F = nothing; bit 7 kept).
--- The byte is swapped as the routine starts on an object and put back when it moves to the next one or the frame
--- ends, so the game's own state is untouched. The pose steps through the set's own poses, two frames each: the
--- tables at $86D1 have 71 poses for the characters (sets 0-7, 16, 17; $9208 adds 7 or 3 to poses from $3E up for
--- sets 3 and 4) and 8 to 15 for the things (sets 8-15). A pose past the table would be read out of the pose data.
-local NPOSE = { [3]=64, [4]=68, [8]=8, [9]=8, [10]=15, [11]=15, [12]=15, [13]=10, [14]=11, [15]=14 }
+-- POSES = true: every frame, each object is given a pose of our choosing instead of its own. The pose is $D3,X (7
+-- bits, $7F = nothing; bit 7 kept) and the character set $CB,X. Two routines read it: $82E8 (bank 8, tables at
+-- $86D1: 71 poses for the characters, 8 to 15 for the things) and the one that writes the sprites, $ED0E (fixed
+-- bank, tables at $8000 of bank 6: 63 to 67 poses for the characters, 2 to 11 for the things). The byte is swapped
+-- as $82E8 starts on an object and put back when it moves to the next one or the frame ends, so the game's own state
+-- is untouched. The pose steps through the poses both tables have for the set, two frames each: a pose past a table
+-- would be read out of whatever follows it.
+local NPOSE = { [0]=63, [1]=63, [2]=63, [3]=64, [4]=67, [5]=66, [6]=66, [7]=66, [8]=2, [9]=2, [10]=6, [11]=6, [12]=6,
+  [13]=10, [14]=11, [15]=8, [16]=40, [17]=2 }
 if POSES then
   local fr, keep = 0, nil
   local function back() if keep then emu.write(0xD3 + keep[1], keep[2], R) keep = nil end end
@@ -22,7 +24,7 @@ if POSES then
     back()
     local x = emu.getState()['cpu.x'] local v = rd(0xD3 + x)
     local cs = rd(0xCB + x)
-    if v & 0x7F ~= 0x7F and cs < 18 then keep = { x, v } emu.write(0xD3 + x, (v & 0x80) | ((fr // 2) % (NPOSE[cs] or 71)), R) end
+    if v & 0x7F ~= 0x7F and NPOSE[cs] then keep = { x, v } emu.write(0xD3 + x, (v & 0x80) | ((fr // 2) % NPOSE[cs]), R) end
   end, emu.callbackType.exec, 0x82E8, 0x82E8)
 end
 -- LOOK = n: every object gets look n ($04F9,X) as the game picks its head tiles' pages (bank 9, $B797: tables at

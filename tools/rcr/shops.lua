@@ -2,7 +2,6 @@
 -- set, so both are written each time that routine runs. Prints "SHOP <n> in <1|0>" and saves s<nn>.png.
 -- BUY = true: with $999 in hand, buys each of the shop's first six entries as well (A five times), b<nn>_<k>.png.
 -- ONLYSUB = true skips the tour of the shops and does the SUB part alone.
--- EATIN = true answers No where a shop then asks "Will that order be to go?" (Right, A after the purchase).
 -- FROM, TO: the first and last shop of the tour (0 and 31).
 -- POSELOG = true: prints "POSES <shop> <set> <pose> ..." at the end: the poses the shop's objects were drawn in
 -- ($ED3B, fixed bank: character set $CB,X, pose $D3,X).
@@ -16,7 +15,6 @@ if POSELOG then emu.addMemoryCallback(function() if cur and inshop() then local 
 to_game() warp(2) wait(260)
 local st
 at(function() in_cpu(function() st = emu.createSavestate() end) end) wait(2)
-local function eatin() if EATIN then press({right=true}) wait(20) press({a=true}) wait(200) end end
 for id=(FROM or 0),(ONLYSUB and -1 or TO or 31) do
   at(function() in_cpu(function() emu.loadSavestate(st) end) want = id cur = id end) wait(260)
   at(function() print('SHOP', id, 'in', inshop() and 1 or 0, 'x686', rd(0x686)) want = nil end)
@@ -25,7 +23,7 @@ for id=(FROM or 0),(ONLYSUB and -1 or TO or 31) do
     at(function() in_cpu(function() emu.loadSavestate(st) end) want = id cur = id end) wait(260)
     at(function() want = nil emu.write(0x4C8, 0x99, R) emu.write(0x4C9, 9, R) end)
     for j = 1, k do press({down=true}) wait(12) end
-    for j = 1, 5 do press({a=true}) wait(70) end eatin() S(string.format('b%02d_%d', id, k))
+    for j = 1, 5 do press({a=true}) wait(70) end S(string.format('b%02d_%d', id, k))
   end end
 end
 -- SUB = true: the three shops whose first page is a list of kinds (10 Sushi Bar, 12 Happy Feet Shoes, 17 Merv's):
@@ -36,7 +34,7 @@ if SUB then for _, id in ipairs({10, 12, 17}) do for c = 0, 2 do for j = 0, 4 do
   for n = 1, c do press({down=true}) wait(12) end
   press({a=true}) wait(70)
   for n = 1, j do press({down=true}) wait(12) end
-  for n = 1, 4 do press({a=true}) wait(70) end eatin() S(string.format('c%02d_%d_%d', id, c, j))
+  for n = 1, 4 do press({a=true}) wait(70) end S(string.format('c%02d_%d_%d', id, c, j))
 end end end end
 if POSELOG then at(function() for k, v in pairs(nat) do local t = {} for p in pairs(v) do t[#t+1] = p end table.sort(t) print('POSES ' .. k .. ' ' .. table.concat(t, ' ')) end end) end
 chr_dump('shops')
