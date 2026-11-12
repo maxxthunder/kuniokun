@@ -316,7 +316,7 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 
 `tools/emu/chrsheet.py` draws the CHR ROM (`img/rcr/chr_coverage.png`): grey for tiles the PPU fetched in play, blue
 for tiles fetched only when poses and looks were forced (below), red for tiles never fetched. Of the 8,192 tiles,
-337 are blank, 4,694 were drawn in play, 961 more only when forced, and 2,390 never. The play runs were the nine
+337 are blank, 4,731 were drawn in play, 939 more only when forced, and 2,375 never. The play runs were the nine
 coverage runs, the 35 areas with every boss flag set, the boss tour and the shop purchases below.
 
 **Twenty-one pages are screen maps, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
@@ -330,16 +330,23 @@ at `$B7D1` (looks 0-17) and `$B7E3` (18-30). The area lists at `$B548` hold ever
 thirteen bosses, Roxy (`$17`), Cyndi (`$18`) and the last boss (`$16`), most of them as the fifth to come in, after
 four of the gang. So none of the head pages is unused as a whole.
 
-**Some of them were brought on screen** with `tools/rcr/bosses.lua`, in two ways, and both count as play on the
-sheet. As the script is now (each boss's area with every flag set but his own, the gang's Stamina held at 1, a
-random pad that stays near where it came in), only the characters who are there from the start came in: Blade,
-Roxy, Benny, Clyde, Thor, Cyndi and the last boss. The ones who come fifth did not: the pad did not beat four of the
-gang, or was knocked out of the area. An earlier version wrote the count of enemies beaten (`$04E1`) every frame
-and let a random pad wander; that one drew Turk, Ivan and Tex as well, and it is where most of their tiles on the
-sheet come from. Counting both, the pages of Benny, Clyde, Blade, Turk, Ivan, Tex and the last boss were drawn from
-(10 to 52 tiles each); Moose's and Otis's gave two tiles each, and Mojo's, Rocko's, Thor's and the twins' none.
+**Some of them were brought on screen** with `tools/rcr/bosses.lua`, and all of it counts as play on the sheet. The
+script goes to each boss's area with every flag set but his own and plays a pad that walks to the nearest enemy
+and hits him, with the gang's Stamina held at 1 once they are next to the player. That beats the gang, and the
+boss then takes a slot. In the last run Blade, Moose, Roxy, Benny, Clyde, Mojo, Thor, Ivan, Tex, one twin, Cyndi and
+the last boss all took one; Rocko, Turk and Otis did not (the pad left the area or the gang stayed off screen).
 
-**961 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+**Taking a slot is not the same as being seen.** Blade, Roxy, Benny, Clyde and Cyndi, who are in their areas from
+the start, were drawn and spoke. Thor and the last boss are there from the start too, and Mojo and a twin came in
+after the gang, but each of those sat in his slot with the game standing still: no speech came up, he was not
+drawn, and the player stopped moving (seen in Mojo's, Thor's and the twins' areas after 6,000 frames each). Why
+was not found. An earlier version of the script wrote the count of enemies (`$04E1`) every frame, so that the boss
+was the first to come in when the area loaded, and let a random pad wander; that one did get Turk, Ivan and Tex
+drawn, and most of their tiles on the sheet come from it. Counting everything, the pages of Benny, Clyde, Blade,
+Turk, Ivan, Tex and the last boss were drawn from (10 to 52 tiles each); Moose's and Otis's gave two tiles each,
+and Mojo's, Rocko's, Thor's and the twins' none.
+
+**939 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
 `tools/rcr/cov.lua` has two options for this: `POSES` makes the sprite routine (bank 8, `$82E8`) draw every object in
 each of the 127 poses in turn, and `LOOK` gives every object one character look as the game picks its head pages
 (`$B797`; looks 0-27, run over the first four areas). Most of the blue is the head pages of the bosses that did not
@@ -349,9 +356,8 @@ come on screen and the poses of the others that a short fight does not show.
 the pad) drew about a hundred more tiles of the shop pages `$70`-`$79`, and left 169 there. Shops with
 sub-menus (the Sushi Bar, Merv's, Happy Feet) were only bought from on their first page.
 
-**1,208 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the head pages beside them). Going by
-the sheet they are the ending (THE END and its lettering: an attempt with the last boss's Stamina held at 1 did not
-get there, the pad walked out of his room), the rest of the shop pictures, letters in the per-area copies of the
+**1,193 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the head pages beside them). Going by
+the sheet they are the ending (THE END and its lettering: not reached, the last boss never came out of his slot), the rest of the shop pictures, letters in the per-area copies of the
 font that no text here used, and the last few tiles of most background pages.
 
 So nothing here can be called unused yet. Left open: the bosses not seen, the shops' sub-menus and the ending;

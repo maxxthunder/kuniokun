@@ -3,6 +3,8 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- Kin Medal: the code also run in the judo, reached through a Short game. River City Ransom: the boss tour now
+  walks to the enemies; bosses who come in later still do not show.
 - Crash 'n the Boys: no caller found for the debug menu's label routine in either cart (an earlier note said otherwise).
 - River City Ransom: the 70 screen maps kept in the tile ROM decoded and drawn (`tools/rcr/areas.py`).
 - Kunio no Oden (Super Famicom): a hidden code found and run: on the last track of the extras mode, L + R with

@@ -47,7 +47,7 @@ How it works:
 - Every event is a list of steps picked by `$C001`, and step 5 is the pause: Start puts the event there (the step
   it came from is kept in `$C002`) and Start again puts it back (`$0AB9`). Nothing on screen says the game is paused.
 - Three events call the check `$16CC` from their pause step (`$14C6`, `$1BAF`, `$1D81`: the events with `$C000` = 1,
-  4 and 5; 1 is the hurdles). That is why it never ran in earlier tries here: they never paused.
+  4 and 5: the hurdles, the judo and the high dive). That is why it never ran in earlier tries here: they never paused.
 - The check passes when `$C10C` is 5 or more (it counts the pairings done in the event: bank 11, `$4C37`, `$4CB5`),
   `$C0B0` and `$C0B1` both have bit 7 set (the two sides of the pairing are computer teams: with the player's team
   racing it read `$00`), and the held buttons (`$C01A`) are exactly `$58`, Down + A + Select.
@@ -58,8 +58,22 @@ How it works:
 event. So the ceremony is the event's own, and the code only cuts the race short. In the hurdles `$C10C` reaches 5
 only for the sixth and last pairing, so there it works on one race.
 
-Not checked: the other two events that have the check, the events that do not have it (`$C000` = 2 and 3), and
-what the cut race is scored as (`$C4C3` = 2 may be what decides it).
+**The judo too.** A ショート game starts at the event picked from the list and runs on to the last one, so the
+later events can be reached without the ones before (`tools/gb/kinmedal_short.lua`). Started at the fifth entry,
+はちゃめちゃ柔道 (`$C000` = 4), the pairings shown were 0, 3, 4 and 5, and the last was two computer teams
+(`$C0B0`/`$C0B1` = `$83`/`$84`). Start a few seconds into the bout put it in step 5, the check ran for the first time,
+passed with the three buttons held, and the state went to `$00`/`$10` as in the hurdles. A second game gave the
+same with `$81`/`$84`. Start pressed during the bout's opening did not pause it.
+
+**The third event with the check was reached but gave no chance to use it.** カチ争奪高飛び込み, the third entry,
+is `$C000` = 5. In the one game played there only the player's own pairings were shown (the counter read 0, 3 and
+5), so there was no computer-only pairing to cut. Whether one can come up there was not found. The fourth entry,
+ビル越え棒幅飛び, is `$C000` = 2 and has no check, like the hammer-throw golf (`$C000` = 3).
+
+**Menus, for the record.** The mode menu is `$C000` = 7 and takes no input until its prompt is up; the team screens
+are 9 and 8; the town before each later event is 6, with やめる at the bottom to leave.
+
+Not checked: what the cut race or bout is scored as (`$C4C3` = 2 may be what decides it).
 
 ## Tools
 
@@ -67,3 +81,4 @@ what the cut race is scored as (`$C4C3` = 2 may be what decides it).
   the joypad routine, which lists far too many: give it the address from `padbyte.lua`.
 - `tools/gb/run.sh tools/gb/padbyte.lua <game>`: prints the address of the held-buttons byte.
 - `tools/gb/run.sh tools/gb/kinmedal_skip.lua kiroku`: the Kin Medal skip, played with the pad.
+- `tools/gb/run.sh tools/gb/kinmedal_short.lua kiroku`: the same in a Short game, in the judo.
