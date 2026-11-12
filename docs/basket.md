@@ -91,19 +91,28 @@ team screen. Bare he had 5 / 3 / 6 / 4 / 3; with item 9, or item 31, 7 / 7 / 7 /
 with 17, 5 / 3 / 6 / 7 / 1; with 0, 10 and 25 together, 4 / 2 / 7 / 7 / 2; with 8, 18 and 29, 7 / 6 / 6 / 4 / 7. All as
 the tables give. The clothes were written into memory, not put on through the equipment screen.
 
-**The other fifteen change no stat.** Thirteen of them are tested by number in the match code, so they do something
-in play; what was not worked out, and none was tried:
+**The other fifteen change no stat.** Thirteen of them are tested by number in the match code. What each test
+does is read from the code below; none was tried in a match, so the effects in play are not confirmed.
 
-- shirts 1 ロケットシャツ, 5 たいようのシャツ and 6 ヌメヌメのシャツ put a move number of their own (`$0D`, `$13`,
-  `$14`) where a player's special shot is chosen (`$9EFC`, bank 12, table `$9F48`); without one, the move comes from
-  the team's row in `$9F68` (`$0D`-`$17`). So they look like other teams' special shots. Shirt 7 ダンカーのシャツ
-  picks one at random;
-- shirts 2 ブルースのシャツ and 4 2だんめのシャツ, pants 11 ロケットパンツ and 15 Tバックパンツ are marked in the
-  same table and tested at `$E0A9` and `$EE8B`;
-- pants 14 まっはパンツ (`$9FC3`), shoes 23 エアシューズ (`$EC38`), 26 いっぽんあしのゲタ (`$82C6`) and
-  30 ダンシングシューズ (`$EE77`) each have one test;
-- shoes 27 ナリキンシューズ: at `$91CA` (bank 8) a number from a table is added to `$0166`,Y, and with these shoes on 2
-  more is added. What `$0166` counts (the score or money) was not identified.
+| # | Item | What the code does |
+|---|---|---|
+| 1 | ロケットシャツ | sets the player's special shot to move `$0D` (`$9EFC`, bank 12, table `$9F48`) |
+| 5 | たいようのシャツ | sets it to move `$13` |
+| 6 | ヌメヌメのシャツ | sets it to move `$14` |
+| 7 | ダンカーのシャツ | sets it to a move picked at random |
+| 2 | ブルースのシャツ | on the two actions `$1B` and `$1C` the shirt is looked at, and a 16-bit value at `$06A2` becomes `$0110` (`$E0A9`, table `$E124`) |
+| 4 | 2だんめのシャツ | the same test, with `$00B0`; without either shirt the value comes from other conditions |
+| 11 | ロケットパンツ | on any other action the same routine at `$E0A9` looks at the pants, and `$06A2` becomes `$0068`; and under one condition on `$066A` and `$9C`, the player's action is replaced by `$5A` or `$5C` (`$EE8B`) |
+| 15 | Tバックパンツ | the same two routines, with `$00A0` and the other condition |
+| 14 | まっはパンツ | when the low four bits of the action are 0 or 4, a pointer is taken from another entry of the table at `$A022` (`$9FC3`) |
+| 23 | エアシューズ | where the code otherwise clears four bytes (`$0478`, `$0485`, `$0492`, `$049F`), it writes `$04D3` = 0 and `$04C6` = `$80` instead (`$EC38`) |
+| 26 | いっぽんあしのゲタ | one test at `$82C6`: with `$B6` at `$D0` or more, `$C3` zero and `$04B9` not negative, `$051F` is cleared |
+| 30 | ダンシングシューズ | the player's action becomes `$5A` or `$5C` at random (`$EE77`) |
+| 27 | ナリキンシューズ | a basket adds 4, 3, 3 or 3 to `$0166`,Y from the table at `$9226`; with these shoes on a player's team, 2 more (`$91CA`, bank 8) |
+
+Without a special shirt the special shot comes from the team's row in `$9F68`, moves `$0D` to `$17`, so shirts 1, 5
+and 6 look like other teams' special shots, and `$0166` with its 4 and 3s looks like the score, which would make
+ナリキンシューズ worth two extra points a basket. Those two readings are the likeliest, not checked.
 
 Shoes 21 ピカピカシューズ and 24 ブルースのくつ are in no table and no test that was found.
 

@@ -34,6 +34,8 @@
     --pink: #d61f6a; --pink-soft: #ffe4ef; --fuse: #f2b600; --flame: #e8641a; --ok: #12864a; --bad: #c62828;
     --plate: #eef1ff; --plate-ink: #111735; --rule: rgb(0 0 0 / .06); --hold: #9aa0bd; --cheat: #1f6fd6; --debug: #8a92b8;
     color-scheme: light; }
+  /* the logos are cut out of the title screens: a dark edge keeps the white ones readable on a light card */
+  .gcard img, #glogo, #pcur { filter: drop-shadow(0 0 1px #10163a) drop-shadow(0 0 1px #10163a); }
 }
 /* console colours: Super Nintendo purple, Genesis blue, PC Engine orange, NES red, Game Boy green;
    code plates styled after each console's password screens */
@@ -494,7 +496,7 @@ const GAMES = [
         : e === "count" ? "The away wins must be as many as the home wins, or one more." : e === "second" ? "The third digit can't be 8 or more." : "";
     },
     notes: { Passwords: "The games alternate, away then home, and the password must agree with that." } },
-  { id: "renegade", ns: null, nopw: true, family: "NES / Famicom", year: 1987, name: "Renegade / Nekketsu Kouha Kunio-kun", plat: "NES / Famicom", regions: ["jp", "us"], logo: "renegade_us", main: "us",
+  { id: "renegade", ns: null, nopw: true, family: "NES / Famicom", year: 1987, name: "Renegade / Nekketsu Kouha Kunio-kun", plat: "NES / Famicom", regions: ["jp", "us"], logo: "renegade_us", logos: { jp: "renegade_jp" }, main: "us",
     len: 1, shape: /^$/, form: "", intro: "No passwords: the cart's one hidden input is a level select, entered with both controllers at the title menu.", check: () => null },
   { id: "march", ns: null, nopw: true, family: "NES / Famicom", year: 1990, name: "Downtown Nekketsu Koushinkyoku", plat: "Famicom", regions: ["jp"], logo: "march_jp", main: "jp",
     len: 1, shape: /^$/, form: "", intro: "No passwords. The cart has a debug byte that is switched off; two Game Genie codes switch parts of it on.", check: () => null },

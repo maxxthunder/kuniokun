@@ -2,6 +2,7 @@
 -- pairing of two computer teams with $C10C >= 5 comes up in an event that has the check ($C000 = 4 or 5); then
 -- Start a few seconds in and Down + A + Select. Prints each event, each pairing shown and what the check does.
 -- The mode menu is $C000 = 7 (Start is pressed until it is up), the team screens 9 and 8 (A), the town 6.
+-- TEAM = {'right'} (or 'down', or both) moves the cursor on the team screen first, to play another team.
 -- tools/gb/run.sh tools/gb/kinmedal_short.lua kiroku
 EV = EV or 4
 MENU = 7
@@ -46,6 +47,8 @@ emu.addEventCallback(function()
     emu.setInput({}, 0) return
   end
   if ev == 6 then local k = t % 200 emu.setInput(((k % 20 < 4) and (k < 40 and {right=true} or k < 120 and {down=true} or (k >= 140 and k < 144) and {a=true})) or {}, 0)
+  elseif ev == 9 and TEAM and (t9 or 0) < 200 then t9 = (t9 or 0) + 1    -- the team screen: move to another team first
+    local k = t9 % 50 emu.setInput(t9 > 60 and k < 8 and {[TEAM[math.min(#TEAM, (t9 - 60) // 50 + 1)]]=true} or {}, 0)
   elseif ev == 8 or ev == 7 or ev == 9 then emu.setInput(t % 30 < 4 and {a=true} or {}, 0)
   else emu.setInput(t % 4 < 2 and {a=true} or {right=true}, 0) end
   if t % 4000 == 0 then shot('n' .. t // 4000) end

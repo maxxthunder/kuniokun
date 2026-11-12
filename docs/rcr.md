@@ -316,7 +316,7 @@ per slot. `tools/rcr/messages.py` lists it (`disasm/rcr/messages_us.tsv`).
 
 `tools/emu/chrsheet.py` draws the CHR ROM (`img/rcr/chr_coverage.png`): grey for tiles the PPU fetched in play, blue
 for tiles fetched only when poses and looks were forced (below), red for tiles never fetched. Of the 8,192 tiles,
-337 are blank, 4,731 were drawn in play, 939 more only when forced, and 2,375 never. The play runs were the nine
+337 are blank, 5,443 were drawn in play, 507 more only when forced, and 2,097 never. The play runs were the nine
 coverage runs, the 35 areas with every boss flag set, the boss tour and the shop purchases below.
 
 **Twenty-one pages are screen maps, not pictures.** These 1 KB pages look like noise on the sheet: `$14`-`$17`,
@@ -330,23 +330,62 @@ at `$B7D1` (looks 0-17) and `$B7E3` (18-30). The area lists at `$B548` hold ever
 thirteen bosses, Roxy (`$17`), Cyndi (`$18`) and the last boss (`$16`), most of them as the fifth to come in, after
 four of the gang. So none of the head pages is unused as a whole.
 
-**Some of them were brought on screen** with `tools/rcr/bosses.lua`, and all of it counts as play on the sheet. The
-script goes to each boss's area with every flag set but his own and plays a pad that walks to the nearest enemy
-and hits him, with the gang's Stamina held at 1 once they are next to the player. That beats the gang, and the
-boss then takes a slot. In the last run Blade, Moose, Roxy, Benny, Clyde, Mojo, Thor, Ivan, Tex, one twin, Cyndi and
-the last boss all took one; Rocko, Turk and Otis did not (the pad left the area or the gang stayed off screen).
+**Most of them were brought on screen** with `tools/rcr/bosses.lua`, and all of it counts as play on the sheet. The
+script sets every flag but the boss's own, goes into his area, and plays a pad that walks to the nearest enemy and
+hits him, with the gang's Stamina held at 1 once they are next to the player. That beats the gang, and the boss
+then takes a slot.
 
-**Taking a slot is not the same as being seen.** Blade, Roxy, Benny, Clyde and Cyndi, who are in their areas from
-the start, were drawn and spoke. Thor and the last boss are there from the start too, and Mojo and a twin came in
-after the gang, but each of those sat in his slot with the game standing still: no speech came up, he was not
-drawn, and the player stopped moving (seen in Mojo's, Thor's and the twins' areas after 6,000 frames each). Why
-was not found. An earlier version of the script wrote the count of enemies (`$04E1`) every frame, so that the boss
-was the first to come in when the area loaded, and let a random pad wander; that one did get Turk, Ivan and Tex
-drawn, and most of their tiles on the sheet come from it. Counting everything, the pages of Benny, Clyde, Blade,
-Turk, Ivan, Tex and the last boss were drawn from (10 to 52 tiles each); Moose's and Otis's gave two tiles each,
-and Mojo's, Rocko's, Thor's and the twins' none.
+**How the area is entered matters.** Asked for directly with the unused area routine, Thor (who is there from the
+start) and the twins (who come in after the gang) sat in their slots with the game standing still: no speech, not
+drawn, the player unable to move, and no tile from their pages in any run. Walked into from the neighbouring area,
+with nothing else changed, they came on and fought: 64 tiles from Thor's page and 25 and 52 from the twins'. The
+script now walks into all fourteen areas. Eleven are come into from the edge of a neighbour (every area was tried
+in four directions to find them). The other three are behind doors, found by pressing Up at spots along the
+neighbour: area 4 from area 3 at X `$0190`, and from the hall of area 32 area 33 at X `$0220` (and again at
+`$02C0`) and the roof, area 34, at X `$03C0`. The pad walks to a door along the front of the area (depth `$50`),
+because the back of area 32 is walled, and then holds Up.
 
-**939 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
+**How a boss comes in** (★ New; bank 9, `$B3C8`, run for each of the two enemy slots every frame):
+
+- **Only when the other slot holds none of the gang** (`$B437`). A boss given a slot while one of the gang is still
+  in the other just keeps the slot and waits.
+- **Only through his own slot** (`$B454`): for bosses `$09`-`$11` the table at `$B97A` gives slot 2 or 3 (2 for
+  `$09`, `$0B`, `$0D`, `$0F`, `$11`; 3 for the others) and it is compared with the slot being run. Given the other
+  slot, he never comes in.
+- **At his own spot in the area** (`$BB35`): the table at `$BC43` has a place for each boss (X in two bytes, then
+  depth), not the screen's edge. Look `$11` stands at X `$02E8` of area 29, look `$09` at `$0146` of area 5.
+- **Some speak first** (`$BB08`, table `$BB1E`: bosses `$0C`, `$11`, `$12`, `$14` and `$15`). For those the game
+  waits until the spot is on screen (`$B4A5`), asks for the message (`$0512`) and brings him in when it is done.
+
+**What looked like the game standing still** was these waits and two faults of the pad, not a hang. The pad steered
+by the low byte of X only, so in an area wider than a screen it stood where the boss's low byte said he was while
+his spot was two screens away and never came on screen. And one of the gang, kept at 1 Stamina, can take hold of
+the player from behind and never let go or go down, so his slot was never freed for the boss. The player could be
+moved by hand all through it.
+
+**The pad now** reads X as two bytes; walks to a boss who is waiting until his spot is on screen; frees the slot of
+one of the gang who has had hold of the player for four seconds; stops holding its direction once inside an area,
+does not press Up again beside a door it came through, and turns back at the edge it entered by; and when it cannot
+reach somebody (a floor above, a wall between) he is put beside it. Two areas needed more. In the W.S.L. warehouse
+(area 11) and at Sticksville (area 5) the count of enemies (`$04E1`) is held at 4 on the way in, so that the boss,
+fifth on the list, is the first to come: in the warehouse two of the gang wait on the floor above, and at
+Sticksville the gang would not cross the pit. There the pad goes up to the beam across the pit (depth `$66`-`$6C`)
+before it leaves the ledge, and no higher, because the top edge is a way out.
+
+**Every boss has now been drawn in play.** Counting every run, each boss page has given 27 to 64 of its 64 tiles:
+32 for look `$09` (page `$54`) and 27 for look `$11` (page `$64`), which had two each, and 46 and 49 for looks `$0A`
+and `$0C`, which had none. Turk's tiles come from an earlier version of the script that wrote the count of enemies
+every frame.
+
+**The ending was reached** (`ONLY = 34 KILL = true FR = 4200 CREDITS = 19000`), with the roof walked onto from
+area 32. The last boss was there all along: his spot is X `$0060`, a screen to the left of where the roof is come
+onto, and the pad took no notice of anybody off screen. It now walks to a boss who is in the area but not in view.
+Come onto on foot, the roof also brings in one of the gang, who took hold of the player and kept the pad from the
+boss; with `KILL` the pad now goes for the boss first and frees a holder's slot on the way.
+He spoke, was beaten with his Stamina held at 1, spoke again, the two lines about River City came up, the credits
+ran and THE END stayed on screen (`img/rcr/ending.png`).
+
+**507 tiles were drawn only when forced**, so they are not shown to be used, and not shown to be unused either.
 `tools/rcr/cov.lua` has two options for this: `POSES` makes the sprite routine (bank 8, `$82E8`) draw every object in
 each of the 127 poses in turn, and `LOOK` gives every object one character look as the game picks its head pages
 (`$B797`; looks 0-27, run over the first four areas). Most of the blue is the head pages of the bosses that did not
@@ -354,14 +393,21 @@ come on screen and the poses of the others that a short fight does not show.
 
 **Buying in the shops** (`BUY` in `tools/rcr/shops.lua`: the first six entries of each of the 24 shops, bought with
 the pad) drew about a hundred more tiles of the shop pages `$70`-`$79`, and left 169 there. Shops with
-sub-menus (the Sushi Bar, Merv's, Happy Feet) were only bought from on their first page.
+sub-menus (the Sushi Bar, Merv's, Happy Feet) open a list of kinds first; `SUB` opens each kind and buys each of
+its five entries (45 purchases), which drew ten more tiles.
 
-**1,193 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the head pages beside them). Going by
-the sheet they are the ending (THE END and its lettering: not reached, the last boss never came out of his slot), the rest of the shop pictures, letters in the per-area copies of the
-font that no text here used, and the last few tiles of most background pages.
+**915 tiles of art were never drawn at all** (`img/rcr/chr_left.png`, with the head pages beside them; the
+picture is from before the last 115 were drawn, the ending's lettering among them). Going by the sheet they are
+the rest of the shop pictures, letters in the per-area copies of the font that no text here used, and the last
+few tiles of most background pages.
 
-So nothing here can be called unused yet. Left open: the bosses not seen, the shops' sub-menus and the ending;
-what remains after those would be the candidates.
+**Long fights** (`LONG = true FR = 9000`, one run for each boss area: the boss's Stamina is kept up for about two
+and a half minutes of fighting) moved 20 tiles from forced-only to drawn in play and drew 6 that had never been
+drawn.
+
+What is left: 507 tiles seen only with poses or looks forced, and 915 of art never drawn. The shops, the bosses,
+the walk into every area and the ending have now all been played, so these are the candidates for unused art;
+they have not been gone through one by one.
 
 ## The 70 screens kept in the tile ROM (★ New)
 
@@ -415,7 +461,9 @@ the cart. Not run here.
 - `tools/rcr/cov.lua`: the coverage runs (`MODE`, and `FLAGS`, `POSES`, `LOOK` for the area runs);
   `tools/rcr/rd2007.lua`: the CHR pages read as data.
 - `python tools/rcr/areas.py <rom.nes> out.png`: the 70 screen maps decoded and drawn.
-- `tools/rcr/bosses.lua`: the boss tour (`ONLY = <area>` for one, `KILL = true` to hold the bosses' Stamina at 1 too).
+- `tools/rcr/bosses.lua`: the boss tour (`ONLY = <area>` for one, `KILL = true` to hold the bosses' Stamina at 1 too,
+  `CREDITS = <frames>` to let the ending run after the last fight, `LONG = true` to keep the bosses up for a long
+  fight). `tools/rcr/shops.lua` with `SUB = true` buys from the three shops' sub-menus.
 - `tools/rcr/password.mjs`: `encode`, `decode`, `validate`; `node tools/rcr/pw.mjs CODE` explains a password,
   `node tools/rcr/pw.mjs '{"punch":63,"money":500}' [key]` makes one.
 - `node tools/rcr/test_password.mjs`: round trips. `node tools/rcr/fuzz.mjs [n] [seed]`: random passwords through

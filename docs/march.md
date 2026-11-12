@@ -20,3 +20,7 @@ No password. Byte `$FFF6` of the last bank is 0 and is tested in two places.
   other Kunio carts in `roms/` reads it.
 
 Not looked at: the rest of the cart.
+
+## Tools
+
+- `tools/march/run.sh script.lua`: a Lua script headless in Mesen 2 (`MESEN`, `SCRATCH` set).

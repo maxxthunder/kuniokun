@@ -3,6 +3,15 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- The game logos are cut out of the title screens (`tools/logos.py`): transparent, cropped to the logo, with a dark
+  edge on the light theme. Downtown Special has no logo, so its card shows the name as the opening writes it.
+- River City Ransom: the boss tour walks into each area; Thor, the twins and the last boss now drawn in play.
+- River City Ransom: how a boss comes in (his own slot, his own spot, a speech first for five of them); what looked
+  like a stall was the tour's pad. Every boss is now drawn in play, and the ending is reached through the credits
+  to THE END. Ways on foot into areas 4, 33 and 34 (doors in areas 3 and 32), the shops' sub-menus bought from,
+  and a long fight with each boss (5,443 tiles seen in play). Renegade's Japanese logo on the page.
+- Kin Medal: the high dive never shows a computer-only pairing to one player. Street Basket: what the code does
+  for the thirteen special items. The Switch bundle: games are recompiled; its English text was not found.
 - Kin Medal: the code also run in the judo, reached through a Short game. River City Ransom: the boss tour now
   walks to the enemies; bosses who come in later still do not show.
 - Crash 'n the Boys: no caller found for the debug menu's label routine in either cart (an earlier note said otherwise).

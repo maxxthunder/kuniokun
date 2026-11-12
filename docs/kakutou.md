@@ -122,6 +122,16 @@ the blank's entry for the missing ones, which is never the best.
 Not settled: whether play can reach level 32. No code that writes the level byte directly was found; it is
 reached through a pointer, and that was not followed.
 
+## The level-up message can run the script as code (★ New)
+
+The message reader (bank 5, `$A595`) takes a tile from `$F0` up for a command and jumps through a table of ten
+(`$A71C`) with no bounds check. After a match the game prints each fighter's level gain as the tile gain + 1
+(`$B8A7` in bank 9). For a level 32 fighter that tile came out as `$FF`, the sixteenth "command", whose table entry
+is whatever follows the table: the jump goes to `$A960`, in the middle of the opening letter's text. Traced in
+Mesen: `$A960` is run once, the bytes there (a `BRK` among them) happen to come back, and the line carries on with
+the number left blank. Only `$FF` was seen; `$FA`-`$FE` would jump to `$84A9`, `$8B8D`, `$A906`, `$8DFF` and
+`$0691`.
+
 ## Tools
 
 - `tools/kakutou/password.mjs`: `encode(fields, key, spare)`, `decode(code)`, `nameTiles`, `nameText`.

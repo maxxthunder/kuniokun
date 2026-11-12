@@ -65,10 +65,14 @@ later events can be reached without the ones before (`tools/gb/kinmedal_short.lu
 passed with the three buttons held, and the state went to `$00`/`$10` as in the hurdles. A second game gave the
 same with `$81`/`$84`. Start pressed during the bout's opening did not pause it.
 
-**The third event with the check was reached but gave no chance to use it.** カチ争奪高飛び込み, the third entry,
-is `$C000` = 5. In the one game played there only the player's own pairings were shown (the counter read 0, 3 and
-5), so there was no computer-only pairing to cut. Whether one can come up there was not found. The fourth entry,
-ビル越え棒幅飛び, is `$C000` = 2 and has no check, like the hammer-throw golf (`$C000` = 3).
+**The third event with the check gave no chance to use it.** カチ争奪高飛び込み, the third entry, is `$C000` = 5.
+In three distinct games there (the default, and two with the cursor moved on the team screen first; four more runs
+with a different start delay came out identical to the default) the pairings logged were numbers 0, 3 and 5, each
+with the player's team in it (`$C0B0` = `$00`), so the sixth pairing was never between two computer teams and the
+check did not come up. Not confirmed: that the cursor moves picked another team (no screenshot was taken), and
+what the game does at pairings 1, 2 and 4, which the log does not show because it only prints while an event is in
+its step 2. The fourth entry, ビル越え棒幅飛び, is `$C000` = 2 and has no check, like the hammer-throw golf
+(`$C000` = 3).
 
 **Menus, for the record.** The mode menu is `$C000` = 7 and takes no input until its prompt is up; the team screens
 are 9 and 8; the town before each later event is 6, with やめる at the bottom to leave.
