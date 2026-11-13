@@ -3,6 +3,10 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- Pictures from the games on the password forms: the bosses and six poses for the techniques in River City Ransom,
+  the eighteen fighters in Kakutou Densetsu, the seven stage pictures in Street Basket, a player in each team's kit
+  in Nintendo World Cup, and the chosen scene in Banka. `tools/emu/sprshot.lua` and `tools/emu/sprcut.py` cut a
+  figure out of a shot by its sprites. Hockey's form is gone: its twelve passwords are all on the cards.
 - The password forms are redrawn: country flags for the teams of the three soccer games, tiles to tap instead of
   drop-down lists, and sliders with a box for the exact number for stats, levels and points.
 - The page now lists only the nine games with a password system. The six without (Renegade, Koushinkyoku,
