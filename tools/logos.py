@@ -22,24 +22,15 @@ LOGOS = {
                      erase=[(0, 58, 14, 70), (240, 58, 256, 70)]),                             # two heads below the logo
     "basket_jp": dict(src="basket/title.png", box=(16, 64, 232, 148), mode="edge", colours="edge"),
     "dnm_jp": dict(src="dnm/title.png", box=(20, 34, 236, 150), mode="all"),
-    "dodge_us": dict(src="dodge/title.png", box=(16, 30, 240, 170), mode="edge"),
     "gbsoccer_jp": dict(src="gbsoccer/title_jp.png", box=(0, 0, 160, 124), mode="edge"),
     "gbsoccer_us": dict(src="gbsoccer/title_us.png", box=(0, 0, 160, 116), mode="edge"),
     "hockey_jp": dict(src="hockey/title.png", box=(36, 60, 224, 146), mode="edge"),
     "kakutou_jp": dict(src="kakutou/title.png", box=(40, 20, 224, 132), mode="edge"),
-    "kinmedal_jp": dict(src="kinmedal/title.png", box=(0, 8, 160, 100), mode="edge"),
     "league_jp": dict(src="league/title.png", box=(24, 28, 232, 96), mode="all"),
-    "march_jp": dict(src="march/title.png", box=(30, 62, 240, 168), mode="edge", ground=(100, 176, 255),
-                     erase=[(0, 0, 34, 38), (144, 0, 210, 38), (190, 38, 210, 60)]),          # the flags and a note
     "nwc_jp": dict(src="nwc/title_jp.png", box=(8, 24, 248, 160), mode="all"),
     "nwc_us": dict(src="nwc/title_us.png", box=(0, 48, 256, 120), mode="all"),
-    "oden_jp": dict(src="oden/title.png", box=(47, 68, 202, 140), mode="edge", colours="edge", light=200),
     "rcr_eu": dict(src="rcr/title_eu.png", box=(40, 24, 216, 130), mode="all"),
     "rcr_us": dict(src="rcr/title_us.png", box=(16, 34, 240, 132), mode="all"),
-    "renegade_us": dict(src="renegade/title.png", box=(24, 30, 236, 112), mode="keep", colours=[(183, 30, 123)]),   # the paint
-    "renegade_jp": dict(src="renegade/title_jp.png", box=(16, 24, 248, 160), mode="all"),
-    # no logo in this one: the name as the opening writes it
-    "special_jp": dict(src="special/intro.png", box=(0, 196, 200, 240), mode="all"),
 }
 
 

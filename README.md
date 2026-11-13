@@ -1,7 +1,7 @@
 # Kunio-kun Codes: NES / Famicom, Game Boy and Super Famicom
 
-Passwords and secrets for the Kunio-kun games (River City Ransom, Renegade, Super Dodge Ball, Nintendo World Cup,
-Crash 'n the Boys and the Famicom originals), read from each game's own code and tested in emulators.
+Passwords and secrets for the Kunio-kun games (River City Ransom, Nintendo World Cup, Crash 'n the Boys and the
+Famicom originals), read from each game's own code and tested in emulators.
 
 **Codes page and password generator:** `index.html` (built by `python tools/build_page.py` from
 `tools/page_template.html`, `docs/*_codes.json` and `tools/*/password.mjs`; `node tools/check_page.mjs` checks it).
@@ -18,14 +18,8 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Kunio-kun no Nekketsu Soccer League (Japan) | 1993 | password generator and checker | [docs/league.md](docs/league.md), [codes](docs/league_codes.json) |
 | Nekketsu Kakutou Densetsu (Japan) | 1992 | password generator and checker | [docs/kakutou.md](docs/kakutou.md), [codes](docs/kakutou_codes.json) |
 | Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
-| Renegade / Nekketsu Kouha Kunio-kun | 1987 | level select checked and explained (no passwords) | [docs/renegade.md](docs/renegade.md), [codes](docs/renegade_codes.json) |
-| Downtown Nekketsu Koushinkyoku (Japan) | 1990 | a hidden watch mode, the debug byte (no passwords) | [docs/march.md](docs/march.md), [codes](docs/march_codes.json) |
-| Downtown Special (Japan) | 1991 | the two hidden modes, entered with the pad (no passwords) | [docs/special.md](docs/special.md), [codes](docs/special_codes.json) |
-| Super Dodge Ball | 1988 | scanned: no hidden button code found | [docs/dodge.md](docs/dodge.md), [codes](docs/dodge_codes.json) |
 | Nintendo World Cup / Nekketsu Koukou Soccer-bu (Game Boy) | 1991 | every password, both carts | [docs/gbsoccer.md](docs/gbsoccer.md), [codes](docs/gbsoccer_codes.json) |
 | Shin Nekketsu Kouha: Kunio-tachi no Banka (Super Famicom) | 1994 | every password, with a scene picker | [docs/banka.md](docs/banka.md), [codes](docs/banka_codes.json) |
-| Bikkuri Nekketsu Shinkiroku: Dokodemo Kin Medal (Game Boy) | 1993 | ★ a hidden code that ends a computer-only race at once (no passwords) | [docs/gb.md](docs/gb.md), [codes](docs/kinmedal_codes.json) |
-| Kunio no Oden (Super Famicom) | 1994 | ★ a hidden code for the staff roll (no passwords) | [docs/oden.md](docs/oden.md), [codes](docs/oden_codes.json) |
 | The other Kunio-kun Game Boy games | 1990-94 | scanned for held button combinations | [docs/gb.md](docs/gb.md) |
 | Crash 'n the Boys: Street Challenge | 1992 | the debug menu's labels located; no caller found for them | [docs/crash.md](docs/crash.md) |
 

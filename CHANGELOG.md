@@ -3,6 +3,9 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- The page now lists only the nine games with a password system. The six without (Renegade, Koushinkyoku,
+  Downtown Special, Super Dodge Ball, Kin Medal, Kunio no Oden) are gone from it, and their notes and code lists
+  from `docs/` (Kin Medal's notes stay in the Game Boy notes).
 - River City Ransom: meals eaten in at Merv's and Hack's show their own pictures (to go, one picture stands for
   all), so only three of the 51 item pictures have no purchase. The routine that writes the sprites and its pose
   tables (63 poses for the players); the 23 poses play did not show, drawn.
