@@ -12,8 +12,8 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Game | Year | Done | Notes |
 |---|---|---|---|
 | River City Ransom / Street Gangs | 1989 | password generator and checker, debug password, unused code and sounds, Game Genie | [docs/rcr.md](docs/rcr.md), [codes](docs/rcr_codes.json) |
-| Downtown Nekketsu Monogatari (Japan) | 1989 | password generator and checker, the copy trick explained | [docs/dnm.md](docs/dnm.md), [codes](docs/dnm_codes.json) |
 | Nintendo World Cup / Nekketsu Koukou Dodgeball-bu: Soccer Hen | 1990 | every password, all six carts | [docs/nwc.md](docs/nwc.md), [codes](docs/nwc_codes.json) |
+| Downtown Nekketsu Monogatari (Japan) | 1989 | password generator and checker, the copy trick explained | [docs/dnm.md](docs/dnm.md), [codes](docs/dnm_codes.json) |
 | Ike Ike! Nekketsu Hockey-bu: Subette Koronde Dairantou (Japan) | 1992 | every password | [docs/hockey.md](docs/hockey.md), [codes](docs/hockey_codes.json) |
 | Kunio-kun no Nekketsu Soccer League (Japan) | 1993 | password generator and checker | [docs/league.md](docs/league.md), [codes](docs/league_codes.json) |
 | Nekketsu Kakutou Densetsu (Japan) | 1992 | password generator and checker | [docs/kakutou.md](docs/kakutou.md), [codes](docs/kakutou_codes.json) |

@@ -902,6 +902,19 @@ const GAMES = [
       return rcrWhy[e] || "";
     },
     notes: { Passwords: "Every state has 64 passwords, one per key; the game shows 32 of them. Flags (beaten bosses) only come back from player 1's password." } },
+  { id: "nwc", ns: NWC, family: "NES / Famicom", year: 1990, name: "Nintendo World Cup / Soccer Hen", plat: "NES / Famicom", regions: ["jp", "us", "eu"], logo: "nwc_us", logos: { jp: "nwc_jp" }, main: "us",
+    len: 5, shape: /^\d{4,5}$/, form: "five digits (four in Japan)",
+    intro: "A password is the match plus, outside Japan, your team. The same passwords work on every US and European revision.",
+    // Japan's passwords are four digits, the others five: the length tells them apart
+    check(c, v) {
+      if (c.length === 4) { const d = NWC.decodeJP(c); return d && { type: "stage", fields: { match: d.match, jp: true }, group: "jp" + d.match, order: d.match, title: d.match === 12 ? "The final" : "Match " + d.match, detail: "Japanese cart." }; }
+      const d = NWC.decode(c);
+      if (!d) return null;
+      return { type: "stage", fields: d, group: "m" + d.match + "t" + d.team, order: d.match * 100 + d.team, title: `${d.match === 12 ? "The final" : "Match " + d.match} as ${NWC.TEAMS[d.team]}`,
+        detail: (d.canonical !== c ? `The game shows this one as ${d.canonical}. ` : "") + "You can still pick another team on the next screen." };
+    },
+    why: c => c.length === 4 ? "Not one of the twelve Japanese passwords." : c.length === 5 ? "The first three digits aren't one of the twelve match codes: the game would just start at match 1." : "",
+    notes: { Passwords: "The first digits pick the match from a fixed list of twelve. Outside Japan the last two digits are the team, 00 to 12." } },
   { id: "dnm", ns: DNM, family: "NES / Famicom", year: 1989, name: "Downtown Nekketsu Monogatari", plat: "Famicom", regions: ["jp"], logo: "dnm_jp", main: "jp",
     len: 19, maxLen: 40, cased: true, shape: /^[ぁ-ゖ\s_]{12,}$/, form: "17 kana",
     intro: "The Japanese original. Its password holds only the eight stats, Stamina and money: no belongings, techniques or beaten bosses.",
@@ -927,19 +940,6 @@ const GAMES = [
       return e ? "A stat, the Stamina or the money is out of range." : "";
     },
     notes: { Passwords: "Every state has 64 passwords, one per key. A password leaves belongings, techniques, beaten bosses and Max Power as they are." } },
-  { id: "nwc", ns: NWC, family: "NES / Famicom", year: 1990, name: "Nintendo World Cup / Soccer Hen", plat: "NES / Famicom", regions: ["jp", "us", "eu"], logo: "nwc_us", logos: { jp: "nwc_jp" }, main: "us",
-    len: 5, shape: /^\d{4,5}$/, form: "five digits (four in Japan)",
-    intro: "A password is the match plus, outside Japan, your team. The same passwords work on every US and European revision.",
-    // Japan's passwords are four digits, the others five: the length tells them apart
-    check(c, v) {
-      if (c.length === 4) { const d = NWC.decodeJP(c); return d && { type: "stage", fields: { match: d.match, jp: true }, group: "jp" + d.match, order: d.match, title: d.match === 12 ? "The final" : "Match " + d.match, detail: "Japanese cart." }; }
-      const d = NWC.decode(c);
-      if (!d) return null;
-      return { type: "stage", fields: d, group: "m" + d.match + "t" + d.team, order: d.match * 100 + d.team, title: `${d.match === 12 ? "The final" : "Match " + d.match} as ${NWC.TEAMS[d.team]}`,
-        detail: (d.canonical !== c ? `The game shows this one as ${d.canonical}. ` : "") + "You can still pick another team on the next screen." };
-    },
-    why: c => c.length === 4 ? "Not one of the twelve Japanese passwords." : c.length === 5 ? "The first three digits aren't one of the twelve match codes: the game would just start at match 1." : "",
-    notes: { Passwords: "The first digits pick the match from a fixed list of twelve. Outside Japan the last two digits are the team, 00 to 12." } },
   { id: "hockey", ns: HKY, family: "NES / Famicom", year: 1992, name: "Ike Ike! Nekketsu Hockey-bu", plat: "Famicom", regions: ["jp"], logo: "hockey_jp", main: "jp",
     len: 4, shape: /^\d{4}$/, form: "four digits",
     intro: "The scenario menu takes a four-digit password: one for each of the ten games, one for the sound test and one for a harder scenario.",
