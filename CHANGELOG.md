@@ -3,6 +3,8 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- The password forms are redrawn: country flags for the teams of the three soccer games, tiles to tap instead of
+  drop-down lists, and sliders with a box for the exact number for stats, levels and points.
 - The page now lists only the nine games with a password system. The six without (Renegade, Koushinkyoku,
   Downtown Special, Super Dodge Ball, Kin Medal, Kunio no Oden) are gone from it, and their notes and code lists
   from `docs/` (Kin Medal's notes stay in the Game Boy notes).

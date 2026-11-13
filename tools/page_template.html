@@ -139,7 +139,7 @@ button { cursor: pointer; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 700; min-width: 0; }
 .field.grow { flex: 1 1 140px; }
-select, input[type=text], input[type=search] { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); max-width: 100%; min-width: 0; }
+select, input[type=text], input[type=search], input[type=number] { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); max-width: 100%; min-width: 0; }
 select { padding-right: 4px; }
 .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; border: 0; }
 .checks legend, .group-label { font-size: 14px; color: var(--muted); font-weight: 700; padding: 0; margin-bottom: 4px; }
@@ -190,6 +190,32 @@ input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 .slot img[hidden] + .field { margin-left: 56px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
 @media (max-width: 600px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick label { cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 700; }
+.pick label:hover { border-color: var(--muted); }
+.pick label:has(input:checked) { background: var(--pink-soft); color: var(--pink); border-color: var(--pink); }
+.pick label:has(input:focus-visible) { outline: 3px solid var(--fuse); outline-offset: 1px; }
+.pick:disabled { opacity: .45; } .pick:disabled label { cursor: default; }
+.teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.teams legend, .pips legend { font-size: 14px; color: var(--muted); font-weight: 700; padding: 0; margin-bottom: 4px; }
+.teams label { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: 15px; }
+.fi.flag { flex: none; font-size: 20px; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
+.fi.fi-su { background: #cd0000; } .fi.fi-su::after { content: "\2605"; position: absolute; left: .12em; top: 0; font-size: .45em; line-height: 1.3; color: #ffd900; }
+.leagues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.box { display: grid; gap: 8px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.box h4 { margin: 0; font-size: 14px; color: var(--fuse); letter-spacing: .04em; text-transform: uppercase; }
+.trow { display: flex; align-items: center; gap: 8px; min-width: 0; } .trow .nm { flex: 1; font-weight: 700; }
+.pips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; border: 0; }
+.pips label { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--panel); font-family: var(--mono), monospace; }
+.pips.big { gap: 6px; } .pips.big label { width: 40px; height: 40px; }
+.teams.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.pick label:has(input[type=checkbox]:checked)::after { content: "\2713"; margin-left: auto; }
+.box .pick label, .box select, .box input[type=text], .box input[type=number] { background: var(--panel); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 22px; }
+.stat { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 700; font-size: 15px; }
+.stat .nm { flex: 0 0 96px; }
+.stat input[type=range] { flex: 1; min-width: 0; accent-color: var(--pink); }
+.stat input[type=number] { flex: none; width: 60px; padding: 6px 4px; text-align: center; font-family: var(--mono), monospace; }
 /* a password drawn as a plate in the console's style */
 h3.pw .usecode, .tile .usecode { background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-ink); border-radius: 6px; padding: .06em .4em; }
 h3.pw .usecode:hover, .tile .usecode:hover { color: var(--plate-ink); box-shadow: 0 0 0 2px var(--acc); }
@@ -306,7 +332,7 @@ try { const t = JSON.parse(localStorage.getItem("kunio") || "{}").theme; if (t) 
     <p class="hint legend" id="legend"></p>
   </details>
   <p class="hint">Fan research. Kunio-kun and River City are trademarks of their owners; this site is not affiliated with them.</p>
-  <footer><a href="https://github.com/maxxthunder/kunio"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/kunio</a><a href="https://github.com/maxxthunder/kunio/blob/main/CHANGELOG.md">v0.3.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/kuniokun"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/kuniokun</a><a href="https://github.com/maxxthunder/kuniokun/blob/main/CHANGELOG.md">v0.3.0</a></footer>
 </main>
 <dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt=""><figcaption id="shot_cap"></figcaption></figure>
   <button type="button" id="shot_close" aria-label="Close">✕</button></dialog>
@@ -695,7 +721,7 @@ function runCheck(quiet, msg) {
     out.textContent = k.verdict || `✓ ${k.title}`;
     $("detail").textContent = [k.detail, where].filter(Boolean).join(" ");
     if (k.warn && k.warn.length) { warn.hidden = false; warn.innerHTML = k.warn.map(w => `<li>The in-game editor can't make this: ${esc(w)}.</li>`).join(""); }
-    if (!quiet && GEN_LOAD[g.id]) GEN_LOAD[g.id](code, k);
+    if (!quiet && GEN_LOAD[g.id]) { GEN_LOAD[g.id](code, k); syncNums(); }
   } else if (k && k.bad) {
     out.className = "verdict bad";
     out.textContent = `✗ Rejected by the retail game`;
@@ -717,25 +743,41 @@ const lbl = (label, icon) => icon ? `<span class="lbl">${icon}${esc(label)}</spa
 const sel = (id, label, opts, value, icon) => `<label class="field grow">${lbl(label, icon)}<select id="${id}">${opts.map(([v, t]) =>
   `<option value="${esc(v)}"${String(v) === String(value) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 const range = (a, b, f = String) => Array.from({ length: b - a + 1 }, (_, i) => [a + i, f(a + i)]);
-const box = (id, label, icon) => `<label class="checks" style="display:flex"><input type="checkbox" id="${id}"> ${lbl(label, icon)}</label>`;
 const gen = html => { $("gen").innerHTML = html; };
-const val = id => +$(id).value;
+// a control's number, and setting it: a set of radio tiles is a fieldset holding the checked one
+const val = id => { const e = $(id); return +(e.tagName === "FIELDSET" ? e.querySelector("input:checked").value : e.value); };
+const setv = (id, v) => { const e = $(id); if (e.tagName === "FIELDSET") rset(id, v); else e.value = v; };
+// a number is a slider with a box beside it for typing the exact value; the slider (which keeps to its range) is the one read
+const syncNums = () => { for (const n of $("gen").querySelectorAll(".nv")) n.value = n.previousElementSibling.value; };
+$("gen").addEventListener("input", e => { const t = e.target;
+  if (t.type === "range") t.nextElementSibling.value = t.value;
+  else if (t.classList.contains("nv")) t.previousElementSibling.value = t.value === "" ? t.min : t.value; });
+$("gen").addEventListener("change", e => { if (e.target.classList.contains("nv")) syncNums(); });
 
+// a team's flag, and a set of radio buttons drawn as tiles (the teams) or small squares (wins): rval reads one, rset sets it
+const TEAM_FLAG = { "U.S.A.": "us", Holland: "nl", Japan: "jp", France: "fr", Cameroon: "cm", Russia: "ru", "U.S.S.R.": "su", Mexico: "mx", England: "gb-eng",
+  Spain: "es", Brazil: "br", "W. Germany": "de", Germany: "de", Argentina: "ar", Italy: "it", Korea: "kr", Mongolia: "mn", Thailand: "th", Guinea: "gn", Senegal: "sn" };
+const tflag = t => `<span class="fi fi-${TEAM_FLAG[t]} flag" aria-hidden="true"></span>`;
+const radios = (name, cls, label, opts, value, legend) => `<fieldset class="pick ${cls}" id="${name}"${legend ? "" : ` aria-label="${esc(label)}"`}>${legend ? `<legend>${esc(label)}</legend>` : ""}${
+  opts.map(([v, h]) => `<label><input type="radio" name="${name}" value="${v}"${String(v) === String(value) ? " checked" : ""}>${h}</label>`).join("")}</fieldset>`;
+const teams = T => radios("t", "teams", "Team", T.map((t, i) => [i, tflag(t) + esc(t)]), 0, true);
+const rval = name => +document.querySelector(`input[name="${name}"]:checked`).value;
+const rset = (name, v) => { const x = document.querySelector(`input[name="${name}"][value="${v}"]`); if (x) x.checked = true; };
 // a game with no entry gets just the code box
-const num = (id, label, min, max, value) => `<label class="field grow">${esc(label)}<select id="${id}">${range(min, max).map(([v]) =>
-  `<option value="${v}"${v === value ? " selected" : ""}>${v}</option>`).join("")}</select></label>`;
+const num = (id, label, min, max, value) => `<label class="stat"><span class="nm">${esc(label)}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${value}"><input type="number" class="nv" min="${min}" max="${max}" value="${value}" aria-label="${esc(label)}"></label>`;
+const boxed = (title, html) => `<div class="box"><h4>${esc(title)}</h4>${html}</div>`;
+// tick tiles: the inputs' values are the names' indexes (a name left empty has no tile)
+const checks = (id, label, names) => `<fieldset class="pick teams" id="${id}"><legend>${esc(label)}</legend>${names.map((t, i) => t ? `<label><input type="checkbox" value="${i}">${esc(t)}</label>` : "").join("")}</fieldset>`;
 const GEN = {
   rcr() {
     const S = RCR.START, ids = RCR.STATS, names = ["Punch", "Kick", "Weapon", "Throwing", "Agility", "Defense", "Strength", "Will Power"];
     const items = Array.from({ length: 256 }, (_, i) => [i, RCR.item(i)]);
-    gen(`<div class="grid4">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}</div>
-      <div class="grid4">${num("stamina", "Stamina", 0, 127, S.stamina)}${num("maxPower", "Max Power", 0, 127, S.maxPower)}
-        <label class="field grow">Money (up to $999.99)<input type="text" id="money" inputmode="decimal" value="20.00"></label>
+    gen(`${boxed("Stats", `<div class="stats">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}${num("stamina", "Stamina", 0, 127, S.stamina)}${num("maxPower", "Max Power", 0, 127, S.maxPower)}</div>`)}
+      <div class="row"><label class="field grow">Money (up to $999.99)<input type="text" id="money" inputmode="decimal" value="20.00"></label>
         ${sel("key", "Key (64 spellings)", range(0, 63, k => k + (k > 31 ? " (never shown by the game)" : "")), 0)}</div>
-      <fieldset class="checks" id="skills"><legend>Techniques</legend>${RCR.SKILLS.map((t, i) => `<label><input type="checkbox" value="${i}">${esc(t)}</label>`).join("")}</fieldset>
-      <div class="group-label">Belongings (# = a book already read)</div>
-      <div class="grid4" id="slots">${range(1, 8).map(([n]) => `<div class="slot"><img id="ip${n}" alt="" hidden>${sel("it" + n, "Slot " + n, items, 0)}</div>`).join("")}</div>
-      <fieldset class="checks" id="flags"><legend>Beaten or met (player 1's password only)</legend>${RCR.FLAGS.map((t, i) => t ? `<label><input type="checkbox" value="${i}">${esc(t)}</label>` : "").join("")}</fieldset>`);
+      ${checks("skills", "Techniques", RCR.SKILLS)}
+      ${boxed("Belongings", `<p class="hint"># = a book already read</p><div class="grid4" id="slots">${range(1, 8).map(([n]) => `<div class="slot"><img id="ip${n}" alt="" hidden>${sel("it" + n, "Slot " + n, items, 0)}</div>`).join("")}</div>`)}
+      ${checks("flags", "Beaten or met (player 1's password only)", RCR.FLAGS)}`);
     const bits = id => [...$(id).querySelectorAll("input")].reduce((m, x) => m | (x.checked ? 1 << +x.value : 0), 0);
     const state = () => {
       const s = { stamina: val("stamina"), maxPower: val("maxPower"), skills: bits("skills"), flags: bits("flags"),
@@ -765,9 +807,8 @@ const GEN = {
   },
   dnm() {
     const S = DNM.START, ids = DNM.STATS, names = ["Punch", "Kick", "Weapon", "Throwing", "Agility", "Defense", "Strength", "Will Power"];
-    gen(`<div class="grid4">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}</div>
-      <div class="grid4">${num("stamina", "Stamina", 0, 127, S.stamina)}
-        <label class="field grow">Money (yen, up to 99999)<input type="text" id="money" inputmode="numeric" value="200"></label>
+    gen(`${boxed("Stats", `<div class="stats">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}${num("stamina", "Stamina", 0, 127, S.stamina)}</div>`)}
+      <div class="row"><label class="field grow">Money (yen, up to 99999)<input type="text" id="money" inputmode="numeric" value="200"></label>
         ${sel("key", "Key (64 spellings)", range(0, 63), 0)}</div>
       <p class="hint" id="trick"></p>`);
     const state = () => { const s = { stamina: val("stamina"), money: Math.min(99999, Math.max(0, parseInt($("money").value, 10) || 0)) };
@@ -790,44 +831,48 @@ const GEN = {
   },
   nwc() {
     const jp = () => vlow() === "jp";
-    gen(`<div class="row">${sel("m", "Match", range(1, 12, m => m === 12 ? "12 (final)" : m), 1)}${sel("t", "Team", NWC.TEAMS.map((t, i) => [i, t]), 0)}</div>`);
-    const f = () => { $("t").disabled = jp(); setCode(jp() ? NWC.encodeJP(val("m")) : NWC.encode(val("m"), val("t"))); };
+    gen(`<div class="row">${sel("m", "Match", range(1, 12, m => m === 12 ? "12 (final)" : m), 1)}</div>${teams(NWC.TEAMS)}`);
+    const f = () => { $("t").disabled = jp(); setCode(jp() ? NWC.encodeJP(val("m")) : NWC.encode(val("m"), rval("t"))); };
     $("gen").onchange = f;
     GEN.nwc.onver = f;
-    GEN.nwc.fill = d => { $("m").value = d.match; if (!d.jp) $("t").value = d.team; };
+    GEN.nwc.fill = d => { $("m").value = d.match; if (!d.jp) rset("t", d.team); };
     f();
   },
   hockey() {
-    gen(`<div class="row">${sel("m", "Start at", [...HKY.TEAMS.map((t, i) => [i + 1, `Game ${i + 1}: ${t}`]), [HKY.SOUND, "Sound test"], [HKY.HARD, "Hard scenario"]], 1)}</div>`);
+    gen(radios("m", "teams wide", "Start at", [...HKY.TEAMS.map((t, i) => [i + 1, esc(`Game ${i + 1}: ${t}`)]), [HKY.SOUND, "Sound test"], [HKY.HARD, "Hard scenario"]], 1, true));
     const f = () => setCode(HKY.encode(val("m")));
     $("gen").onchange = f;
-    GEN.hockey.fill = d => { $("m").value = d.row; };
+    GEN.hockey.fill = d => setv("m", d.row);
     f();
   },
   league() {
-    const row = k => `<div class="grid4"><span class="field grow">${LG.LEAGUES[k]}</span>${LG.SCREEN.slice(k * 3, k * 3 + 3).map(i => sel("w" + i, LG.TEAMS[i] + " (wins)", range(0, 3), 0)).join("")}</div>`;
-    gen(`${[0, 1, 2, 3].map(row).join("")}
-      <div class="grid4">${num("pts", "Points", 0, 255, 0)}${sel("key", "Key (4 spellings)", range(0, 3), 0)}</div>
+    const row = k => `<div class="box"><h4>${LG.LEAGUES[k]}</h4>${LG.SCREEN.slice(k * 3, k * 3 + 3).map(i =>
+      `<div class="trow">${tflag(LG.TEAMS[i])}<span class="nm">${LG.TEAMS[i]}</span>${radios("w" + i, "pips", LG.TEAMS[i] + " wins", range(0, 3), 0)}</div>`).join("")}</div>`;
+    gen(`<div class="group-label">Wins against each team</div><div class="leagues">${[0, 1, 2, 3].map(row).join("")}</div>
+      ${boxed("Points", num("pts", "Points", 0, 255, 0))}
+      <div class="row">${sel("key", "Key (4 spellings)", range(0, 3), 0)}</div>
       <p class="hint" id="cup"></p>`);
     const hint = () => {
-      const wins = LG.TEAMS.map((_, i) => val("w" + i)), n = wins.reduce((a, b) => a + b, 0), p = val("pts");
+      const wins = LG.TEAMS.map((_, i) => rval("w" + i)), n = wins.reduce((a, b) => a + b, 0), p = val("pts");
       $("cup").textContent = `${n} wins. ` + (p >= 70 && n >= 36 ? "Goes straight to the Technos Japan Cup." : p >= 70 && n >= 16 ? "Brings up the offer to enter the Technos Japan Cup."
         : "The cup needs 70 points and 16 wins (36 wins to go straight in).");
       return { wins, points: p };
     };
     const f = () => setCode(LG.show(LG.encode(hint(), val("key"))));
     $("gen").onchange = f;
-    GEN.league.fill = d => { d.wins.forEach((w, i) => { $("w" + i).value = w; }); $("pts").value = d.points; $("key").value = d.key; hint(); };
+    GEN.league.fill = d => { d.wins.forEach((w, i) => rset("w" + i, w)); $("pts").value = d.points; $("key").value = d.key; hint(); };
     f();
   },
   kakutou() {
-    gen(`<div class="grid4"><label class="field grow">Name (up to 5 kana)<input type="text" id="kname" maxlength="5" value="くにお"></label>
-        ${sel("blood", "Blood type", KKD.BLOOD.map((b, i) => [i, b]), 0)}${sel("style", "Style", KKD.STYLES.map((b, i) => [i, b]), 0)}${num("level", "Level", 1, 32, 1)}</div>
-      <div class="grid4">${num("month", "Birth month", 0, 15, 1)}${num("day", "Birth day", 0, 31, 1)}${sel("key", "Key (14 of the 56 spellings)", range(0, 13), 0)}
+    gen(`<div class="row"><label class="field grow">Name (up to 5 kana)<input type="text" id="kname" maxlength="5" value="くにお"></label>
         ${sel("cast", "Fill in one of the cast", [[-1, "-"], ...KKD.CAST.map((c, i) => [i, c[0] + (i > 15 ? " (boss)" : "")])], -1)}</div>
+      ${radios("blood", "teams", "Blood type", KKD.BLOOD.map((b, i) => [i, esc(b)]), 0, true)}
+      ${radios("style", "teams", "Style", KKD.STYLES.map((b, i) => [i, esc(b)]), 0, true)}
+      ${boxed("Level and birthday", `<div class="stats">${num("level", "Level", 1, 32, 1)}${num("month", "Birth month", 0, 15, 1)}${num("day", "Birth day", 0, 31, 1)}</div>`)}
+      <div class="row">${sel("key", "Key (14 of the 56 spellings)", range(0, 13), 0)}</div>
       <p class="hint" id="khint"></p>`);
     // a cast member's own name, blood type, birthday and style: what a partner password needs
-    $("cast").oninput = () => { const i = val("cast"); if (i >= 0) { const d = KKD.castFields(i, val("level")); $("kname").value = KKD.CAST[i][0]; for (const k of ["blood", "style", "month", "day"]) $(k).value = d[k]; } };
+    $("cast").oninput = () => { const i = val("cast"); if (i >= 0) { const d = KKD.castFields(i, val("level")); $("kname").value = KKD.CAST[i][0]; for (const k of ["blood", "style", "month", "day"]) setv(k, d[k]); syncNums(); } };
     const f = () => {
       const t = KKD.nameTiles($("kname").value.trim()).slice(0, 5), bad = !t.every(KKD.nameOk);
       const ci = KKD.CAST.findIndex(c => c[0] === $("kname").value.trim());
@@ -836,14 +881,14 @@ const GEN = {
       if (!bad) setCode(KKD.encode({ blood: val("blood"), name: t, level: val("level"), month: val("month"), day: val("day"), style: val("style") }, val("key")));
     };
     $("gen").onchange = f; $("kname").oninput = f;
-    GEN.kakutou.fill = d => { $("kname").value = KKD.nameText(d.name); for (const k of ["blood", "style", "level", "month", "day", "key"]) $(k).value = d[k]; };
+    GEN.kakutou.fill = d => { $("kname").value = KKD.nameText(d.name); for (const k of ["blood", "style", "level", "month", "day", "key"]) setv(k, d[k]); };
     f();
   },
   basket() {
-    const box = (p, i) => `<label class="field"><input type="checkbox" id="${p}${i}"> ${BSK.STAGES[i]}</label>`;
-    gen(`<div class="row"><span class="field grow">Away wins</span>${BSK.STAGES.map((_, i) => box("a", i)).join("")}</div>
-      <div class="row"><span class="field grow">Home wins</span>${BSK.STAGES.map((_, i) => box("h", i)).join("")}</div>
-      <div class="grid4">${sel("players", "Players", [[1, "1"], [2, "2"]], 1)}${sel("value", "Prize list", range(0, 15, v => v < 4 ? v : v + " (not used by the game)"), 3)}</div>
+    const wins = (p, label) => `<fieldset class="pick teams"><legend>${label}</legend>${BSK.STAGES.map((t, i) => `<label><input type="checkbox" id="${p}${i}">${esc(t)}</label>`).join("")}</fieldset>`;
+    gen(`${wins("a", "Away wins")}${wins("h", "Home wins")}
+      ${radios("players", "teams", "Players", [[1, "1 player"], [2, "2 players"]], 1, true)}
+      <div class="row">${sel("value", "Prize list", range(0, 15, v => v < 4 ? v : v + " (not used by the game)"), 3)}</div>
       <p class="hint" id="bhint"></p>`);
     const mask = p => BSK.STAGES.reduce((m, _, i) => m | ($(p + i).checked ? 1 << i : 0), 0);
     const f = () => {
@@ -852,21 +897,21 @@ const GEN = {
       setCode(c);
     };
     $("gen").onchange = f;
-    GEN.basket.fill = d => { BSK.STAGES.forEach((_, i) => { $("a" + i).checked = !!(d.first >> i & 1); $("h" + i).checked = !!(d.second >> i & 1); }); $("players").value = d.players; $("value").value = d.value; $("bhint").textContent = ""; };
+    GEN.basket.fill = d => { BSK.STAGES.forEach((_, i) => { $("a" + i).checked = !!(d.first >> i & 1); $("h" + i).checked = !!(d.second >> i & 1); }); setv("players", d.players); $("value").value = d.value; $("bhint").textContent = ""; };
     f();
   },
   gbsoccer() {
-    gen(`<div class="row">${sel("m", "Match", range(2, 12, m => m === 12 ? "12 (final)" : m === 11 ? "11 (semifinal)" : m), 2)}${sel("t", "Team", GBS.TEAMS.map((t, i) => [i, t]), 0)}</div>`);
-    const f = () => setCode(GBS.encode(val("m"), val("t")));
+    gen(`<div class="row">${sel("m", "Match", range(2, 12, m => m === 12 ? "12 (final)" : m === 11 ? "11 (semifinal)" : m), 2)}</div>${teams(GBS.TEAMS)}`);
+    const f = () => setCode(GBS.encode(val("m"), rval("t")));
     $("gen").onchange = f;
-    GEN.gbsoccer.fill = d => { $("m").value = d.match; $("t").value = d.team; };
+    GEN.gbsoccer.fill = d => { $("m").value = d.match; rset("t", d.team); };
     f();
   },
   banka() {
-    gen(`<div class="row">${sel("sc", "Scene", range(0, 62, s => s).filter(x => ![49, 50, 51].includes(Array.isArray(x) ? x[0] : x)), 2)}${sel("ez", "Difficulty", [[0, "NORMAL"], [1, "EASY"]], 0)}</div>`);
+    gen(`${radios("sc", "pips big", "Scene", range(0, 62).filter(([x]) => ![49, 50, 51].includes(x)), 2, true)}${radios("ez", "teams", "Difficulty", [[0, "NORMAL"], [1, "EASY"]], 0, true)}`);
     const f = () => setCode(BNK.encode(val("sc"), val("ez") === 1));
     $("gen").onchange = f;
-    GEN.banka.fill = d => { $("sc").value = d.scene; $("ez").value = d.easy ? 1 : 0; };
+    GEN.banka.fill = d => { setv("sc", d.scene); setv("ez", d.easy ? 1 : 0); };
     f();
   },
 };
