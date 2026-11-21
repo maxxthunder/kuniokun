@@ -3,6 +3,9 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- River City Ransom: what each technique does, from the code and seen in play, and the technique pictures redone
+  from those frames (only Stone Hands' was right before). Game Boy soccer: each team's country picture from the match
+  screen. Match numbers, keys and Street Basket's prize list are tiles too.
 - Pictures from the games on the password forms: the bosses and six poses for the techniques in River City Ransom,
   the eighteen fighters in Kakutou Densetsu, the seven stage pictures in Street Basket, a player in each team's kit
   in Nintendo World Cup, and the chosen scene in Banka. `tools/emu/sprshot.lua` and `tools/emu/sprcut.py` cut a

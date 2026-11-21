@@ -144,6 +144,19 @@ the six books, items 48-53. Checked in the code: reading book 48 + n ORs entry n
 into `$04DF` (`$BF4B`, bank 5), and `$BF6E` clears the same bit again when a book that has been read leaves the
 belongings. No screen lists the techniques.
 
+★ What each one does, from the code and seen in play (random pad with all six set, Stamina kept full; the frames are
+`img/rcr/techniques.png`, in the order of the bits):
+
+- **Stone Hands** and **Dragon Feet**: when a player starts a punch (action `$1A`) or a kick (`$1C`), `$D17C` (fixed
+  bank) turns it into `$27` or `$28` with the bit set: the punch flurry (poses 33-35) and the spinning kick (36-38).
+- **Grand Slam**: the same table turns a weapon swing (`$22`, `$23`) into `$29` or `$2A`, the swing all the way round
+  (poses 41-42 with a bat, 44-45 with a can).
+- **Acro Circus**: a player in the air gets pose 56 + 0-3 from the frame counter (`$A928`, bank 13): the flip.
+  `$8A0D` (bank 8) also gives actions 4-6 their hit only with this bit, and jumping punches and kicks hit harder.
+- **Javelin Man**: a body a player throws (object state 9) is drawn straight, pose 20 or 62 (`$A94D`, table `$A981`),
+  and hits harder (`$8A49`, bank 8).
+- **Fatal Steps**: `$D2D2` lets a player stomp an enemy lying down (action `$11` or `$12`): pose 55.
+
 ### The debug password (Known)
 
 ```

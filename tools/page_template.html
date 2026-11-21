@@ -137,6 +137,7 @@ button { cursor: pointer; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
 .panel > h3 { font: 400 17px var(--display); letter-spacing: .02em; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.field:has(#money) { flex: 0 1 280px; }
 .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 700; min-width: 0; }
 .field.grow { flex: 1 1 140px; }
 select, input[type=text], input[type=search], input[type=number] { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); max-width: 100%; min-width: 0; }
@@ -212,9 +213,10 @@ input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 .pick label:has(input[type=checkbox]:checked)::after { content: "\2713"; margin-left: auto; }
 .box .pick label, .box select, .box input[type=text], .box input[type=number] { background: var(--panel); }
 .scpic { width: 256px; max-width: 100%; aspect-ratio: 128 / 112; border: 1px solid var(--line); border-radius: 8px; background: #000 url(docs/img/banka/scenes.png) 0 0 / 1000% 600% no-repeat; }
+.scpic.gbpic { aspect-ratio: 128 / 80; margin-top: 10px; background: #000 url(docs/img/gbsoccer/countries.png) 0 0 / 1300% 100% no-repeat; image-rendering: pixelated; }
 .spr { flex: none; image-rendering: pixelated; background-repeat: no-repeat; border-radius: 4px; }
 .spr.rb { width: 24px; height: 34px; background-image: url(docs/img/rcr/bosses.png); }
-.spr.rt { width: 34px; height: 34px; background-image: url(docs/img/rcr/techniques.png); }
+.spr.rt { width: 32px; height: 48px; background-image: url(docs/img/rcr/techniques.png); }
 .spr.nw { width: 20px; height: 32px; background-image: url(docs/img/nwc/teams.png); }
 .spr.bk { width: 32px; height: 32px; background-image: url(docs/img/basket/stages.png); }
 .spr.kk { width: 40px; height: 44px; background-image: url(docs/img/kakutou/cast.png); }
@@ -783,8 +785,9 @@ const GEN = {
     const items = Array.from({ length: 256 }, (_, i) => [i, RCR.item(i)]);
     gen(`${boxed("Stats", `<div class="stats">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}${num("stamina", "Stamina", 0, 127, S.stamina)}${num("maxPower", "Max Power", 0, 127, S.maxPower)}</div>`)}
       <div class="row"><label class="field grow">Money (up to $999.99)<input type="text" id="money" inputmode="decimal" value="20.00"></label>
-        ${sel("key", "Key (64 spellings)", range(0, 63, k => k + (k > 31 ? " (never shown by the game)" : "")), 0)}</div>
-      ${checks("skills", "Techniques", RCR.SKILLS, i => spr("rt", i, 34))}
+        </div>
+      ${radios("key", "pips", "Key (64 spellings; 32-63 are never shown by the game)", range(0, 63), 0, true)}
+      ${checks("skills", "Techniques", RCR.SKILLS, i => spr("rt", i, 32))}
       ${boxed("Belongings", `<p class="hint"># = a book already read</p><div class="grid4" id="slots">${range(1, 8).map(([n]) => `<div class="slot"><img id="ip${n}" alt="" hidden>${sel("it" + n, "Slot " + n, items, 0)}</div>`).join("")}</div>`)}
       ${checks("flags", "Beaten or met (player 1's password only)", RCR.FLAGS, i => spr("rb", i, 24))}`);
     const bits = id => [...$(id).querySelectorAll("input")].reduce((m, x) => m | (x.checked ? 1 << +x.value : 0), 0);
@@ -805,7 +808,7 @@ const GEN = {
     $("gen").onchange = f;
     GEN.rcr.fill = d => {
       for (const id of ids) $("s_" + id).value = d[id];
-      $("stamina").value = d.stamina; $("maxPower").value = d.maxPower; $("key").value = d.key;
+      $("stamina").value = d.stamina; $("maxPower").value = d.maxPower; setv("key", d.key);
       $("money").value = RCR.dollars(d.money).toFixed(2);
       for (const x of $("skills").querySelectorAll("input")) x.checked = !!(d.skills >> +x.value & 1);
       for (const x of $("flags").querySelectorAll("input")) x.checked = !!(d.flags >> +x.value & 1);
@@ -818,7 +821,8 @@ const GEN = {
     const S = DNM.START, ids = DNM.STATS, names = ["Punch", "Kick", "Weapon", "Throwing", "Agility", "Defense", "Strength", "Will Power"];
     gen(`${boxed("Stats", `<div class="stats">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}${num("stamina", "Stamina", 0, 127, S.stamina)}</div>`)}
       <div class="row"><label class="field grow">Money (yen, up to 99999)<input type="text" id="money" inputmode="numeric" value="200"></label>
-        ${sel("key", "Key (64 spellings)", range(0, 63), 0)}</div>
+</div>
+      ${radios("key", "pips", "Key (64 spellings)", range(0, 63), 0, true)}
       <p class="hint" id="trick"></p>`);
     const state = () => { const s = { stamina: val("stamina"), money: Math.min(99999, Math.max(0, parseInt($("money").value, 10) || 0)) };
       for (const id of ids) s[id] = val("s_" + id); return s; };
@@ -834,17 +838,17 @@ const GEN = {
     $("gen").onchange = f;
     GEN.dnm.fill = d => {
       for (const id of ids) $("s_" + id).value = d[id];
-      $("stamina").value = d.stamina; $("key").value = d.key; $("money").value = DNM.yen(d.money);
+      $("stamina").value = d.stamina; setv("key", d.key); $("money").value = DNM.yen(d.money);
     };
     f();
   },
   nwc() {
     const jp = () => vlow() === "jp";
-    gen(`<div class="row">${sel("m", "Match", range(1, 12, m => m === 12 ? "12 (final)" : m), 1)}</div>${teams(NWC.TEAMS, i => spr("nw", i, 20))}`);
+    gen(`${radios("m", "pips big", "Match (12 is the final)", range(1, 12), 1, true)}${teams(NWC.TEAMS, i => spr("nw", i, 20))}`);
     const f = () => { $("t").disabled = jp(); setCode(jp() ? NWC.encodeJP(val("m")) : NWC.encode(val("m"), rval("t"))); };
     $("gen").onchange = f;
     GEN.nwc.onver = f;
-    GEN.nwc.fill = d => { $("m").value = d.match; if (!d.jp) rset("t", d.team); };
+    GEN.nwc.fill = d => { setv("m", d.match); if (!d.jp) rset("t", d.team); };
     f();
   },
   league() {
@@ -852,7 +856,7 @@ const GEN = {
       `<div class="trow">${tflag(LG.TEAMS[i])}<span class="nm">${LG.TEAMS[i]}</span>${radios("w" + i, "pips", LG.TEAMS[i] + " wins", range(0, 3), 0)}</div>`).join("")}</div>`;
     gen(`<div class="group-label">Wins against each team</div><div class="leagues">${[0, 1, 2, 3].map(row).join("")}</div>
       ${boxed("Points", num("pts", "Points", 0, 255, 0))}
-      <div class="row">${sel("key", "Key (4 spellings)", range(0, 3), 0)}</div>
+      ${radios("key", "pips big", "Key (4 spellings)", range(0, 3), 0, true)}
       <p class="hint" id="cup"></p>`);
     const hint = () => {
       const wins = LG.TEAMS.map((_, i) => rval("w" + i)), n = wins.reduce((a, b) => a + b, 0), p = val("pts");
@@ -862,7 +866,7 @@ const GEN = {
     };
     const f = () => setCode(LG.show(LG.encode(hint(), val("key"))));
     $("gen").onchange = f;
-    GEN.league.fill = d => { d.wins.forEach((w, i) => rset("w" + i, w)); $("pts").value = d.points; $("key").value = d.key; hint(); };
+    GEN.league.fill = d => { d.wins.forEach((w, i) => rset("w" + i, w)); $("pts").value = d.points; setv("key", d.key); hint(); };
     f();
   },
   kakutou() {
@@ -871,7 +875,7 @@ const GEN = {
       ${radios("blood", "teams", "Blood type", KKD.BLOOD.map((b, i) => [i, esc(b)]), 0, true)}
       ${radios("style", "teams", "Style", KKD.STYLES.map((b, i) => [i, esc(b)]), 0, true)}
       ${boxed("Level and birthday", `<div class="stats">${num("level", "Level", 1, 32, 1)}${num("month", "Birth month", 0, 15, 1)}${num("day", "Birth day", 0, 31, 1)}</div>`)}
-      <div class="row">${sel("key", "Key (14 of the 56 spellings)", range(0, 13), 0)}</div>
+      ${radios("key", "pips big", "Key (14 of the 56 spellings)", range(0, 13), 0, true)}
       <p class="hint" id="khint"></p>`);
     // a cast member's own name, blood type, birthday and style: what a partner password needs
     $("cast").oninput = () => { const i = val("cast"); if (i >= 0) { const d = KKD.castFields(i, val("level")); $("kname").value = KKD.CAST[i][0]; for (const k of ["blood", "style", "month", "day"]) setv(k, d[k]); syncNums(); } };
@@ -891,7 +895,7 @@ const GEN = {
     const wins = (p, label) => `<fieldset class="pick teams"><legend>${label}</legend>${BSK.STAGES.map((t, i) => `<label><input type="checkbox" id="${p}${i}">${spr("bk", i, 32)}${esc(t)}</label>`).join("")}</fieldset>`;
     gen(`${wins("a", "Away wins")}${wins("h", "Home wins")}
       ${radios("players", "teams", "Players", [[1, "1 player"], [2, "2 players"]], 1, true)}
-      <div class="row">${sel("value", "Prize list", range(0, 15, v => v < 4 ? v : v + " (not used by the game)"), 3)}</div>
+      ${radios("value", "pips big", "Prize list (4-15 are not used by the game)", range(0, 15), 3, true)}
       <p class="hint" id="bhint"></p>`);
     const mask = p => BSK.STAGES.reduce((m, _, i) => m | ($(p + i).checked ? 1 << i : 0), 0);
     const f = () => {
@@ -900,14 +904,16 @@ const GEN = {
       setCode(c);
     };
     $("gen").onchange = f;
-    GEN.basket.fill = d => { BSK.STAGES.forEach((_, i) => { $("a" + i).checked = !!(d.first >> i & 1); $("h" + i).checked = !!(d.second >> i & 1); }); setv("players", d.players); $("value").value = d.value; $("bhint").textContent = ""; };
+    GEN.basket.fill = d => { BSK.STAGES.forEach((_, i) => { $("a" + i).checked = !!(d.first >> i & 1); $("h" + i).checked = !!(d.second >> i & 1); }); setv("players", d.players); setv("value", d.value); $("bhint").textContent = ""; };
     f();
   },
   gbsoccer() {
-    gen(`<div class="row">${sel("m", "Match", range(2, 12, m => m === 12 ? "12 (final)" : m === 11 ? "11 (semifinal)" : m), 2)}</div>${teams(GBS.TEAMS)}`);
-    const f = () => setCode(GBS.encode(val("m"), rval("t")));
+    gen(`${radios("m", "pips big", "Match (11 is the semifinal, 12 the final)", range(2, 12), 2, true)}<div class="scpic gbpic" id="gbpic" role="img"></div>${teams(GBS.TEAMS)}`);
+    // each team's country as the match screen shows it when you play them (docs/img/gbsoccer/countries.png, in team order)
+    const pic = () => { const t = rval("t"); $("gbpic").style.backgroundPosition = `${t * 100 / 12}% 0`; $("gbpic").setAttribute("aria-label", GBS.TEAMS[t]); };
+    const f = () => { pic(); setCode(GBS.encode(val("m"), rval("t"))); };
     $("gen").onchange = f;
-    GEN.gbsoccer.fill = d => { $("m").value = d.match; rset("t", d.team); };
+    GEN.gbsoccer.fill = d => { setv("m", d.match); rset("t", d.team); pic(); };
     f();
   },
   banka() {
