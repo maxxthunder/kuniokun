@@ -186,11 +186,6 @@ input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 [data-cased] h3.pw .usecode { display: inline-block; white-space: pre; text-align: left; }
 .field input[type=text] { width: 100%; }
 /* a belongings slot: the picture of the shop that sells the item (docs/img/rcr/shops/, 64 x 64 native) */
-.slot { display: flex; gap: 8px; align-items: end; min-width: 0; } .slot .field { flex: 1 1 0; }
-.slot img { width: 48px; height: 48px; flex: none; image-rendering: pixelated; border: 2px solid var(--line); border-radius: 6px; background: #000; }
-.slot img[hidden] + .field { margin-left: 56px; }
-.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
-@media (max-width: 600px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pick input { position: absolute; opacity: 0; pointer-events: none; }
 .pick label { cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 700; }
 .pick label:hover { border-color: var(--muted); }
@@ -216,6 +211,11 @@ input.code-in::placeholder { color: var(--hold); letter-spacing: .14em; }
 .scpic.gbpic { aspect-ratio: 128 / 80; margin-top: 10px; background: #000 url(docs/img/gbsoccer/countries.png) 0 0 / 1300% 100% no-repeat; image-rendering: pixelated; }
 .spr { flex: none; image-rendering: pixelated; background-repeat: no-repeat; border-radius: 4px; }
 .spr.rb { width: 24px; height: 34px; background-image: url(docs/img/rcr/bosses.png); }
+.spr.ri { width: 32px; height: 32px; background-image: url(docs/img/rcr/items.png); background-size: auto 32px; }
+.spc { display: contents; }
+.shopgrp { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: start; }
+.shopgrp img { width: 48px; height: 48px; image-rendering: pixelated; border: 2px solid var(--line); border-radius: 6px; background: #000; }
+.shopgrp h5 { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
 .spr.rt { width: 32px; height: 48px; background-image: url(docs/img/rcr/techniques.png); }
 .spr.nw { width: 20px; height: 32px; background-image: url(docs/img/nwc/teams.png); }
 .spr.bk { width: 32px; height: 32px; background-image: url(docs/img/basket/stages.png); }
@@ -372,7 +372,6 @@ const RCR_SHOPS = [[1, 5, "bakery", "Metro Bakery"], [6, 10, "cookies", "Kate's 
   [43, 47, "toys", "Toys Galore"], [48, 53, "books", "Grotto Book Store"], [54, 58, "magazines", "Waterfront Books"], [59, 63, "merlin", "Merlin's Mystery Shop"],
   [64, 67, "butcher", "Butcher Shop"], [68, 80, "mervs", "Merv's Burger Joint"], [81, 89, "chicken", "Hack's Chicken Shack"], [90, 94, "cafe", "Rise & Shine Cafe"],
   [95, 99, "romancow", "The Roman Cow"], [100, 104, "tea", "The Tea Bag"], [105, 118, "sushi", "Sushi Bar"], [119, 123, "maos", "Mao's Place"], [124, 125, "healthclub", "Pop's Health Club"]];
-const rcrShop = n => RCR_SHOPS.find(([a, b]) => (n & 127) >= a && (n & 127) <= b);
 const RCR_SHIN = "MShinTechnosJapan";
 const rcrMoney = m => "$" + RCR.dollars(m).toFixed(2);
 const rcrWhy = { length: "A password is 33 characters.", check: "The check value (the 32nd character) doesn't match the rest.",
@@ -782,13 +781,19 @@ const checks = (id, label, names, pic = () => "") => `<fieldset class="pick team
 const GEN = {
   rcr() {
     const S = RCR.START, ids = RCR.STATS, names = ["Punch", "Kick", "Weapon", "Throwing", "Agility", "Defense", "Strength", "Will Power"];
-    const items = Array.from({ length: 256 }, (_, i) => [i, RCR.item(i)]);
+    // belongings: eight slot tiles, and under them every item as a tile, by shop; the item tiles show and set the
+    // chosen slot's item (bit 7, a book already read, is the tick tile), so any of the 256 values can be made
+    const itile = n => `<label><input type="radio" name="itpick" value="${n}">${n > 0 && n < 124 ? spr("ri", n, 32) : ""}${esc(RCR.item(n))}</label>`;
+    const igroup = (name, ns, img) => `<div class="shopgrp">${img ? `<img src="docs/img/rcr/shops/${img}.png" alt="">` : "<span></span>"}<div><h5>${esc(name)}</h5><div class="pick teams">${ns.map(itile).join("")}</div></div></div>`;
     gen(`${boxed("Stats", `<div class="stats">${ids.map((id, i) => num("s_" + id, names[i], 0, 63, S[id])).join("")}${num("stamina", "Stamina", 0, 127, S.stamina)}${num("maxPower", "Max Power", 0, 127, S.maxPower)}</div>`)}
       <div class="row"><label class="field grow">Money (up to $999.99)<input type="text" id="money" inputmode="decimal" value="20.00"></label>
         </div>
       ${radios("key", "pips", "Key (64 spellings; 32-63 are never shown by the game)", range(0, 63), 0, true)}
       ${checks("skills", "Techniques", RCR.SKILLS, i => spr("rt", i, 32))}
-      ${boxed("Belongings", `<p class="hint"># = a book already read</p><div class="grid4" id="slots">${range(1, 8).map(([n]) => `<div class="slot"><img id="ip${n}" alt="" hidden>${sel("it" + n, "Slot " + n, items, 0)}</div>`).join("")}</div>`)}
+      ${boxed("Belongings", `${radios("slot", "teams", "Slot (pick one, then its item below)", range(1, 8, n => `<span id="sp${n}" class="spc"></span>`), 1, true)}
+        ${range(1, 8).map(([n]) => `<input type="hidden" id="it${n}" value="0">`).join("")}
+        <div class="pick teams"><label><input type="checkbox" id="itread">#: a book already read</label></div>
+        ${igroup("No shop", [0, 126, 127])}${RCR_SHOPS.map(([a, b, img, name]) => igroup(name, range(a, b).map(([n]) => n), img)).join("")}`)}
       ${checks("flags", "Beaten or met (player 1's password only)", RCR.FLAGS, i => spr("rb", i, 24))}`);
     const bits = id => [...$(id).querySelectorAll("input")].reduce((m, x) => m | (x.checked ? 1 << +x.value : 0), 0);
     const state = () => {
@@ -797,15 +802,18 @@ const GEN = {
       for (const id of ids) s[id] = val("s_" + id);
       return s;
     };
-    const pics = () => range(1, 8).forEach(([n]) => { const sh = rcrShop(val("it" + n)), im = $("ip" + n);
-      im.hidden = !sh; if (sh) { im.src = `docs/img/rcr/shops/${sh[2]}.png`; im.title = im.alt = sh[3]; } });
+    const pics = () => { range(1, 8).forEach(([n]) => { const v = val("it" + n), k = v & 127;
+        $("sp" + n).innerHTML = `${k > 0 && k < 124 ? spr("ri", k, 32) : ""}${n}. ${esc(RCR.item(v))}`; });
+      const v = val("it" + val("slot")); rset("itpick", v & 127); $("itread").checked = !!(v & 128); };
     const f = () => {
       pics();
       let code = "";
       try { code = RCR.encode(state(), val("key")); } catch (e) { return setCode("", "This key can't spell that state on the game's keyboard: pick a key from 0 to 32."); }
       setCode(g.box(code));
     };
-    $("gen").onchange = f;
+    $("gen").onchange = e => { const t = e && e.target;
+      if (t && (t.name === "itpick" || t.id === "itread")) $("it" + val("slot")).value = rval("itpick") | ($("itread").checked ? 128 : 0);
+      f(); };
     GEN.rcr.fill = d => {
       for (const id of ids) $("s_" + id).value = d[id];
       $("stamina").value = d.stamina; $("maxPower").value = d.maxPower; setv("key", d.key);

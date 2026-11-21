@@ -1,7 +1,10 @@
 // Offline copy of the page: the page itself is fetched fresh when online (cached for offline), everything else
 // (screenshots, logos, fonts, icon CSS) comes from the cache once it has been seen, and is refreshed when online.
 const CACHE = "kunio-v1";
-const CORE = ["./", "index.html", "manifest.webmanifest", "docs/img/icon-192.png"];
+const CORE = ["./", "index.html", "manifest.webmanifest", "docs/img/icon-192.png",
+  // the password forms' picture sheets, so a form not opened online still has its pictures
+  "docs/img/rcr/bosses.png", "docs/img/rcr/techniques.png", "docs/img/rcr/items.png", "docs/img/kakutou/cast.png",
+  "docs/img/basket/stages.png", "docs/img/nwc/teams.png", "docs/img/gbsoccer/countries.png", "docs/img/banka/scenes.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

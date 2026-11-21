@@ -3,6 +3,8 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- River City Ransom: belongings are tiles too, with the picture the shop shows for each of the 123 things sold
+  (`docs/img/rcr/items.png`). The offline copy fetches the forms' picture sheets when it installs.
 - River City Ransom: what each technique does, from the code and seen in play, and the technique pictures redone
   from those frames (only Stone Hands' was right before). Game Boy soccer: each team's country picture from the match
   screen. Match numbers, keys and Street Basket's prize list are tiles too.
