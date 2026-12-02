@@ -79,6 +79,12 @@ presses written into those bytes in midfield, `$0531` took each of the four valu
 (`$8813`), and nothing showed on screen. The game sets `$0531` to `$80` by itself during play, so these
 are four of its own match events started by hand; which ones was not worked out.
 
+## Match length (Known)
+
+Hold Select as the game starts and press A once for each minute a half should last (the saved cheats page has it).
+On the US cart, Select held from power-on with two presses of A started the first match at 1:58, not 3:57; Select
+alone left it at 3:57 (`img/nwc/time2.png`). The other carts and where the count is kept were not looked at.
+
 ## Tools
 
 - `tools/nwc/password.mjs`: `encode(match, team)`, `encodeJP(match)`, `decode`, `decodeJP`.

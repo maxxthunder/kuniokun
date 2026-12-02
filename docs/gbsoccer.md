@@ -1,7 +1,8 @@
 # Nintendo World Cup / Nekketsu Koukou Soccer-bu: World Cup Hen (Game Boy, 1991): passwords
 
-From the carts' code (`tools/sm83.py`) and Mesen 2 runs (`tools/gb/run.sh`). No prior art on the Game Boy passwords
-is in `res/`, so everything here is marked ★ **New**.
+From the carts' code (`tools/sm83.py`) and Mesen 2 runs (`tools/gb/run.sh`). Prior art: a saved cheats page for the
+Soccer Hen games in `res/` lists the match codes for matches 2-12 and the thirteen team codes (**Known**). How the
+check works, the wrong password, the shared tables and the pi digits are ★ **New**.
 
 | Dump | MD5 | Password check |
 |---|---|---|
@@ -12,7 +13,7 @@ This is the only one of the seven Kunio-kun Game Boy games with a password. Bang
 Dokodemo Daiundoukai, Dokodemo Kin Medal and Beach Volley have no password screen, and Downtown Special saves to
 battery (menus looked at in Mesen).
 
-## The password (★ New)
+## The password (Known; the mechanism is ★ New)
 
 Five digits, typed after choosing 1 PLAYER: Up and Down change a digit, Left and Right move, A enters it (digits at
 `$C353-$C357`, Japan `$C35F-$C363`).

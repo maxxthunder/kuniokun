@@ -2,6 +2,13 @@
 
 Changes to the Kunio-kun codes page and password generators.
 
+## Unreleased
+- Soccer Hen CD (PC Engine CD): all seventeen passwords typed in the emulator, with the match screens (the last five
+  are national teams). The code is under the MIT License (`LICENSE`).
+- PC Soccer Hen's sound test (hold Run and II in a match, press Select) and Nintendo World Cup's match length (hold
+  Select at power-on, A for each minute), from a saved cheats page and checked in the emulator.
+- Game Boy soccer: the match and team codes are marked Known; a saved cheats page lists them.
+
 ## 0.4.0 (2026-12-01)
 - The page is online at https://maxxthunder.github.io/kuniokun/.
 - Soccer League: each team's emblem from the VS screen beside its wins on the password form.

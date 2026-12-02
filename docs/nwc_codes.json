@@ -313,6 +313,18 @@
   "img": "match9_argentina.png"
  },
  {
+  "code": "Select at power-on, then A",
+  "effect": "Shorter matches: hold Select as the game starts and press A once for each minute a half should last",
+  "versions": [
+   "US"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "held Select from power-on and pressed A twice on the US cart: the first match started at 1:58, not 3:57. Select alone left it at 3:57",
+  "section": "Secrets",
+  "img": "time2.png"
+ },
+ {
   "code": "EENYVYAA",
   "effect": "Debug mode: during a match, hold Select and press A to win it on the spot 1-0, or Select + B to jump to half time",
   "versions": [

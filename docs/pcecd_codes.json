@@ -1,0 +1,206 @@
+[
+ {
+  "code": "0000",
+  "effect": "Match 1: 優秀院付属高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "row 0 of the table at $6623. Typed with the pad in Mesen: the match screen came up. Any password not in the table starts here too",
+  "section": "Passwords",
+  "img": "0000.png"
+ },
+ {
+  "code": "3894",
+  "effect": "Match 2: 七福学園高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 1 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "3894.png"
+ },
+ {
+  "code": "4319",
+  "effect": "Match 3: 死愚魔高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 2 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "4319.png"
+ },
+ {
+  "code": "1005",
+  "effect": "Match 4: マタギ学園",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 3 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "1005.png"
+ },
+ {
+  "code": "7931",
+  "effect": "Match 5: 吉本工業",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 4 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "7931.png"
+ },
+ {
+  "code": "6512",
+  "effect": "Match 6: 江戸華高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 5 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "6512.png"
+ },
+ {
+  "code": "8918",
+  "effect": "Match 7: 一本釣水産高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 6 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "8918.png"
+ },
+ {
+  "code": "3161",
+  "effect": "Match 8: 恐山商業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 7 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "3161.png"
+ },
+ {
+  "code": "6464",
+  "effect": "Match 9: 山本興業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 8 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "6464.png"
+ },
+ {
+  "code": "0920",
+  "effect": "Match 10: 堀々学園",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 9 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "0920.png"
+ },
+ {
+  "code": "0335",
+  "effect": "Match 11: 服部学園",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 10 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "0335.png"
+ },
+ {
+  "code": "5321",
+  "effect": "Match 12: 四満忠実業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 11 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "5321.png"
+ },
+ {
+  "code": "6216",
+  "effect": "Match 13: フランス",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 12 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "6216.png"
+ },
+ {
+  "code": "5872",
+  "effect": "Match 14: ブラジル",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 13 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "5872.png"
+ },
+ {
+  "code": "3479",
+  "effect": "Match 15: アルゼンチン",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 14 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "3479.png"
+ },
+ {
+  "code": "9283",
+  "effect": "Match 16: イタリア",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 15 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "9283.png"
+ },
+ {
+  "code": "5050",
+  "effect": "Match 17, the last: ドイツ",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "row 16 of the table at $6623. Typed with the pad in Mesen: the match screen came up",
+  "section": "Passwords",
+  "img": "5050.png"
+ }
+]

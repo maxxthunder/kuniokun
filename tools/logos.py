@@ -31,6 +31,7 @@ LOGOS = {
     "nwc_jp": dict(src="nwc/title_jp.png", box=(8, 24, 248, 160), mode="all"),
     "nwc_us": dict(src="nwc/title_us.png", box=(0, 48, 256, 120), mode="all"),
     "pcsoccer_jp": dict(src="pcsoccer/title.png", box=(0, 0, 256, 150), mode="all"),
+    "pcecd_jp": dict(src="pcecd/title.png", box=(0, 0, 256, 150), mode="all"),
     "rcr_eu": dict(src="rcr/title_eu.png", box=(40, 24, 216, 130), mode="all"),
     "rcr_us": dict(src="rcr/title_us.png", box=(16, 34, 240, 132), mode="all"),
 }

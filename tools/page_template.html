@@ -555,6 +555,16 @@ const GAMES = [
     },
     why: c => c.length === 4 ? "Not one of the game's thirteen: it isn't refused, it starts match 1." : "",
     notes: { Passwords: "A password not in the game's list is not refused: it starts the first match." } },
+  { id: "pcecd", ns: SHC, family: "PC Engine", year: 1992, name: "Dodgeball-bu CD: Soccer Hen", plat: "PC Engine CD", regions: ["jp"], logo: "pcecd_jp", main: "jp",
+    len: 4, shape: /^\d{4}$/, form: "four digits",
+    intro: "The CD version of PC Soccer Hen has seventeen matches, the last five against national teams, and passwords of its own, one for each match.",
+    check(c) {
+      const d = SHC.decode(c);
+      if (!d) return null;
+      return { type: "stage", fields: d, group: "m" + d.match, order: d.match, title: `Match ${d.match}`, detail: `Against ${SHC.SCHOOLS[d.match - 1]}.` };
+    },
+    why: c => c.length === 4 ? "Not one of the game's seventeen: it isn't refused, it starts match 1." : "",
+    notes: { Passwords: "A password not in the game's list is not refused: it starts the first match." } },
   { id: "mdsoccer", ns: MDS, family: "Mega Drive", year: 1992, name: "Dodgeball-bu: Soccer Hen MD", plat: "Mega Drive", regions: ["jp"], logo: "mdsoccer_jp", main: "jp",
     len: 4, shape: /^\d{4}$/, form: "four digits",
     intro: "The Mega Drive port has its own four-digit passwords, one for each match. Each one plus 1 is the same match in a 2-player tournament.",
@@ -634,7 +644,7 @@ const section = (game, e) => {
 const families = ["NES / Famicom", "Game Boy / Game Boy Color", "Super Nintendo", "PC Engine", "Mega Drive"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
-const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }], banka: ["banka", "title"], pcsoccer: ["pcsoccer", "title"], mdsoccer: ["mdsoccer", "title"] };
+const HERO = { rcr: ["rcr", "title_us", { eu: "title_eu" }], dnm: ["dnm", "title"], nwc: ["nwc", "title_us", { jp: "title_jp" }], hockey: ["hockey", "title"], league: ["league", "title"], kakutou: ["kakutou", "title"], basket: ["basket", "title"], gbsoccer: ["gbsoccer", "title_us", { jp: "title_jp" }], banka: ["banka", "title"], pcsoccer: ["pcsoccer", "title"], pcecd: ["pcecd", "title"], mdsoccer: ["mdsoccer", "title"] };
 const FAM = { "Super Nintendo": "snes", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "PC Engine": "pce", "Mega Drive": "md" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
@@ -958,13 +968,8 @@ const GEN = {
     GEN.gbsoccer.fill = d => { setv("m", d.match); rset("t", d.team); pic(); };
     f();
   },
-  pcsoccer() {
-    gen(`${radios("m", "pips big", "Match", range(1, 13), 2, true)}<img class="mpic" id="mpic" alt="">`);
-    const f = () => { const c = PCS.encode(val("m")); $("mpic").src = `docs/img/pcsoccer/${c}.png`; $("mpic").alt = PCS.SCHOOLS[val("m") - 1]; setCode(c); };
-    $("gen").onchange = f;
-    GEN.pcsoccer.fill = d => { setv("m", d.match); f(); };
-    f();
-  },
+  pcsoccer() { matchGen("pcsoccer", PCS); },
+  pcecd() { matchGen("pcecd", SHC); },
   mdsoccer() {
     gen(`${radios("m", "pips big", "Match (13 has no match screen)", range(1, 13), 2, true)}${radios("pl", "teams", "Tournament", [[1, "1 player"], [2, "2 players"]], 1, true)}<img class="mpic" id="mpic" alt="">`);
     const f = () => { const m = val("m"), c = MDS.encode(m, val("pl")), c1 = MDS.encode(m, 1);
@@ -984,6 +989,14 @@ const GEN = {
     f();
   },
 };
+// a match picker with the match screen, for games whose password is only the match (ns.ROWS, ns.SCHOOLS, ns.encode)
+function matchGen(id, ns) {
+  gen(`${radios("m", "pips big", "Match", range(1, ns.ROWS.length), 2, true)}<img class="mpic" id="mpic" alt="">`);
+  const f = () => { const c = ns.encode(val("m")); $("mpic").src = `docs/img/${id}/${c}.png`; $("mpic").alt = ns.SCHOOLS[val("m") - 1]; setCode(c); };
+  $("gen").onchange = f;
+  GEN[id].fill = d => { setv("m", d.match); f(); };
+  f();
+}
 // a valid code typed into the box also sets the generator to match
 const GEN_LOAD = {
   rcr: (c, k) => { if (k.fields) GEN.rcr.fill(k.fields); },
@@ -995,6 +1008,7 @@ const GEN_LOAD = {
   gbsoccer: (c, k) => { if (k.fields) GEN.gbsoccer.fill(k.fields); },
   banka: (c, k) => { if (k.fields) GEN.banka.fill(k.fields); },
   pcsoccer: (c, k) => { if (k.fields) GEN.pcsoccer.fill(k.fields); },
+  pcecd: (c, k) => { if (k.fields) GEN.pcecd.fill(k.fields); },
   mdsoccer: (c, k) => { if (k.fields) GEN.mdsoccer.fill(k.fields); },
 };
 

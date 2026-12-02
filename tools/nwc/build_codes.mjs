@@ -17,6 +17,8 @@ list.push(
     note: '$B071. Typed with the pad in Mesen on all five carts', section: 'Secrets' },
   { code: 'Choose your team after a password', effect: 'The team digits only place the cursor: pick any team and play the same match with it', versions: W, status: 'new', verified: 'mesen',
     note: 'typed 62611, moved the cursor down and started the 9th match as Italy', section: 'Secrets', img: 'match9_argentina.png' },
+  { code: 'Select at power-on, then A', effect: 'Shorter matches: hold Select as the game starts and press A once for each minute a half should last', versions: ['US'], status: 'known', verified: 'mesen',
+    note: 'held Select from power-on and pressed A twice on the US cart: the first match started at 1:58, not 3:57. Select alone left it at 3:57', section: 'Secrets', img: 'time2.png' },
 );
 const A = ['US', 'EU', 'JP'];
 list.push(

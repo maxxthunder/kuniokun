@@ -90,6 +90,9 @@ assert.equal(gs.check('01633').title, 'The final as Italy'); assert.equal(gs.che
 const pc = GAMES.find(x => x.id === 'pcsoccer');
 for (const e of CODES.pcsoccer) { if (e.section !== 'Passwords') continue; assert.ok(pc.shape.test(e.code) && pc.check(e.code), 'rejected: ' + e.code); n++; }
 assert.equal(pc.check('6210').title, 'Match 13'); assert.equal(pc.check('1128'), null);
+const cd = GAMES.find(x => x.id === 'pcecd');
+for (const e of CODES.pcecd) { if (e.section !== 'Passwords') continue; assert.ok(cd.shape.test(e.code) && cd.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(cd.check('5050').title, 'Match 17'); assert.equal(cd.check('6210'), null);
 const md = GAMES.find(x => x.id === 'mdsoccer');
 for (const e of CODES.mdsoccer) { if (e.section !== 'Passwords') continue; assert.ok(md.shape.test(e.code) && md.check(e.code), 'rejected: ' + e.code); n++; }
 assert.equal(md.check('0256').title, 'Match 2, 2 players'); assert.equal(md.check('4126').title, 'Sound test'); assert.equal(md.check('4127'), null);

@@ -165,5 +165,17 @@
   "verified": "mesen",
   "note": "the Famicom table is in the card too (bank 7, with its own check at $ABC4, which reads other digits), but a 1-player tournament never used it: the password screen's check is the one in bank 2",
   "section": "Secrets"
+ },
+ {
+  "code": "Run + II, then Select",
+  "effect": "Opens a sound test (SOUND PLAYER): in a match, hold Run and II and press Select",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "pressed in the first match in Mesen: the SOUND PLAYER screen came up",
+  "section": "Secrets",
+  "img": "sound.png"
  }
 ]

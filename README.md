@@ -2,8 +2,8 @@
 
 **[Open the codes page and password generator →](https://maxxthunder.github.io/kuniokun/)** &nbsp;[![v0.4.0](https://img.shields.io/badge/version-0.4.0-d62b2b)](CHANGELOG.md)
 
-Passwords and secrets for eleven Kunio-kun games (River City Ransom, Nintendo World Cup and the Famicom, Game Boy,
-Super Famicom, PC Engine and Mega Drive originals), read from each game's own code and tested in emulators, with a
+Passwords and secrets for twelve Kunio-kun games (River City Ransom, Nintendo World Cup and the Famicom, Game Boy,
+Super Famicom, PC Engine, PC Engine CD and Mega Drive versions), read from each game's own code and tested in emulators, with a
 password generator wherever a password holds stats, wins or a fighter.
 
 Contents: [How to use it](#how-to-use-it) · [The games](#the-games) · [Highlights](#highlights) · [Tools](#tools) ·
@@ -28,7 +28,7 @@ offline once opened, and can be installed as an app.
 | **NES / Famicom** | | | | |
 | <img src="docs/img/logos/rcr_us.png" alt="" height="28"> | [River City Ransom / Street Gangs](https://maxxthunder.github.io/kuniokun/#rcr) | 1989 | password generator, debug password, Game Genie | [notes](docs/rcr.md) |
 | <img src="docs/img/logos/dnm_jp.png" alt="" height="28"> | [Downtown Nekketsu Monogatari](https://maxxthunder.github.io/kuniokun/#dnm) | 1989 | password generator | [notes](docs/dnm.md) |
-| <img src="docs/img/logos/nwc_us.png" alt="" height="28"> | [Nintendo World Cup / Soccer Hen](https://maxxthunder.github.io/kuniokun/#nwc) | 1990 | every password, all six carts, Game Genie | [notes](docs/nwc.md) |
+| <img src="docs/img/logos/nwc_us.png" alt="" height="28"> | [Nintendo World Cup / Soccer Hen](https://maxxthunder.github.io/kuniokun/#nwc) | 1990 | every password, all six carts, match length, Game Genie | [notes](docs/nwc.md) |
 | <img src="docs/img/logos/hockey_jp.png" alt="" height="28"> | [Ike Ike! Nekketsu Hockey-bu](https://maxxthunder.github.io/kuniokun/#hockey) | 1992 | every password | [notes](docs/hockey.md) |
 | <img src="docs/img/logos/kakutou_jp.png" alt="" height="28"> | [Nekketsu Kakutou Densetsu](https://maxxthunder.github.io/kuniokun/#kakutou) | 1992 | fighter password generator | [notes](docs/kakutou.md) |
 | <img src="docs/img/logos/league_jp.png" alt="" height="28"> | [Kunio-kun no Nekketsu Soccer League](https://maxxthunder.github.io/kuniokun/#league) | 1993 | league password generator | [notes](docs/league.md) |
@@ -38,13 +38,14 @@ offline once opened, and can be installed as an app.
 | **Super Famicom** | | | | |
 | <img src="docs/img/logos/banka_jp.png" alt="" height="28"> | [Kunio-tachi no Banka](https://maxxthunder.github.io/kuniokun/#banka) | 1994 | every password, scene picker | [notes](docs/banka.md) |
 | **PC Engine** | | | | |
-| <img src="docs/img/logos/pcsoccer_jp.png" alt="" height="28"> | [Dodgeball-bu: PC Soccer Hen](https://maxxthunder.github.io/kuniokun/#pcsoccer) | 1992 | every password | [notes](docs/pcsoccer.md) |
+| <img src="docs/img/logos/pcsoccer_jp.png" alt="" height="28"> | [Dodgeball-bu: PC Soccer Hen](https://maxxthunder.github.io/kuniokun/#pcsoccer) | 1992 | every password, a sound test | [notes](docs/pcsoccer.md) |
+| <img src="docs/img/logos/pcecd_jp.png" alt="" height="28"> | [Dodgeball-bu CD: Soccer Hen](https://maxxthunder.github.io/kuniokun/#pcecd) | 1992 | every password, five more matches | [notes](docs/pcecd.md) |
 | **Mega Drive** | | | | |
 | <img src="docs/img/logos/mdsoccer_jp.png" alt="" height="28"> | [Dodgeball-bu: Soccer Hen MD](https://maxxthunder.github.io/kuniokun/#mdsoccer) | 1992 | every password, 2-player rule, sound test | [notes](docs/mdsoccer.md) |
 
 Each game's codes are also in `docs/<game>_codes.json`. Looked at, with no password: the other Game Boy games
 ([notes](docs/gb.md)), Crash 'n the Boys ([notes](docs/crash.md)), and PC Bangai Hen. The battery-save Super Famicom
-games were not booted; Soccer Hen CD (PC Engine CD) has passwords but was not looked at.
+games were not booted.
 
 The English versions in the 2020 Retro Brawler Bundle run the original carts and translate on screen, so the
 passwords work there as they are ([notes](docs/bundle.md)).
@@ -81,6 +82,9 @@ playable from a password the game never shows.
 **Street Basket**: ★ the password keeps away and home wins and a prize list of 0-15 where the game uses 0-3; what all
 32 prizes do.
 
+**Soccer Hen CD**: its own seventeen passwords; the last five matches are against France, Brazil, Argentina,
+Italy and Germany.
+
 **Soccer Hen MD**: ★ any password plus 1 is the same match for two players; `7777` starts match 13 with no match
 screen; `3193` plays a locker-room scene.
 
@@ -109,3 +113,5 @@ before it was listed.
 Icons on the page are from [Font Awesome Free](https://fontawesome.com) 6.5.2 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)),
 the country flags from [flag-icons](https://github.com/lipis/flag-icons) 7.2.3 ([MIT](https://opensource.org/licenses/MIT)),
 and the fonts from [Google Fonts](https://fonts.google.com) (SIL Open Font License).
+
+The code in this repo (the page, codecs, tests and tools) is released under the [MIT License](LICENSE).

@@ -35,6 +35,11 @@ All thirteen were typed with the pad in Mesen, and each brought up its match scr
   screen's digits are the ones at `$3268`, and the check is the one in bank 2. Whether any other mode reaches the
   bank 7 check was not looked at.
 
+## Sound test (Known)
+
+In a match, hold Run and II and press Select: the SOUND PLAYER screen comes up (pressed in the first match in Mesen,
+`img/pcsoccer/sound.png`). The saved cheats page has it.
+
 ## Tools
 
 - `tools/pcsoccer/password.mjs`: `encode(match)`, `decode(code)`, the table and the opponents.
