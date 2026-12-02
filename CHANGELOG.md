@@ -3,6 +3,11 @@
 Changes to the Kunio-kun codes page and password generators.
 
 ## Unreleased
+- Soccer League: each team's emblem from the VS screen beside its wins on the password form.
+- Two more games with passwords: PC Soccer Hen (PC Engine) and Soccer Hen MD (Mega Drive), each with its own table,
+  not the Famicom one, read from the code and typed in Mesen or MAME, with the match screens. New on the Mega Drive:
+  every password plus 1 is the same match for two players, `7777` starts match 13 with no match screen, and `3193`
+  plays a scene in the locker room.
 - River City Ransom: belongings are tiles too, with the picture the shop shows for each of the 123 things sold
   (`docs/img/rcr/items.png`). The offline copy fetches the forms' picture sheets when it installs.
 - River City Ransom: what each technique does, from the code and seen in play, and the technique pictures redone

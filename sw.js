@@ -4,7 +4,7 @@ const CACHE = "kunio-v1";
 const CORE = ["./", "index.html", "manifest.webmanifest", "docs/img/icon-192.png",
   // the password forms' picture sheets, so a form not opened online still has its pictures
   "docs/img/rcr/bosses.png", "docs/img/rcr/techniques.png", "docs/img/rcr/items.png", "docs/img/kakutou/cast.png",
-  "docs/img/basket/stages.png", "docs/img/nwc/teams.png", "docs/img/gbsoccer/countries.png", "docs/img/banka/scenes.png"];
+  "docs/img/basket/stages.png", "docs/img/league/emblems.png", "docs/img/nwc/teams.png", "docs/img/gbsoccer/countries.png", "docs/img/banka/scenes.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

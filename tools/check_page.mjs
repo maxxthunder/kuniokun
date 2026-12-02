@@ -86,4 +86,11 @@ assert.equal(bk.check('1669').title, 'Scene 61, EASY'); assert.equal(bk.check('9
 const gs = GAMES.find(x => x.id === 'gbsoccer');
 for (const e of CODES.gbsoccer) { if (e.section !== 'Passwords') continue; assert.ok(gs.shape.test(e.code) && gs.check(e.code), 'rejected: ' + e.code); n++; }
 assert.equal(gs.check('01633').title, 'The final as Italy'); assert.equal(gs.check('22400'), null);
+// the PC Engine and Mega Drive Soccer Hen
+const pc = GAMES.find(x => x.id === 'pcsoccer');
+for (const e of CODES.pcsoccer) { if (e.section !== 'Passwords') continue; assert.ok(pc.shape.test(e.code) && pc.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(pc.check('6210').title, 'Match 13'); assert.equal(pc.check('1128'), null);
+const md = GAMES.find(x => x.id === 'mdsoccer');
+for (const e of CODES.mdsoccer) { if (e.section !== 'Passwords') continue; assert.ok(md.shape.test(e.code) && md.check(e.code), 'rejected: ' + e.code); n++; }
+assert.equal(md.check('0256').title, 'Match 2, 2 players'); assert.equal(md.check('4126').title, 'Sound test'); assert.equal(md.check('4127'), null);
 console.log('ok', n, 'passwords');

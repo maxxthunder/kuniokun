@@ -27,8 +27,10 @@ LOGOS = {
     "hockey_jp": dict(src="hockey/title.png", box=(36, 60, 224, 146), mode="edge"),
     "kakutou_jp": dict(src="kakutou/title.png", box=(40, 20, 224, 132), mode="edge"),
     "league_jp": dict(src="league/title.png", box=(24, 28, 232, 96), mode="all"),
+    "mdsoccer_jp": dict(src="mdsoccer/title_plain.png", box=(0, 0, 256, 136), mode="all"),
     "nwc_jp": dict(src="nwc/title_jp.png", box=(8, 24, 248, 160), mode="all"),
     "nwc_us": dict(src="nwc/title_us.png", box=(0, 48, 256, 120), mode="all"),
+    "pcsoccer_jp": dict(src="pcsoccer/title.png", box=(0, 0, 256, 150), mode="all"),
     "rcr_eu": dict(src="rcr/title_eu.png", box=(40, 24, 216, 130), mode="all"),
     "rcr_us": dict(src="rcr/title_us.png", box=(16, 34, 240, 132), mode="all"),
 }

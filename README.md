@@ -1,4 +1,4 @@
-# Kunio-kun Codes: NES / Famicom, Game Boy and Super Famicom
+# Kunio-kun Codes: NES / Famicom, Game Boy, Super Famicom, PC Engine and Mega Drive
 
 Passwords and secrets for the Kunio-kun games (River City Ransom, Nintendo World Cup, Crash 'n the Boys and the
 Famicom originals), read from each game's own code and tested in emulators.
@@ -20,8 +20,16 @@ Once opened it works offline (`sw.js`) and can be installed as an app (`manifest
 | Nekketsu! Street Basket: Ganbare Dunk Heroes (Japan) | 1993 | password generator and checker | [docs/basket.md](docs/basket.md), [codes](docs/basket_codes.json) |
 | Nintendo World Cup / Nekketsu Koukou Soccer-bu (Game Boy) | 1991 | every password, both carts | [docs/gbsoccer.md](docs/gbsoccer.md), [codes](docs/gbsoccer_codes.json) |
 | Shin Nekketsu Kouha: Kunio-tachi no Banka (Super Famicom) | 1994 | every password, with a scene picker | [docs/banka.md](docs/banka.md), [codes](docs/banka_codes.json) |
+| Dodgeball-bu: PC Soccer Hen (PC Engine) | 1992 | every password (its own, not the Famicom ones) | [docs/pcsoccer.md](docs/pcsoccer.md), [codes](docs/pcsoccer_codes.json) |
+| Dodgeball-bu: Soccer Hen MD (Mega Drive) | 1992 | every password, the 2-player rule, a sound test | [docs/mdsoccer.md](docs/mdsoccer.md), [codes](docs/mdsoccer_codes.json) |
 | The other Kunio-kun Game Boy games | 1990-94 | scanned for held button combinations | [docs/gb.md](docs/gb.md) |
 | Crash 'n the Boys: Street Challenge | 1992 | the debug menu's labels located; no caller found for them | [docs/crash.md](docs/crash.md) |
+
+Other carts looked at for a password: PC Bangai Hen (PC Engine) has none in its menus (its quest mode was not
+played far); the Super Famicom Nekketsu Baseball Monogatari, Shodai Nekketsu Kouha Kunio-kun and both Dodge Ball
+Da yo Zenin Shuugou carts save to battery RAM and were not booted. Soccer Hen CD (PC Engine CD) has passwords for
+17 matches by the saved cheats page in `res/`, not looked at here. The other PC Engine CD, X68000, GBA, DS, arcade
+and Master System versions were not checked.
 
 The official English versions in the 2020 Retro Brawler Bundle run the original carts unchanged and translate on
 screen, so the passwords here apply to them as they are: see [docs/bundle.md](docs/bundle.md).

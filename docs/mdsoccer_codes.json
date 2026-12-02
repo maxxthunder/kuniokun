@@ -1,0 +1,194 @@
+[
+ {
+  "code": "0000",
+  "effect": "Match 1: 優秀院付属高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mame",
+  "note": "rows 0, 1 and 15 of the table at $0F58. Typed with the pad in MAME: the match screen came up. Any password the game does not know starts here too",
+  "section": "Passwords",
+  "img": "0000.png"
+ },
+ {
+  "code": "0255",
+  "effect": "Match 2: 七福学園高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 2 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "0255.png"
+ },
+ {
+  "code": "4900",
+  "effect": "Match 3: 死愚魔高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 3 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "4900.png"
+ },
+ {
+  "code": "6503",
+  "effect": "Match 4: マタギ学園",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 4 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "6503.png"
+ },
+ {
+  "code": "8086",
+  "effect": "Match 5: 吉本工業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 5 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "8086.png"
+ },
+ {
+  "code": "0303",
+  "effect": "Match 6: 江戸華高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 6 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "0303.png"
+ },
+ {
+  "code": "0726",
+  "effect": "Match 7: 一本釣水産高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 7 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "0726.png"
+ },
+ {
+  "code": "7403",
+  "effect": "Match 8: 恐山商業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 8 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "7403.png"
+ },
+ {
+  "code": "1992",
+  "effect": "Match 9: 山本興業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 9 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "1992.png"
+ },
+ {
+  "code": "2916",
+  "effect": "Match 10: 堀々学園",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 10 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "2916.png"
+ },
+ {
+  "code": "3618",
+  "effect": "Match 11: 服部学園",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 11 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "3618.png"
+ },
+ {
+  "code": "5963",
+  "effect": "Match 12: 四満忠実業高校",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "row 12 of the table at $0F58. Typed with the pad in MAME: the match screen came up",
+  "section": "Passwords",
+  "img": "5963.png"
+ },
+ {
+  "code": "7777",
+  "effect": "Match 13: straight to the line-up, with no match screen",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mame",
+  "note": "row 13 of the table at $0F58: match 13 with state $10 where every other row has $0C, the state the game itself sets at $5810 after a won match. Who it is against was not seen. Typed with the pad in MAME: the team line-up came up, then kick-off",
+  "section": "Passwords",
+  "img": "7777.png"
+ },
+ {
+  "code": "0001",
+  "effect": "Match 1, 2 players (any password plus 1)",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mame",
+  "note": "when the password is not in the table, $0C8A takes 1 off it and looks again, and on a hit sets $F804 to 1, the 2-player tournament. So 0256 is match 2 for two players, 7778 match 13. Typed with the pad in MAME: PLAYER I and PLAYER II on the line-up",
+  "section": "Passwords",
+  "img": "0001.png"
+ },
+ {
+  "code": "4126",
+  "effect": "Opens a sound test",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mame",
+  "note": "$0C62 tests for it before the table. Typed with the pad in MAME: SOUND TEST came up in the password box",
+  "section": "Secrets",
+  "img": "4126.png"
+ },
+ {
+  "code": "3193",
+  "effect": "A scene in the locker room (Misako: \"the promised kiss!\"), then the title screen",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mame",
+  "note": "row 14 of the table at $0F58: match 1 with a different step ($F806 = $1C, the others $20 and up). Typed with the pad in MAME",
+  "section": "Secrets",
+  "img": "3193.png"
+ }
+]
