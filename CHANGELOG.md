@@ -2,7 +2,8 @@
 
 Changes to the Kunio-kun codes page and password generators.
 
-## Unreleased
+## 0.4.0 (2026-12-01)
+- The page is online at https://maxxthunder.github.io/kuniokun/.
 - Soccer League: each team's emblem from the VS screen beside its wins on the password form.
 - Two more games with passwords: PC Soccer Hen (PC Engine) and Soccer Hen MD (Mega Drive), each with its own table,
   not the Famicom one, read from the code and typed in Mesen or MAME, with the match screens. New on the Mega Drive:
